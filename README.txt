@@ -1,0 +1,1 @@
+Publier tous les fichiers de ce dossier à la racine d’un site HTTPS statique (GitHub Pages par exemple). Ouvrir index.html dans Chrome Android puis menu Installer l’application ou Ajouter à l’écran d’accueil. Les données météo nécessitent Internet. Les API externes et les modules hérités de v0.9 restent à tester. Aucun serveur de collecte ni IA générative inclus.
