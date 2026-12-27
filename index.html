@@ -35,6 +35,35 @@ body:not(.motion20) .fx20{display:none}
 @media(prefers-reduced-motion:reduce){body.motion20 #now svg,.fx20 i{animation:none}.fx20{display:none}}
 #hours20 td{white-space:nowrap}#hours20 td:first-child{position:sticky;left:0;background:#302539}
 #state20,#save20{color:#ffcf95}
+nav[aria-label=Modules]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-height:70vh;overflow-y:auto;overflow-x:hidden;box-shadow:0 6px 15px #18142144}
+nav[aria-label=Modules] button{display:none;white-space:normal;padding:11px 2px;font:650 clamp(12px,3.4vw,15px) system-ui;min-width:0}
+nav[aria-label=Modules] :is([data-target=home],[data-target=days20],[data-target=warnings],#menu21){display:block;grid-row:1}
+nav[aria-label=Modules] #menu21{grid-column:4;background:#553347;color:#ffd2a5}
+nav[aria-label=Modules].wide21 button{display:block}
+nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=days20],[data-target=warnings],#menu21){grid-column:span 2}
+#chart21{background:linear-gradient(140deg,#39243b,#24202f);border-radius:20px;padding:15px;margin-top:12px}
+#temp21{width:100%;display:block;touch-action:pan-y;cursor:crosshair;margin-top:6px}
+#pos21{padding:0;width:100%;accent-color:#ffae72;margin:5px 0}
+#detail21{display:block;font-size:15px;margin-top:6px;min-height:44px}
+#grid21{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#grid21 article{background:linear-gradient(125deg,#382a3f,#2e2131);padding:13px;border:1px solid #ffffff0f;border-radius:17px}
+#grid21 b{display:block;font-size:18px;margin:6px 0;color:#ffddbc}
+#grid21 article:first-child,#grid21 article:last-child{grid-column:1/-1}
+#dial21{float:right;display:grid;place-items:center;position:relative;width:75px;height:75px;border:1px dashed #ebb996;border-radius:50%;font-size:11px;color:#ffdbb9}
+#dial21 span{position:absolute}#dial21 i{font:30px/1 system-ui;color:#ffaa76}
+body[data-look=fog] #now{background:linear-gradient(125deg,#373048,#756480)}
+body[data-look=snow] #now{background:linear-gradient(120deg,#343254,#536ea0)}
+body[data-look=storm] #now{background:linear-gradient(140deg,#322440,#734263)}
+body[data-look=dawn] #now{background:linear-gradient(125deg,#743943,#c96647)}
+body[data-look=night]{background:radial-gradient(ellipse 75% 480px at top right,#4a284d,#181421)}
+body[data-look=rain]{background:linear-gradient(#403049,#181421 700px)}
+body[data-look=day]{background:radial-gradient(ellipse 85% 500px at top right,#813f37,#181421)}
+#now .mist21,#now .bolt21{pointer-events:none;position:absolute;right:4%;top:41%;width:43%;height:28px;background:repeating-linear-gradient(0deg,#f9f2ffbb 0 3px,transparent 3px 11px);border-radius:15px}
+#now .bolt21{background:#ffdf83;width:27px;height:45px;right:20%;top:38%;clip-path:polygon(55% 0,100% 0,55% 40%,92% 40%,6% 100%,34% 55%,0 55%)}
+@media(prefers-reduced-motion:no-preference){.motion20 .mist21{animation:mist21 5s ease-in-out infinite alternate}.motion20 .bolt21{animation:bolt21 4s ease-in-out infinite}}
+@keyframes mist21{to{transform:translateX(-12%);opacity:.5}}
+@keyframes bolt21{50%{opacity:.42;transform:translateY(4px)}}
+@media(min-width:650px){#grid21{grid-template-columns:repeat(4,minmax(0,1fr))}#grid21 article:first-child,#grid21 article:last-child{grid-column:span 2}#temp21{max-height:270px}}
 </style><style>
 :root{color-scheme:dark;--hot:#ffad69;--line:#ffffff1a}
 html{background:#181421}
@@ -67,8 +96,8 @@ details summary{cursor:pointer;color:#ffc795;padding:10px 0}#statusEl{margin:8px
 #roadOut>div{background:#392b40!important;border-left:4px solid var(--level,#ffc690)}
 @media(min-width:650px){#now svg{width:38%;right:0;height:195px}.stats{max-width:440px}}
 #saveReal{background:#ffb175;color:#301628;font-weight:bold}#saveReal:disabled{opacity:.5}#feedback,#nextCheck{color:#ffd18b}#pastScores{max-height:300px;margin-bottom:12px}#ranking tbody tr:first-child{color:#ffd18b}#adjust{margin-bottom:10px}</style>
-<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v2.0</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v2.0</div><h2>Mes préférences</h2>
+<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v2.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v2.1</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -167,6 +196,14 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <small>Heures de consultation, pas de lancement des modèles. Les écarts comparent les deux dernières consultations disponibles pour cette heure. Les cumuls couvrent l’heure précédente. Un tiret indique une valeur absente ou une heure ambiguë.</small>
 <p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div id="fav20"></div><button id="notice16" onclick="$('nav16').click()">Vigilance Belgique · consultation…</button><div id="now">Chargement des prévisions…</div><div id="strip" aria-label="Température et précipitations horaires"></div>
 <button id="refresh" onclick="load();stationCheck.sync();update16()">Actualiser ↻</button> <button onclick="$('picker').open=!$('picker').open">Changer de ville</button>
+<div id="chart21" hidden>
+<div class="cap">Température · 48 h</div>
+<output id="detail21" aria-live="polite"></output>
+<svg id="temp21" viewBox="0 0 340 142" role="img" aria-label="Courbe des températures horaires en degrés Celsius"></svg>
+<input type="range" min="0" max="47" value="0" id="pos21" aria-label="Choisir une heure sur la courbe">
+<small>Fais glisser le curseur · heure de Bruxelles</small>
+</div>
+<div id="grid21"></div>
 <div id="brief20"><div class="cap">Mon bulletin · 24 h</div><p id="briefText20"></p>
 <button onclick="document.querySelector('[data-target=days20]').click()">15 jours →</button><button onclick="document.querySelector('[data-target=expert]').click()">Neige et orages →</button></div><p id="statusEl" role="status">Chargement…</p><details id="picker"><summary>Recherche et géolocalisation</summary><form onsubmit="searchCity();return false"><input id="city" placeholder="Rechercher une ville" required style="max-width:60%"> <button>OK</button></form><div id="matches"></div><p></p> <button onclick="navigator.geolocation?.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;$('place').textContent='Ma position';load()},()=>statusEl.textContent='Géolocalisation indisponible')">Ma position</button></details></section>
 <section data-tab="home"><div class="cap">Synthèse locale · accord thermique</div>
@@ -225,20 +262,20 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <p><a href="https://www.rainviewer.com/weather-radar-map-live.html" target="_blank">Radar animé RainViewer</a></p><p><a href="https://view.eumetsat.int/" target="_blank">Satellite EUMETSAT</a></p><p><a href="https://www.wetterzentrale.de/" target="_blank">Cartes des modèles européens</a></p><small>Cartes externes, ouvertes dans le navigateur.</small></section><section data-tab="models"><h2>Comparateur de modèles</h2><p><label>Durée <select id="duration" onchange="render()"><option value="24">24 h</option><option value="48" selected>48 h</option><option value="72">72 h</option><option value="168">7 jours</option></select></label></p><select id="metric" onchange="render()"><option value="temperature_2m">Température °C</option><option value="precipitation">Précipitations mm/h</option><option value="wind_speed_10m">Vent km/h</option><option value="wind_gusts_10m">Rafales km/h</option><option value="pressure_msl">Pression hPa</option><option value="snowfall">Neige cm/h</option><option value="relative_humidity_2m">Humidité %</option></select><canvas id="plot"></canvas><div id="legend"></div><p id="analysis"></p></section><section data-tab="home"><h2>Prévisions quotidiennes</h2><small>Modèle automatique Open-Meteo · jusqu’à 15 jours</small><div class="scroll" id="daily"></div></section><section data-tab="home"><h2>Prévisions horaires · 48 h</h2><div class="scroll" id="hours"></div></section><section data-tab="home"><small>Source : <a style="color:#8ed4ff" href="https://open-meteo.com/">Open-Meteo</a>. Données de modèles, pas de mesures de stations. Les écarts ne sont pas des probabilités. Alertes officielles : <a style="color:#8ed4ff" href="https://www.meteo.be/">IRM</a> / <a style="color:#8ed4ff" href="https://www.meteolux.lu/">MeteoLux</a>.</small></section><section data-tab="models"><h2>Analyse multimodèle</h2><select id="horizon" onchange="bulletin()"><option value="24">24 heures</option><option value="48">48 heures</option><option value="72">72 heures</option><option value="120">5 jours</option></select><p id="bulletin">En attente des modèles…</p><div id="scenarios" class="scroll"></div><p id="trend"></p><small>Analyse statistique locale, sans IA générative ni probabilités calibrées. Les cumuls sont des scénarios déterministes, pas des probabilités. Le verglas dépend aussi de la température de chaussée.</small></section><section data-tab="climate"><h2>Climatologie — archives depuis 1950</h2><p><label>Du <input type="date" id="clstart" min="1950-01-01"></label> <label>Au <input type="date" id="clend"></label></p><button id="clbtn" onclick="climateLoad()">Calculer le bilan</button><div id="clout" role="status">Sélectionner un jour, un mois, une année ou une période.</div><small>Source : Open-Meteo / ERA5, réanalyse sur grille, non relevés directs de station. Les extrêmes concernent la période sélectionnée, pas des records officiels. Les données récentes peuvent manquer. Les cumuls de neige représentent les chutes, pas la hauteur au sol.</small><h3>Suivi climatique mondial</h3><p><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/" target="_blank">ENSO — El Niño / La Niña (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/pna/nao.shtml" target="_blank">NAO (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml" target="_blank">AO (NOAA)</a></p><small>Liens externes, pas encore d’analyse automatique des indices ni du vortex polaire.</small></section><section data-tab="bulletins"><h2>Bulletins des météorologues</h2><p><small>Comparaison manuelle de bulletins pour une même localité et une même journée. Les liens ne sont pas collectés automatiquement.</small></p><p><a href="https://www.meteobelgique.be/" target="_blank">MétéoBelgique</a> · <a href="https://www.infoclimat.fr/" target="_blank">Infoclimat</a> · <a href="https://www.meteo.be/" target="_blank">IRM</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a></p><form id="expertForm" style="display:grid;gap:8px"><label>Source <input name="source" required placeholder="Auteur ou organisme"></label><label>Type <select name="kind"><option>Officiel</option><option>Professionnel</option><option>Amateur</option></select></label><label>Localité <input name="town" required value="Arlon"></label><label>Publication <input name="issued" type="datetime-local" required></label><label>Journée prévue <input name="valid" type="date" required></label><label>Température maximale °C <input name="temp" type="number" step="0.1"></label><label>Précipitations totales mm <input name="rain" type="number" min="0" step="0.1"></label><label>Neige fraîche cm <input name="snow" type="number" min="0" step="0.1"></label><label>Rafale maximale km/h <input name="gust" type="number" min="0" step="0.1"></label><label>Lien source <input name="url" type="url" placeholder="https://..."></label><label>Résumé personnel <textarea name="notes" rows="3" style="width:95%"></textarea></label><button>Ajouter le bulletin</button></form><p id="expertStatus" role="status"></p><div id="expertOut"></div></section><script>
 let lat=49.71,lon=5.82,data=[],base;const models=['gfs_seamless','ecmwf_ifs025','icon_seamless','meteofrance_arome_france','meteofrance_arpege_europe','icon_d2','ecmwf_aifs025_single','ncep_aigfs025'],names=['GFS','ECMWF','ICON','AROME','ARPEGE','ICON-D2','AIFS','AIGFS'],colors=['#7dd3fc','#fbbf24','#c4b5fd','#5eead4','#fb91ad','#bef264','#ff9261','#f5efff'],vars='temperature_2m,precipitation,wind_speed_10m,wind_gusts_10m,pressure_msl,snowfall,relative_humidity_2m';const $=id=>document.getElementById(id);const fmt=v=>v==null?'—':Number(v).toFixed(1);async function get(params){let u=new URL('https://api.open-meteo.com/v1/forecast');u.search=new URLSearchParams({latitude:lat,longitude:lon,timezone:'Europe/Brussels',...params});let r=await fetch(u,{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}function forecastStart(){return base?.current?.time||new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Brussels',dateStyle:'short',timeStyle:'short'}).format(new Date()).replace(' ','T')}
 let requestNumber=0;
-async function load(){const ticket=++requestNumber;app20.reset();$('feedback').textContent='';$('measure').inert=true;
+async function load(){const ticket=++requestNumber;app20.reset();view21.reset();$('feedback').textContent='';$('measure').inert=true;
 $('picker').open=false;
 for(const id of ['strip','balance','spread','live'])$(id).replaceChildren();
 $('now').textContent='Chargement des prévisions…';$('verdict').textContent='Comparaison en cours…';
 $('locationLog').textContent='Actualisation…';
 for(const id of ['snapshots','changes','logNote','targetHour']) $(id).replaceChildren();
 $('eraseLog').disabled=true;
- $('statusEl').textContent='Actualisation…';let results=await Promise.allSettled([get({hourly:vars+',weather_code,is_day,apparent_temperature,rain,showers',current:vars+',is_day,weather_code,apparent_temperature',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max',forecast_days:15}),...models.map(async (models,i)=>{
+ $('statusEl').textContent='Actualisation…';let results=await Promise.allSettled([get({hourly:vars+',weather_code,is_day,apparent_temperature,rain,showers,dew_point_2m,wind_direction_10m,uv_index',current:vars+',is_day,weather_code,apparent_temperature,dew_point_2m,wind_direction_10m',daily:'sunrise,sunset,uv_index_max,weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max',forecast_days:15}),...models.map(async (models,i)=>{
  const params={hourly:vars,models,forecast_days:[7,7,7,3,5,3,7,7][i]};
  try{return await get(params)}catch(e){
  if(i<6||e.message!=='HTTP 400'||ticket!==requestNumber)throw e;
  return get({...params,hourly:'temperature_2m,precipitation,wind_speed_10m,pressure_msl'})
  }
-})]);if(ticket!==requestNumber)return;base=results[0].status==='fulfilled'?results[0].value:null;data=results.slice(1).map(r=>r.status==='fulfilled'&&r.value?.hourly?.time?.some((t,i)=>Number.isFinite(r.value.hourly.temperature_2m?.[i])&&t>=forecastStart())?r.value:null);$('statusEl').textContent='Requête '+new Date().toLocaleString('fr-BE')+' · '+data.filter(Boolean).length+'/'+models.length+' modèles disponibles'+(!base?' · prévision générale indisponible':'');if(base){let c=base.current;$('now').textContent=`${fmt(c.temperature_2m)} °C · Vent ${fmt(c.wind_speed_10m)} km/h · ${fmt(c.pressure_msl)} hPa · Humidité ${fmt(c.relative_humidity_2m)} %`;let d=base.daily;$('daily').innerHTML=table(['Date','Min °C','Max °C','Pluie* mm','Neige cm','Rafales'],d.time.map((t,i)=>[icon16(d.weather_code?.[i])+' '+t,...['temperature_2m_min','temperature_2m_max','precipitation_sum','snowfall_sum','wind_gusts_10m_max'].map(k=>fmt(d[k][i]))]))+'<small>* Précipitations totales, équivalent eau.</small>';let h=base.hourly;$('hours').innerHTML=table(['Heure','°C','mm','Vent','hPa'],h.time.map((t,i)=>[t.replace('T',' ')+' '+icon16(h.weather_code?.[i],h.is_day?.[i]),...['temperature_2m','precipitation','wind_speed_10m','pressure_msl'].map(k=>fmt(h[k][i]))]).filter(r=>r[0]>=c.time.replace('T',' ')).slice(0,48))}else{$('now').textContent='Données indisponibles';$('daily').textContent='—';$('hours').textContent='—'}weatherBoard();recordForecast();synthesis16();$('measure').inert=false;risk();render();bulletin(true);app20.refresh()}function table(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}function render(){let k=$('metric').value,c=$('plot'),ctx=c.getContext('2d');c.width=Math.max(300,c.clientWidth)*2;c.height=440;let times=[...new Set(data.flatMap(d=>d?.hourly?.time||[]))].sort().filter(t=>t>=forecastStart()).slice(0,+$('duration').value);let series=data.map(d=>{let h=d?.hourly;if(!h)return [];let map=new Map(h.time.map((t,i)=>[t,h[k]?.[i]]));return times.map(t=>map.get(t))});let vals=series.flat().filter(Number.isFinite);$('legend').innerHTML=names.map((n,i)=>`<span style="color:${colors[i]}">${n}${series[i].some(Number.isFinite)?' · '+series[i].filter(Number.isFinite).length+' h':' · indisponible'}</span>`).join(' · ');if(!vals.length){$('analysis').textContent='Aucune donnée comparable.';return}let min=Math.min(...vals),max=Math.max(...vals);if(max===min)max=min+1;let w=c.width,h=c.height;ctx.font='22px system-ui';ctx.fillStyle='#b4c9df';for(let j=0;j<=4;j++){let y=20+j*90;ctx.fillText(fmt(max-(max-min)*j/4),0,y+8);ctx.strokeStyle='#34465c';ctx.beginPath();ctx.moveTo(90,y);ctx.lineTo(w-10,y);ctx.stroke()}series.forEach((s,i)=>{ctx.strokeStyle=colors[i];ctx.lineWidth=3;ctx.beginPath();let started=false;s.forEach((v,j)=>{if(!Number.isFinite(v)){started=false;return}let x=90+j*(w-105)/Math.max(1,times.length-1),y=20+(max-v)*360/(max-min);if(started)ctx.lineTo(x,y);else ctx.moveTo(x,y);started=true});ctx.stroke()});ctx.fillText(times[0]?.slice(5,16).replace('T',' ')||'',90,425);ctx.fillText(times.at(-1)?.slice(5,16).replace('T',' ')||'',w-145,425);let spreads=times.map((t,j)=>series.map(s=>s[j]).filter(Number.isFinite)).filter(a=>a.length>=2).map(a=>Math.max(...a)-Math.min(...a));$('analysis').textContent=spreads.length?`Écart moyen entre modèles : ${fmt(spreads.reduce((a,b)=>a+b,0)/spreads.length)} · écart maximal : ${fmt(Math.max(...spreads))} (unité du graphique). Comparaison descriptive, sans pondération historique.`:'Pas assez de modèles pour comparer.'}async function searchCity(){let out=$('matches');out.textContent='Recherche…';try{let u=new URL('https://geocoding-api.open-meteo.com/v1/search');u.search=new URLSearchParams({name:$('city').value,count:8,language:'fr',format:'json'});let r=await fetch(u);if(!r.ok)throw Error();let j=await r.json();out.textContent='';for(let c of j.results||[]){let b=document.createElement('button');b.style.margin='4px';b.textContent=[c.name,c.admin1,c.country].filter(Boolean).join(' – ');b.onclick=()=>{lat=c.latitude;lon=c.longitude;$('place').textContent=b.textContent;out.textContent='';load()};out.append(b)}if(!out.children.length)out.textContent='Aucune ville trouvée'}catch(e){out.textContent='Recherche indisponible'}}function weatherBoard(){
+})]);if(ticket!==requestNumber)return;base=results[0].status==='fulfilled'?results[0].value:null;data=results.slice(1).map(r=>r.status==='fulfilled'&&r.value?.hourly?.time?.some((t,i)=>Number.isFinite(r.value.hourly.temperature_2m?.[i])&&t>=forecastStart())?r.value:null);$('statusEl').textContent='Requête '+new Date().toLocaleString('fr-BE')+' · '+data.filter(Boolean).length+'/'+models.length+' modèles disponibles'+(!base?' · prévision générale indisponible':'');if(base){let c=base.current;$('now').textContent=`${fmt(c.temperature_2m)} °C · Vent ${fmt(c.wind_speed_10m)} km/h · ${fmt(c.pressure_msl)} hPa · Humidité ${fmt(c.relative_humidity_2m)} %`;let d=base.daily;$('daily').innerHTML=table(['Date','Min °C','Max °C','Pluie* mm','Neige cm','Rafales'],d.time.map((t,i)=>[icon16(d.weather_code?.[i])+' '+t,...['temperature_2m_min','temperature_2m_max','precipitation_sum','snowfall_sum','wind_gusts_10m_max'].map(k=>fmt(d[k][i]))]))+'<small>* Précipitations totales, équivalent eau.</small>';let h=base.hourly;$('hours').innerHTML=table(['Heure','°C','mm','Vent','hPa'],h.time.map((t,i)=>[t.replace('T',' ')+' '+icon16(h.weather_code?.[i],h.is_day?.[i]),...['temperature_2m','precipitation','wind_speed_10m','pressure_msl'].map(k=>fmt(h[k][i]))]).filter(r=>r[0]>=c.time.replace('T',' ')).slice(0,48))}else{$('now').textContent='Données indisponibles';$('daily').textContent='—';$('hours').textContent='—'}weatherBoard();recordForecast();synthesis16();$('measure').inert=false;risk();render();bulletin(true);app20.refresh();view21.update()}function table(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}function render(){let k=$('metric').value,c=$('plot'),ctx=c.getContext('2d');c.width=Math.max(300,c.clientWidth)*2;c.height=440;let times=[...new Set(data.flatMap(d=>d?.hourly?.time||[]))].sort().filter(t=>t>=forecastStart()).slice(0,+$('duration').value);let series=data.map(d=>{let h=d?.hourly;if(!h)return [];let map=new Map(h.time.map((t,i)=>[t,h[k]?.[i]]));return times.map(t=>map.get(t))});let vals=series.flat().filter(Number.isFinite);$('legend').innerHTML=names.map((n,i)=>`<span style="color:${colors[i]}">${n}${series[i].some(Number.isFinite)?' · '+series[i].filter(Number.isFinite).length+' h':' · indisponible'}</span>`).join(' · ');if(!vals.length){$('analysis').textContent='Aucune donnée comparable.';return}let min=Math.min(...vals),max=Math.max(...vals);if(max===min)max=min+1;let w=c.width,h=c.height;ctx.font='22px system-ui';ctx.fillStyle='#b4c9df';for(let j=0;j<=4;j++){let y=20+j*90;ctx.fillText(fmt(max-(max-min)*j/4),0,y+8);ctx.strokeStyle='#34465c';ctx.beginPath();ctx.moveTo(90,y);ctx.lineTo(w-10,y);ctx.stroke()}series.forEach((s,i)=>{ctx.strokeStyle=colors[i];ctx.lineWidth=3;ctx.beginPath();let started=false;s.forEach((v,j)=>{if(!Number.isFinite(v)){started=false;return}let x=90+j*(w-105)/Math.max(1,times.length-1),y=20+(max-v)*360/(max-min);if(started)ctx.lineTo(x,y);else ctx.moveTo(x,y);started=true});ctx.stroke()});ctx.fillText(times[0]?.slice(5,16).replace('T',' ')||'',90,425);ctx.fillText(times.at(-1)?.slice(5,16).replace('T',' ')||'',w-145,425);let spreads=times.map((t,j)=>series.map(s=>s[j]).filter(Number.isFinite)).filter(a=>a.length>=2).map(a=>Math.max(...a)-Math.min(...a));$('analysis').textContent=spreads.length?`Écart moyen entre modèles : ${fmt(spreads.reduce((a,b)=>a+b,0)/spreads.length)} · écart maximal : ${fmt(Math.max(...spreads))} (unité du graphique). Comparaison descriptive, sans pondération historique.`:'Pas assez de modèles pour comparer.'}async function searchCity(){let out=$('matches');out.textContent='Recherche…';try{let u=new URL('https://geocoding-api.open-meteo.com/v1/search');u.search=new URLSearchParams({name:$('city').value,count:8,language:'fr',format:'json'});let r=await fetch(u);if(!r.ok)throw Error();let j=await r.json();out.textContent='';for(let c of j.results||[]){let b=document.createElement('button');b.style.margin='4px';b.textContent=[c.name,c.admin1,c.country].filter(Boolean).join(' – ');b.onclick=()=>{lat=c.latitude;lon=c.longitude;$('place').textContent=b.textContent;out.textContent='';load()};out.append(b)}if(!out.children.length)out.textContent='Aucune ville trouvée'}catch(e){out.textContent='Recherche indisponible'}}function weatherBoard(){
  const c=base?.current,h=base?.hourly,card=$('now');
  const num=x=>Number.isFinite(x)?x.toFixed(1).replace('.',','):'—';
  if(c&&h){
@@ -471,7 +508,7 @@ for(let i=0;i<3;i++){let series=dates.map(k=>days.get(k).find(r=>r.i===i)?.v[0])
 </script><script>let ensRun=0;
 async function ensembleLoad(){const run=++ensRun,out=document.getElementById('ensOut'),x=lat,y=lon;out.textContent='Chargement des ensembles…';const c=document.getElementById('ensChart');c.getContext('2d').clearRect(0,0,c.width,c.height);const fields=['temperature_2m','precipitation','snowfall'];const models=[['GFS / GEFS','gfs_seamless'],['ECMWF ENS','ecmwf_ifs025']];const results=await Promise.all(models.map(async ([name,id])=>{try{let p=new URLSearchParams({latitude:x,longitude:y,hourly:fields.join(','),models:id,forecast_days:'15',timezone:'GMT'});let r=await fetch('https://ensemble-api.open-meteo.com/v1/ensemble?'+p);if(!r.ok)throw Error('HTTP '+r.status);let h=(await r.json()).hourly;if(!h?.time)throw Error('Données absentes');let members={};for(let f of fields){members[f]=Object.keys(h).filter(k=>k===f||k.startsWith(f+'_member')).map(k=>h[k]);}return {name,h,members}}catch(e){return {name,error:e.message}}}));if(run!==ensRun)return;if(x!==lat||y!==lon){out.textContent='Ville modifiée : relancer le calcul.';return}out.replaceChildren();let add=(tag,t,parent=out)=>{let e=document.createElement(tag);e.textContent=t;parent.append(e);return e};let series=[];for(let r of results){add('h3',r.name);if(r.error){add('p','Indisponible : '+r.error);continue}let days={};r.h.time.forEach((t,i)=>(days[t.slice(0,10)]??=[]).push(i));let wrap=add('div','');wrap.className='scroll';let table=add('table','',wrap),head=add('tr','',table);['Jour UTC','Gel','Neige ≥ 1 cm','Précip. ≥ 1 mm','T min P10–P90','T max P10–P90'].forEach(t=>add('th',t,head));let pct=(a,fn)=>a.length?Math.round(100*a.filter(fn).length/a.length)+' % ('+a.length+')':'—';let q=(a,p)=>{let b=[...a].sort((a,b)=>a-b);return b.length?b[Math.round((b.length-1)*p)].toFixed(1):'—'};for(let [day,is] of Object.entries(days)){if(is.length!==24)continue;let vals=(f,fn)=>r.members[f].map(a=>is.map(i=>a[i])).filter(a=>a.every(Number.isFinite)).map(fn);let mins=vals(fields[0],a=>Math.min(...a)),maxs=vals(fields[0],a=>Math.max(...a)),snow=vals(fields[2],a=>a.reduce((s,v)=>s+v,0)),rain=vals(fields[1],a=>a.reduce((s,v)=>s+v,0));let tr=add('tr','',table);[day,pct(mins,v=>v<=0),pct(snow,v=>v>=1),pct(rain,v=>v>=1),q(mins,.1)+' / '+q(mins,.9),q(maxs,.1)+' / '+q(maxs,.9)].forEach(t=>add('td',t,tr))}add('small','Nombre de membres valides entre parenthèses. Les précipitations incluent la neige en équivalent eau.');let noon=r.h.time.map((t,i)=>t.endsWith('T12:00')?i:-1).filter(i=>i>=0);for(let a of r.members.temperature_2m)series.push({name:r.name,points:noon.map(i=>[Date.parse(r.h.time[i]+'Z'),a[i]])});}let pts=series.flatMap(s=>s.points).filter(p=>Number.isFinite(p[1]));if(!pts.length)return;c.width=Math.max(320,c.clientWidth*2);c.height=440;let ctx=c.getContext('2d'),lo=Math.floor(Math.min(...pts.map(p=>p[1])))-1,hi=Math.ceil(Math.max(...pts.map(p=>p[1])))+1,start=Math.min(...pts.map(p=>p[0])),end=Math.max(...pts.map(p=>p[0]));let X=t=>45+(t-start)/(end-start||1)*(c.width-65),Y=v=>30+(hi-v)/(hi-lo)*350;ctx.font='18px system-ui';ctx.fillStyle='#edf5ff';for(let v=lo;v<=hi;v+=Math.max(1,Math.ceil((hi-lo)/6))){ctx.strokeStyle='#34465c';ctx.beginPath();ctx.moveTo(45,Y(v));ctx.lineTo(c.width-20,Y(v));ctx.stroke();ctx.fillText(v,4,Y(v))}for(let s of series){ctx.strokeStyle=s.name.startsWith('GFS')?'#7dd3fc':'#fbbf24';ctx.globalAlpha=.35;ctx.beginPath();let active=false;for(let [t,v] of s.points){if(!Number.isFinite(v)){active=false;continue}if(active)ctx.lineTo(X(t),Y(v));else ctx.moveTo(X(t),Y(v));active=true}ctx.stroke()}ctx.globalAlpha=1;ctx.fillStyle='#7dd3fc';ctx.fillText('GEFS',45,420);ctx.fillStyle='#fbbf24';ctx.fillText('ECMWF',140,420);}
 </script><script>
-(()=>{const buttons=[...document.querySelectorAll('nav [data-target]')];function show(key){if(window.atlas17&&key!=='maps')atlas17.stop();document.querySelectorAll('section[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==key);buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.target===key)));if(key==='maps')atlas17.open();if(key==='scores')reliability.draw();if(key==='home'&&data.length)synthesis16();if(key==='models')render();buttons.find(b=>b.dataset.target===key)?.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);}buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.target)));show('home');})();
+(()=>{const buttons=[...document.querySelectorAll('nav [data-target]')];function show(key){if(window.view21)view21.menu(false);if(window.atlas17&&key!=='maps')atlas17.stop();document.querySelectorAll('section[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==key);buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.target===key)));if(key==='maps')atlas17.open();if(key==='scores')reliability.draw();if(key==='home'&&data.length)synthesis16();if(key==='models')render();window.scrollTo(0,0);}buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.target)));show('home');})();
 if(location.protocol==='https:' && 'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script><script>
 const logKey='arlon-forecast-v12',memory={};
@@ -757,9 +794,9 @@ function line16(id,k,title,sub){
 }
 function warnRows16(doc,now){
  const all=(n,k)=>Array.from(n.getElementsByTagNameNS('*',k)),get=(n,k)=>all(n,k)[0]?.textContent.trim()||'';
- if(doc.documentElement.localName!=='feed'||all(doc,'parsererror').length)throw Error();
+ if(doc.documentElement.localName!=='feed'||all(doc,'parsererror').length)throw Error('format');
  const updated=Date.parse(Array.from(doc.documentElement.children).find(e=>e.localName==='updated')?.textContent);
- if(!Number.isFinite(updated)||now-updated>3*3600000||updated>now+300000)throw Error();
+ if(!Number.isFinite(updated)||updated>now+300000)throw Error('format');if(now-updated>3*3600000)throw Error('ancien');
  const entries=all(doc,'entry'),rows=new Map(),skip=new Set();let partial=false;
  for(const e of entries){
  const type=get(e,'message_type')||get(e,'msgType');
@@ -777,7 +814,8 @@ function warnRows16(doc,now){
  }
  return {updated,partial,rows:[...rows.values()].sort((a,b)=>(b.level%4)-(a.level%4)||a.start-b.start)}
 }
-function drawWarnings16(info){
+function drawWarnings16(info,error){
+ const cause=error?.message==='ancien'?'Flux de plus de 3 h':error?.message==='format'?'Format illisible':error?.name==='TimeoutError'?'Délai dépassé':/^HTTP /.test(error?.message)?error.message:'Connexion indisponible';
  const now=Date.now();
  for(const id of ['lux16','be16']){
  $(id).replaceChildren();
@@ -787,9 +825,9 @@ function drawWarnings16(info){
  if(info.partial)line16(id,4,'Flux incomplet','Vérifie les avis sur la carte IRM.');
  else if(!list.length)line16(id,id==='lux16'&&info.rows.length?4:0,'Aucun avis identifié dans le flux','Consulte les flashs communaux.')
  }
- const local=info?.rows.filter(x=>x.lux&&x.end>now)||[];
- $('notice16').textContent=local.length?lights16[local[0].level]+' Luxembourg · '+local[0].event+' ›':!info||info.partial||info.rows.length?'⚪ Vérifier la vigilance IRM ›':'🟢 Aucun avis belge dans le flux ›';
- $('feed16').textContent=info?'Flux du '+date16(info.updated)+' · heure belge':'Flux absent, périmé ou illisible. Niveau inconnu.'
+ const local=info?.rows.filter(x=>x.lux&&x.end>now).sort((a,b)=>Number(a.start>now)-Number(b.start>now)||b.level%4-a.level%4)||[];
+ $('notice16').textContent=local.length?lights16[local[0].level]+' Luxembourg · '+(local[0].start>now?'à venir · ':'')+local[0].event+' ›':!info?'⚪ Vigilance inconnue · '+cause+' ›':info.partial?'⚪ Flux incomplet · consulter l’IRM ›':info.rows.length?'⚪ Avis en Belgique · Luxembourg à vérifier ›':'🟢 Aucun avis belge dans le flux ›';
+ $('feed16').textContent=info?'Flux du '+date16(info.updated)+' · heure belge':cause+' · niveau inconnu. Ouvre la carte officielle de l’IRM.'
 }
 function risks16(h,now){
  const ids=h.time.map((t,i)=>i).filter(i=>h.time[i]*1000>now).slice(0,48);
@@ -816,9 +854,9 @@ let run16=0,checked16=0;
 async function update16(){
  const run=++run16;checked16=Date.now();$('notice16').textContent='Vigilance · vérification…';$('lux16').replaceChildren();$('be16').replaceChildren();$('feed16').textContent='Vérification en cours…';$('local16').replaceChildren();$('localTime16').textContent='Calcul en cours…';
  const q=new URLSearchParams({latitude:49.71,longitude:5.82,hourly:'temperature_2m,precipitation,rain,showers,snowfall,weather_code,visibility,wind_gusts_10m',timeformat:'unixtime',forecast_days:4});
- const feed=fetch('https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium',{cache:'no-store',signal:AbortSignal.timeout(14000)}).then(async r=>{if(!r.ok)throw Error();return warnRows16(new DOMParser().parseFromString(await r.text(),'application/xml'),Date.now())});
+ const feed=fetch('https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium',{cache:'no-store',signal:AbortSignal.timeout(14000)}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);return warnRows16(new DOMParser().parseFromString(await r.text(),'application/xml'),Date.now())});
  const [official,local]=await Promise.allSettled([feed,obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]);
- if(run!==run16)return;drawWarnings16(official.value);
+ if(run!==run16)return;drawWarnings16(official.value,official.reason);
  try{const rows=risks16(local.value.hourly,Date.now());for(const x of rows)line16('local16',x.level,x.name,x.detail);
  $('localTime16').textContent='Open-Meteo · consulté le '+date16(Date.now())+' · première heure du niveau maximal prévu.';
  }catch{$('localTime16').textContent='Prévisions locales indisponibles.'}
@@ -1076,7 +1114,69 @@ update16();</script><script>var atlas17=(()=>{
  setInterval(()=>{if(visible&&!document.hidden&&Date.now()-last>600000&&map){meta=null;load(mode)}},60000);
  return {open,stop,library}
 })();
-</script><script>const app20=(()=>{
+</script><script>var view21=(()=>{
+ const ok=Number.isFinite,fmt=x=>ok(x)?x.toFixed(1).replace('.',','):'—';
+ const nav=$('menu21').parentElement;
+ function menu(open){
+ nav.classList.toggle('wide21',open);$('menu21').textContent=open?'Fermer':'☰ Menu';
+ $('menu21').setAttribute('aria-expanded',String(open));nav.scrollTop=0
+ }
+ $('menu21').onclick=()=>menu($('menu21').getAttribute('aria-expanded')!=='true');
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+ function moon(ms){
+ const d=ms/86400000-10957.5,rad=Math.PI/180,s=x=>Math.sin(rad*x);
+ const m=134.963+13.064993*d,g=357.529+.98560028*d,a=297.85+12.190749*d;
+ const angle=((a+6.289*s(m)+1.274*s(2*a-m)+.658*s(2*a)+.214*s(2*m)-1.915*s(g))%360+360)%360;
+ return [['🌑 Nouvelle lune','🌒 Premier croissant','🌓 Premier quartier','🌔 Gibbeuse croissante','🌕 Pleine lune','🌖 Gibbeuse décroissante','🌗 Dernier quartier','🌘 Dernier croissant'][Math.round(angle/45)%8],Math.round(50*(1-Math.cos(rad*angle)))]
+ }
+ function graph(h,idx){
+ const vals=idx.map(i=>h.temperature_2m?.[i]),good=vals.filter(ok);
+ $('chart21').hidden=!good.length;if(!good.length)return;
+ const lo=Math.floor(Math.min(...good))-1,hi=Math.ceil(Math.max(...good))+1;
+ const x=i=>30+285*i/Math.max(1,idx.length-1),y=t=>10+106*(hi-t)/(hi-lo);
+ let paths='',svg='<defs><linearGradient id="warm21" x2="0" y2="1"><stop stop-color="#ff9e67" stop-opacity=".45"/><stop offset="1" stop-color="#ff9e67" stop-opacity="0"/></linearGradient></defs>';
+ for(const v of [hi,(hi+lo)/2,lo])svg+='<path stroke="#ffffff22" d="M30 '+y(v)+'H315"/><text fill="#f3d9d4" font-size="10" x="27" text-anchor="end" y="'+(y(v)+3)+'">'+v+'°</text>';
+ if(lo<0&&hi>0)svg+='<path stroke="#82cdfc" stroke-dasharray="4 4" d="M30 '+y(0)+'H315"/>';
+ vals.forEach((v,i)=>{if(ok(v))paths+=(i&&ok(vals[i-1])?'L':'M')+x(i)+' '+y(v)+' '});
+ if(good.length===idx.length)svg+='<path fill="url(#warm21)" d="'+paths+'L315 116H30Z"/>';
+ svg+='<path stroke="#ffb57d" stroke-width="2.6" fill="none" stroke-linejoin="round" d="'+paths+'"/>';
+ for(const i of new Set([0,12,24,36,idx.length-1].filter(i=>i<idx.length)))svg+='<text x="'+x(i)+'" y="134" font-size="10" fill="#eadce3" text-anchor="middle">'+h.time[idx[i]].slice(11,13)+' h</text>';
+ const slider=$('pos21'),plot=$('temp21');
+ slider.max=idx.length-1;slider.value=0;
+ function choose(k){
+ const j=idx[k],t=h.time[j];slider.value=k;
+ $('detail21').textContent=t.slice(8,10)+'/'+t.slice(5,7)+' · '+t.slice(11)+'   '+sky16(h.weather_code?.[j],h.is_day?.[j])[0]+' '+fmt(vals[k])+' °C · ressenti '+fmt(h.apparent_temperature?.[j])+' °C';
+ plot.innerHTML=svg+'<path stroke="#fff1d9" stroke-dasharray="3 3" d="M'+x(k)+' 8V116"/>'+(ok(vals[k])?'<circle cx="'+x(k)+'" cy="'+y(vals[k])+'" r="5" stroke="#fff5ec" stroke-width="2" fill="#d55c37"/>':'')
+ }
+ slider.oninput=()=>choose(+slider.value);
+ function touch(evt){const r=plot.getBoundingClientRect(),width=Math.min(r.width,r.height*340/142);choose(Math.round((idx.length-1)*Math.max(0,Math.min(1,((evt.clientX-r.left-(r.width-width)/2)/width*340-30)/285))))}
+ plot.onpointerdown=touch;plot.onpointermove=e=>{if(e.buttons===1)touch(e)};choose(0)
+ }
+ function reset(){$('chart21').hidden=true;$('grid21').replaceChildren();document.body.dataset.look=''}
+ function update(){
+ reset();if(!base?.current||!base.hourly||!base.daily)return;
+ const c=base.current,h=base.hourly,d=base.daily;
+ const ids=h.time.map((_,i)=>i).filter(i=>h.time[i]>=c.time).slice(0,48);
+ graph(h,ids);
+ const i=h.time.indexOf(c.time.slice(0,13)+':00'),j=d.time.indexOf(c.time.slice(0,10));
+ const clock=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(s)?s.slice(11,16):'—';
+ const sunrise=clock(d.sunrise?.[j]),sunset=clock(d.sunset?.[j]),minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
+ const twilight=[sunrise,sunset].some(v=>Math.abs(minutes(v)-minutes(c.time.slice(11)))<=45);
+ const code=c.weather_code,look=code>=95?'storm':[45,48].includes(code)?'fog':c.snowfall>0||[71,73,75,77,85,86].includes(code)?'snow':c.precipitation>0?'rain':twilight?'dawn':c.is_day===0?'night':'day';
+ document.body.dataset.look=look;
+ if(['fog','storm'].includes(look)){const fx=document.createElement('span');fx.className=look==='fog'?'mist21':'bolt21';$('now').append(fx)}
+ const card=(l,v,s,extra='')=>'<article>'+extra+'<small>'+l+'</small><b>'+v+'</b><small>'+s+'</small></article>';
+ const deg=c.wind_direction_10m??h.wind_direction_10m?.[i],has=ok(deg)&&c.wind_speed_10m>0;
+ const dir=has?['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(deg/22.5)%16]+' · '+Math.round(deg)+'°':'—';
+ const dial='<div id="dial21"><span style="top:0">N</span><span style="bottom:0">S</span><span style="left:3px">O</span><span style="right:3px">E</span>'+(has?'<i style="transform:rotate('+deg+'deg)">↑</i>':'')+'</div>';
+ const [phase,pct]=moon(Date.now()),p=h.pressure_msl?.[i],q=h.pressure_msl?.[i+3],delta=ok(p)&&ok(q)&&i>=0?q-p:null;
+ const uv=h.uv_index?.[i],dew=c.dew_point_2m??h.dew_point_2m?.[i];
+ $('grid21').innerHTML=card('Vent · provenance',dir,fmt(c.wind_speed_10m)+' km/h · flèche vers la source',dial)+card('☀ Soleil',sunrise+' → '+sunset,'Lever et coucher · Bruxelles')+card('Indice UV',fmt(uv),'Maximum prévu '+fmt(d.uv_index_max?.[j]))+card('Point de rosée',fmt(dew)+' °C','Humidité '+(c.relative_humidity_2m??'—')+' %')+card('Pression · '+(ok(delta)?delta>.5?'↗':delta<-.5?'↘':'→':'—'),fmt(c.pressure_msl)+' hPa',ok(delta)?(delta>0?'+':'')+fmt(delta)+' hPa prévus en 3 h':'Tendance indisponible')+card('Lune · estimation',phase,pct+' % du disque éclairé')
+ }
+ return {menu,update,reset,moon}
+})();
+
+const app20=(()=>{
  const key='arlon-v20',home={x:49.71,y:5.82,n:'Arlon – Bonnert'},id=p=>p.x.toFixed(4)+','+p.y.toFixed(4);
  const config=[
  ['snow','Neige (cm/h)',0.5,0.1,50],['ice','Glissance possible'],['storm','Orage'],['wind','Rafales (km/h)',70,10,250],['rain','Pluie (mm/h)',10,0.1,200],['cold','Froid (°C)',-5,-60,10],['hot','Chaleur (°C)',30,10,60]];
@@ -1204,9 +1304,9 @@ update16();</script><script>var atlas17=(()=>{
  if(!base?.current||!base.hourly||!base.daily){for(const k of ['hours','summary','storm','winter','briefText'])el(k).textContent='Données indisponibles.';return}
  ready=true;const h=base.hourly,c=base.current,a=rows(h,c.time);
  daily(h,base.daily);experts(a);report(brief(a));
- if(c.precipitation>0||c.snowfall>0){
+ if(c.precipitation>0||c.snowfall>0||[71,73,75,77,85,86].includes(c.weather_code)){
  const fx=add($('now'),'div','');fx.className='fx20';fx.setAttribute('aria-hidden','true');
- for(let i=0;i<14;i++){const drop=add(fx,'i',c.snowfall>0?'❄':'╱');drop.style.left=(i*7+3)+'%';drop.style.animationDelay=(-i*.43)+'s'}
+ for(let i=0;i<14;i++){const drop=add(fx,'i',c.snowfall>0||[71,73,75,77,85,86].includes(c.weather_code)?'❄':'╱');drop.style.left=(i*7+3)+'%';drop.style.animationDelay=(-i*.43)+'s'}
  }
  }
  function tick(){if(!document.hidden&&cfg.cycle&&Date.now()-last>=cfg.cycle*60000)load()}
