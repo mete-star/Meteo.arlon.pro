@@ -30,7 +30,22 @@ details summary{cursor:pointer;color:#ffc795;padding:10px 0}#statusEl{margin:8px
 #roadOut>div{background:#392b40!important;border-left:4px solid var(--level,#ffc690)}
 @media(min-width:650px){#now svg{width:38%;right:0;height:195px}.stats{max-width:440px}}
 #saveReal{background:#ffb175;color:#301628;font-weight:bold}#saveReal:disabled{opacity:.5}#feedback,#nextCheck{color:#ffd18b}#pastScores{max-height:300px;margin-bottom:12px}#ranking tbody tr:first-child{color:#ffd18b}#adjust{margin-bottom:10px}</style>
-<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v1.4</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button></nav><section data-tab="scores" hidden>
+<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v1.5</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button></nav><section data-tab="scores" hidden style="background:linear-gradient(130deg,#502b41,#282032)">
+<div class="cap">Réseau IRM · température</div><h2>Vérification automatique</h2>
+<select id="awsSite" aria-label="Station de référence"><option value="6484">Buzenol</option><option value="6476">Saint-Hubert</option></select>
+<select id="awsLead" aria-label="Échéance station"><option value="24">24 h</option><option value="48">48 h</option><option value="72">72 h</option></select>
+<p id="awsNow" style="color:#ffcb88;font-size:19px"></p>
+<p id="awsState" role="status"></p><button id="awsSync">Synchroniser</button>
+<p id="awsInfo"></p><div class="scroll" id="awsTable"></div>
+<details><summary>Sources, méthode et import de secours</summary>
+<p>Buzenol se situe à environ 19 km d’Arlon–Bonnert. Les prévisions Open-Meteo sont demandées pour la station sélectionnée. Les mesures IRM et le classement restent séparés de tes observations locales et de la neige.</p>
+<p>La température sous abri est la moyenne des 10 dernières minutes. Seuls les relevés à l’heure ronde sont comparés. Horaires de Bruxelles. Échéance depuis la collecte ±30 min. N = heures vérifiées. Biais = prévision moins mesure. Ajustement après 10 mesures sur 3 dates, plafonné à 3 °C.</p>
+<p>Synchronisation à l’ouverture et à l’actualisation, puis chaque heure si l’appli reste visible. Historique local de 90 jours, rattrapage des observations sur 7 jours.</p>
+<p>Si la connexion directe échoue, enregistre le <a id="awsLink" target="_blank" rel="noopener">fichier GeoJSON de l’IRM</a> puis sélectionne-le ici.</p>
+<input id="awsFile" type="file" aria-label="Importer les observations IRM">
+<p><a href="https://opendata.meteo.be/documentation/?dataset=aws&lang=en" target="_blank" rel="noopener">IRM de Belgique · données AWS</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+<button id="awsErase">Effacer les données de cette station</button></details></section>
+<section data-tab="scores" hidden>
 <div class="cap">Vérification locale · 90 jours</div>
 <h2 id="scorePlace">Fiabilité</h2>
 <p id="storeState" role="status">Chargement…</p>
@@ -74,7 +89,7 @@ details summary{cursor:pointer;color:#ffc795;padding:10px 0}#statusEl{margin:8px
 <p id="logNote"></p>
 <small>Heures de consultation, pas de lancement des modèles. Les écarts comparent les deux dernières consultations disponibles pour cette heure. Les cumuls couvrent l’heure précédente. Un tiret indique une valeur absente ou une heure ambiguë.</small>
 <p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div id="now">Chargement des prévisions…</div><div id="strip" aria-label="Température et précipitations horaires"></div>
-<button id="refresh" onclick="load()">Actualiser ↻</button> <button onclick="$('picker').open=!$('picker').open">Changer de ville</button>
+<button id="refresh" onclick="load();stationCheck.sync()">Actualiser ↻</button> <button onclick="$('picker').open=!$('picker').open">Changer de ville</button>
 <p id="statusEl" role="status">Chargement…</p><details id="picker"><summary>Recherche et géolocalisation</summary><form onsubmit="searchCity();return false"><input id="city" placeholder="Rechercher une ville" required style="max-width:60%"> <button>OK</button></form><div id="matches"></div><p></p> <button onclick="navigator.geolocation?.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;$('place').textContent='Ma position';load()},()=>statusEl.textContent='Géolocalisation indisponible')">Ma position</button></details></section>
 <section data-tab="home" id="snowPanel"><div class="cap">Neige · prochaines 24 h</div><h2 id="verdict">Comparaison en cours…</h2><div id="balance"></div><p id="spread"></p><small>Accord sur le seuil de 1 cm, sans valeur de probabilité. Seuls les cumuls complets sont comparés.</small><div id="live"></div></section>
 <section data-tab="home" style="border:none;padding:0"><button id="goRoad" onclick="document.querySelector('[data-target=road]').click();roadLoad()"><b>Voir la météo du trajet →</b>Arlon · Useldange · Bissen · Ettelbruck</button></section><section data-tab="models"><h2>📊 Prévisions probabilistes</h2><p>Ensembles GEFS et ECMWF pour la ville sélectionnée. Fréquences brutes des membres, non calibrées.</p><button onclick="ensembleLoad()">Calculer les probabilités</button><div id="ensOut" role="status">Lancer le calcul.</div><h3>Diagramme spaghetti — température à midi UTC</h3><canvas id="ensChart"></canvas><small>Les percentiles P10–P90 décrivent la dispersion des membres, pas un intervalle de confiance garanti. Les modèles sont présentés séparément. Une journée incomplète est exclue.</small></section><section data-tab="models"><h2>🌐 Analyse atmosphérique avancée</h2><p>Profils à 850 et 500 hPa, point de rosée et altitude de l’isotherme zéro. Comparaison des modèles pour la ville sélectionnée.</p><button onclick="upperLoad()">Analyser l’atmosphère</button> <select id="upperDays" onchange="upperRender()"><option>7</option><option>10</option><option>15</option></select> jours<div id="upperOut" role="status">Lancer une analyse.</div><canvas id="upperChart" aria-label="Températures à 850 hPa"></canvas><small>Valeurs à 12 h UTC, altitude de l’isotherme en mètres au-dessus du niveau marin. Les diagnostics sont indicatifs et ne remplacent pas une analyse synoptique régionale.</small><p><a href="https://charts.ecmwf.int/" target="_blank">Cartes ECMWF</a> · <a href="https://www.wetterzentrale.de/" target="_blank">Cartes synoptiques</a></p></section><section data-tab="home"><h2>Risques sur 48 h</h2><div id="risks">En attente des données</div><small>Indicateurs automatiques, pas des alertes officielles ni des probabilités.</small></section><section data-tab="road"><h2>🚗 Vigilance routière Arlon – Ettelbruck</h2><p>Prévisions à la même heure aux quatre étapes. L’état de la chaussée et les temps de trajet ne sont pas mesurés.</p><label>Sens du trajet<br><select id="roadDirection" onchange="roadLoad()"><option value="go">Arlon → Useldange → Bissen → Ettelbruck</option><option value="back">Ettelbruck → Bissen → Useldange → Arlon</option></select></label><p id="routeLine">Arlon → Useldange → Bissen → Ettelbruck</p><label>Départ dans <select id="roadHour" onchange="roadLoad()"><option value="0">Maintenant</option><option value="3">3 heures</option><option value="6">6 heures</option><option value="12">12 heures</option><option value="24" selected>24 heures</option></select></label> <button onclick="roadLoad()">Analyser le trajet</button><div id="roadOut" role="status"></div><p><small>Échelle interne : 1 faible · 2 attention · 3 marqué · 4 fort · 5 très fort. Ne remplace pas les alertes officielles ni les conditions de circulation.</small></p><a href="https://www.meteo.be/" target="_blank">IRM</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a> · <a href="https://www.cita.lu/" target="_blank">CITA trafic</a></section><section data-tab="stations"><h2>Observatoire — stations réelles</h2><p><a href="https://aviationweather.gov/data/metar/" target="_blank">METAR officiels (Aviation Weather Center)</a> · <a href="https://www.infoclimat.fr/" target="_blank">Stations Infoclimat</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a></p><label>Station <select id="station"><option value="ELLX">Luxembourg-Findel</option><option value="EBLG">Liège</option><option value="EDFH">Francfort-Hahn</option><option value="LFJL">Metz-Nancy</option></select></label> <button onclick="getMetar()">Relever METAR</button><p id="obsstatus" role="status">Choisir une station ou saisir un relevé.</p><pre id="rawmetar" style="white-space:pre-wrap"></pre><h3>Comparer un relevé réel</h3><form id="obsform"><p><input id="obsname" required placeholder="Nom de la station"></p><p><label>Latitude <input id="obslat" type="number" step="any" min="-90" max="90" required value="49.71"></label></p><p><label>Longitude <input id="obslon" type="number" step="any" min="-180" max="180" required value="5.82"></label></p><p><label>Heure du relevé (heure locale du téléphone) <input id="obstime" type="datetime-local" required></label></p><p><label>Température °C <input id="obstemp" type="number" step="any" required></label></p><p><label>Vent km/h <input id="obswind" type="number" step="any" min="0"></label></p><p><label>Pression ramenée au niveau marin hPa <input id="obspress" type="number" step="any" min="800" max="1100"></label></p><button>Comparer au modèle</button></form><div id="obsresult" role="status"></div><small>Comparaison à la grille Open-Meteo au lieu et à l'heure du relevé. Ce n'est pas une validation d'une prévision archivée. Les stations amateurs sont saisies manuellement. Les écarts peuvent dépendre de l'altitude et de l'exposition.</small></section><section data-tab="maps"><h2>Radar et satellite</h2><p><a href="https://www.rainviewer.com/weather-radar-map-live.html" target="_blank">Radar animé RainViewer</a></p><p><a href="https://view.eumetsat.int/" target="_blank">Satellite EUMETSAT</a></p><p><a href="https://www.wetterzentrale.de/" target="_blank">Cartes des modèles européens</a></p><small>Cartes externes, ouvertes dans le navigateur.</small></section><section data-tab="models"><h2>Comparateur de modèles</h2><p><label>Durée <select id="duration" onchange="render()"><option value="24">24 h</option><option value="48" selected>48 h</option><option value="72">72 h</option><option value="168">7 jours</option></select></label></p><select id="metric" onchange="render()"><option value="temperature_2m">Température °C</option><option value="precipitation">Précipitations mm/h</option><option value="wind_speed_10m">Vent km/h</option><option value="wind_gusts_10m">Rafales km/h</option><option value="pressure_msl">Pression hPa</option><option value="snowfall">Neige cm/h</option><option value="relative_humidity_2m">Humidité %</option></select><canvas id="plot"></canvas><div id="legend"></div><p id="analysis"></p></section><section data-tab="home"><h2>Prévisions quotidiennes</h2><small>Modèle automatique Open-Meteo · jusqu’à 15 jours</small><div class="scroll" id="daily"></div></section><section data-tab="home"><h2>Prévisions horaires · 48 h</h2><div class="scroll" id="hours"></div></section><section data-tab="home"><small>Source : <a style="color:#8ed4ff" href="https://open-meteo.com/">Open-Meteo</a>. Données de modèles, pas de mesures de stations. Les écarts ne sont pas des probabilités. Alertes officielles : <a style="color:#8ed4ff" href="https://www.meteo.be/">IRM</a> / <a style="color:#8ed4ff" href="https://www.meteolux.lu/">MeteoLux</a>.</small></section><section data-tab="models"><h2>Analyse multimodèle</h2><select id="horizon" onchange="bulletin()"><option value="24">24 heures</option><option value="48">48 heures</option><option value="72">72 heures</option><option value="120">5 jours</option></select><p id="bulletin">En attente des modèles…</p><div id="scenarios" class="scroll"></div><p id="trend"></p><small>Analyse statistique locale, sans IA générative ni probabilités calibrées. Les cumuls sont des scénarios déterministes, pas des probabilités. Le verglas dépend aussi de la température de chaussée.</small></section><section data-tab="climate"><h2>Climatologie — archives depuis 1950</h2><p><label>Du <input type="date" id="clstart" min="1950-01-01"></label> <label>Au <input type="date" id="clend"></label></p><button id="clbtn" onclick="climateLoad()">Calculer le bilan</button><div id="clout" role="status">Sélectionner un jour, un mois, une année ou une période.</div><small>Source : Open-Meteo / ERA5, réanalyse sur grille, non relevés directs de station. Les extrêmes concernent la période sélectionnée, pas des records officiels. Les données récentes peuvent manquer. Les cumuls de neige représentent les chutes, pas la hauteur au sol.</small><h3>Suivi climatique mondial</h3><p><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/" target="_blank">ENSO — El Niño / La Niña (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/pna/nao.shtml" target="_blank">NAO (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml" target="_blank">AO (NOAA)</a></p><small>Liens externes, pas encore d’analyse automatique des indices ni du vortex polaire.</small></section><section data-tab="bulletins"><h2>Bulletins des météorologues</h2><p><small>Comparaison manuelle de bulletins pour une même localité et une même journée. Les liens ne sont pas collectés automatiquement.</small></p><p><a href="https://www.meteobelgique.be/" target="_blank">MétéoBelgique</a> · <a href="https://www.infoclimat.fr/" target="_blank">Infoclimat</a> · <a href="https://www.meteo.be/" target="_blank">IRM</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a></p><form id="expertForm" style="display:grid;gap:8px"><label>Source <input name="source" required placeholder="Auteur ou organisme"></label><label>Type <select name="kind"><option>Officiel</option><option>Professionnel</option><option>Amateur</option></select></label><label>Localité <input name="town" required value="Arlon"></label><label>Publication <input name="issued" type="datetime-local" required></label><label>Journée prévue <input name="valid" type="date" required></label><label>Température maximale °C <input name="temp" type="number" step="0.1"></label><label>Précipitations totales mm <input name="rain" type="number" min="0" step="0.1"></label><label>Neige fraîche cm <input name="snow" type="number" min="0" step="0.1"></label><label>Rafale maximale km/h <input name="gust" type="number" min="0" step="0.1"></label><label>Lien source <input name="url" type="url" placeholder="https://..."></label><label>Résumé personnel <textarea name="notes" rows="3" style="width:95%"></textarea></label><button>Ajouter le bulletin</button></form><p id="expertStatus" role="status"></p><div id="expertOut"></div></section><script>
@@ -317,5 +332,85 @@ const reliability=(()=>{
  };
  $('clearScores').onclick=()=>{if(key&&confirm('Effacer les scores et les prévisions locales de ce lieu, y compris dans Évolution ?')){db[key].book={};delete logs[key];persistLog();refreshHours();save();draw();$('feedback').textContent=''}};
  return {update,draw}
+})();
+const stationCheck=(()=>{
+ const sites={6484:['Buzenol',49.620358,5.587229],6476:['Saint-Hubert',50.038875,5.403753]},H=3600000,store='meteo-aws-15';
+ let cache={},token=0,active='6484',last=0,saved=true;
+ try{const x=JSON.parse(localStorage.getItem(store));if(x?.sites){cache=x.sites;if(sites[x.active])active=x.active}}catch{}
+ const current=()=>cache[active]??={temps:{},runs:{}};
+ const stamp=t=>new Date(+t).toLocaleString('fr-BE',{timeZone:'Europe/Brussels',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ const f=v=>Number.isFinite(v)?v.toFixed(2).replace('.',','):'—';
+ function persist(){
+ try{localStorage.setItem(store,JSON.stringify({sites:cache,active}));saved=true}catch{saved=false}
+ }
+ function url(){
+ return 'https://opendata.meteo.be/service/ows?'+new URLSearchParams({service:'WFS',version:'2.0.0',request:'GetFeature',typeName:'aws:aws_10min',outputFormat:'application/json',cql_filter:'code='+active,sortBy:'timestamp D',count:1010,propertyName:'code,timestamp,temp_dry_shelter_avg'})
+ }
+ function read(j,b,now){
+ let count=0;
+ for(const row of j?.features||[]){
+ const p=row?.properties;if(+p?.code!==+active)continue;
+ const t=Date.parse(p.timestamp),v=p.temp_dry_shelter_avg;
+ if(!Number.isFinite(t)||t>now||t<now-168*H||!Number.isFinite(v)||v< -60||v>60)continue;
+ if(!b.latest||t>=b.latest.t)b.latest={t,v};
+ if(t%H===0)b.temps[t]=v;
+ count++;
+ }
+ return count;
+ }
+ function record(j,b,now){
+ const h=j?.hourly;if(!Array.isArray(h?.time))return 0;
+ let count=0;
+ for(const lead of [24,48,72]){
+ const t=(Math.round(now/H)+lead)*H,i=h.time.indexOf(t/1000);if(i<0)continue;
+ const values=models.map(id=>h['temperature_2m_'+id]?.[i]??null);
+ if(!values.some(Number.isFinite))continue;
+ const id=t+'-'+lead,old=b.runs[id];
+ if(!old||Math.abs(t-now-lead*H)<Math.abs(t-old.at-lead*H))b.runs[id]={t,lead,values,at:now};
+ count++;
+ }
+ return count;
+ }
+ function render(){
+ const b=current(),l=+$('awsLead').value,now=Date.now(),a=b.latest;
+ $('awsLink').href=url();
+ $('awsNow').textContent=sites[active][0]+' · '+(a?f(a.v)+' °C · '+stamp(a.t)+(now-a.t>2*H?' · ancien relevé':''):'aucune mesure');
+ const runs=Object.values(b.runs).filter(r=>r.lead===l).sort((x,y)=>x.t-y.t),next=runs.find(r=>r.t>now),latest=runs.at(-1);
+ const matched=runs.filter(r=>r.t<=now&&Number.isFinite(b.temps[r.t]));
+ const rows=names.map((name,i)=>{
+ const valid=matched.filter(r=>Number.isFinite(r.values[i])),d=valid.map(r=>r.values[i]-b.temps[r.t]),n=d.length;
+ const avg=arr=>n?arr.reduce((a,b)=>a+b,0)/n:null,bias=avg(d);
+ const raw=latest?.t>now?latest.values[i]:null,ready=n>=10&&new Set(valid.map(r=>new Date(r.t).toLocaleDateString('fr-BE',{timeZone:'Europe/Brussels'}))).size>=3;
+ return {name,n,mae:avg(d.map(Math.abs)),bias,raw,adj:ready&&Number.isFinite(raw)?raw-Math.max(-3,Math.min(3,bias)):null}
+ }).filter(x=>x.n||Number.isFinite(x.raw)).sort((a,b)=>(a.mae??Infinity)-(b.mae??Infinity));
+ $('awsInfo').textContent=(saved?'':'Stockage indisponible · ')+matched.length+' heure(s) vérifiée(s) à '+l+' h.'+(next?' Prochaine vérification dès le '+stamp(next.t)+'. Prévisions en °C pour le '+stamp(latest.t)+'.':'');
+ $('awsTable').innerHTML=rows.length?table(['Modèle','N','Erreur absolue','Biais','Brute','Ajustée'],rows.map(x=>[x.name,x.n,f(x.mae),f(x.bias),f(x.raw),f(x.adj)])):'Aucune prévision disponible pour cette échéance.';
+ }
+ async function sync(){
+ const id=++token,b=current(),[,latitude,longitude]=sites[active];last=Date.now();
+ render();$('awsState').textContent='Synchronisation IRM et modèles…';
+ const q=new URLSearchParams({latitude,longitude,models:models.join(','),hourly:'temperature_2m',timeformat:'unixtime',timezone:'GMT',forecast_days:5});
+ const [obs,fore]=await Promise.allSettled([obsFetch(url()),obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]);
+ if(id!==token)return;
+ const now=Date.now();
+ for(const t in b.temps)if(+t<now-2160*H)delete b.temps[t];
+ for(const k in b.runs)if(b.runs[k].t<now-2160*H)delete b.runs[k];
+ const n=read(obs.value,b,now),m=record(fore.value,b,now);
+ $('awsState').textContent=(n?'IRM · '+n+' relevés lus':obs.status==='rejected'?'IRM inaccessible · import possible ci-dessous':'IRM · aucun relevé récent valide')+' · '+(m?m+' échéance(s) reçue(s)':'prévisions indisponibles');
+ persist();render()
+ }
+ $('awsSite').value=active;
+ $('awsSite').onchange=()=>{active=$('awsSite').value;sync()};
+ $('awsLead').onchange=render;$('awsSync').onclick=sync;
+ $('awsFile').onchange=async e=>{
+ const file=e.target.files[0],id=token;if(!file)return;
+ try{if(file.size>12000000)throw Error();const j=JSON.parse(await file.text());if(id!==token)return;
+ const n=read(j,current(),Date.now());if(!n)throw Error();persist();render();$('awsState').textContent=n+' relevés IRM importés.'
+ }catch{if(id===token)$('awsState').textContent='Fichier invalide, ancien ou autre station.'}finally{e.target.value=''}
+ };
+ $('awsErase').onclick=()=>{if(confirm('Effacer les archives de '+sites[active][0]+' ?')){token++;delete cache[active];persist();render();$('awsState').textContent='Archives effacées.'}};
+ const tick=()=>{if(!document.hidden&&Date.now()-last>=H)sync()};
+ setInterval(tick,60000);document.addEventListener('visibilitychange',tick);sync();
+ return {sync}
 })();
 </script></html>
