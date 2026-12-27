@@ -30,7 +30,7 @@ details summary{cursor:pointer;color:#ffc795;padding:10px 0}#statusEl{margin:8px
 #roadOut>div{background:#392b40!important;border-left:4px solid var(--level,#ffc690)}
 @media(min-width:650px){#now svg{width:38%;right:0;height:195px}.stats{max-width:440px}}
 #saveReal{background:#ffb175;color:#301628;font-weight:bold}#saveReal:disabled{opacity:.5}#feedback,#nextCheck{color:#ffd18b}#pastScores{max-height:300px;margin-bottom:12px}#ranking tbody tr:first-child{color:#ffd18b}#adjust{margin-bottom:10px}</style>
-<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v1.5</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button></nav><section data-tab="scores" hidden style="background:linear-gradient(130deg,#502b41,#282032)">
+<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v1.5.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button></nav><section data-tab="scores" hidden style="background:linear-gradient(130deg,#502b41,#282032)">
 <div class="cap">Réseau IRM · température</div><h2>Vérification automatique</h2>
 <select id="awsSite" aria-label="Station de référence"><option value="6484">Buzenol</option><option value="6476">Saint-Hubert</option></select>
 <select id="awsLead" aria-label="Échéance station"><option value="24">24 h</option><option value="48">48 h</option><option value="72">72 h</option></select>
@@ -41,7 +41,7 @@ details summary{cursor:pointer;color:#ffc795;padding:10px 0}#statusEl{margin:8px
 <p>Buzenol se situe à environ 19 km d’Arlon–Bonnert. Les prévisions Open-Meteo sont demandées pour la station sélectionnée. Les mesures IRM et le classement restent séparés de tes observations locales et de la neige.</p>
 <p>La température sous abri est la moyenne des 10 dernières minutes. Seuls les relevés à l’heure ronde sont comparés. Horaires de Bruxelles. Échéance depuis la collecte ±30 min. N = heures vérifiées. Biais = prévision moins mesure. Ajustement après 10 mesures sur 3 dates, plafonné à 3 °C.</p>
 <p>Synchronisation à l’ouverture et à l’actualisation, puis chaque heure si l’appli reste visible. Historique local de 90 jours, rattrapage des observations sur 7 jours.</p>
-<p>Si la connexion directe échoue, enregistre le <a id="awsLink" target="_blank" rel="noopener">fichier GeoJSON de l’IRM</a> puis sélectionne-le ici.</p>
+<p>Si le relais GitHub facultatif et la connexion directe échouent, enregistre le <a id="awsLink" target="_blank" rel="noopener">fichier GeoJSON de l’IRM</a> puis sélectionne-le ici.</p>
 <input id="awsFile" type="file" aria-label="Importer les observations IRM">
 <p><a href="https://opendata.meteo.be/documentation/?dataset=aws&lang=en" target="_blank" rel="noopener">IRM de Belgique · données AWS</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
 <button id="awsErase">Effacer les données de cette station</button></details></section>
@@ -343,16 +343,32 @@ const stationCheck=(()=>{
  function persist(){
  try{localStorage.setItem(store,JSON.stringify({sites:cache,active}));saved=true}catch{saved=false}
  }
- function url(){
- return 'https://opendata.meteo.be/service/ows?'+new URLSearchParams({service:'WFS',version:'2.0.0',request:'GetFeature',typeName:'aws:aws_10min',outputFormat:'application/json',cql_filter:'code='+active,sortBy:'timestamp D',count:1010,propertyName:'code,timestamp,temp_dry_shelter_avg'})
+ function url(site=active,path='ows',count=1010){
+ return 'https://opendata.meteo.be/service/'+path+'?'+new URLSearchParams({service:'WFS',version:'2.0.0',request:'GetFeature',typeName:'aws:aws_10min',outputFormat:'application/json',cql_filter:'code='+site,sortBy:'timestamp D',count})
+ }
+ async function obtain(site){
+ const sources=[['IRM',url(site)],['IRM via GitHub','https://raw.githubusercontent.com/mete-star/Meteo.arlon.pro/main/irm-'+site+'.json'],['IRM · 24 h',url(site,'aws/ows',145)]];
+ const issues=[];
+ const candidates=await Promise.all(sources.map(async ([name,address])=>{
+ try{
+ const json=await obsFetch(address);
+ if(site!==active)return;
+ const tmp={temps:{}};
+ if(read(json,tmp,Date.now()))return {name,json,at:tmp.latest.t};
+ issues.push(name+' · aucune mesure récente');
+ }catch(e){issues.push(name+' · '+(e.name==='AbortError'?'délai dépassé':e.name==='SyntaxError'?'format inattendu':/^HTTP /.test(e.message)?e.message:'connexion refusée ou indisponible'))}
+ }));
+ const valid=candidates.filter(Boolean).sort((a,b)=>b.at-a.at);
+ return {features:valid.flatMap(x=>x.json.features).reverse(),source:valid[0]?.name,issues:issues.join(' / ')};
  }
  function read(j,b,now){
- let count=0;
+ const seen=new Set();let count=0;
  for(const row of j?.features||[]){
- const p=row?.properties;if(+p?.code!==+active)continue;
- const t=Date.parse(p.timestamp),v=p.temp_dry_shelter_avg;
+ const p=Object.fromEntries(Object.entries(row?.properties||{}).map(([k,v])=>[k.toLowerCase(),v]));if(+p?.code!==+active)continue;
+ if(!/(Z|[+-]\d{2}:?\d{2})$/i.test(p.timestamp))continue;
+ const t=Date.parse(p.timestamp),raw=p.temp_dry_shelter_avg,v=typeof raw==='string'&&raw.trim()?Number(raw):raw;
  if(!Number.isFinite(t)||t>now||t<now-168*H||!Number.isFinite(v)||v< -60||v>60)continue;
- if(!b.latest||t>=b.latest.t)b.latest={t,v};
+ if(seen.has(t))count--;seen.add(t);if(!b.latest||t>=b.latest.t)b.latest={t,v};
  if(t%H===0)b.temps[t]=v;
  count++;
  }
@@ -383,20 +399,20 @@ const stationCheck=(()=>{
  const raw=latest?.t>now?latest.values[i]:null,ready=n>=10&&new Set(valid.map(r=>new Date(r.t).toLocaleDateString('fr-BE',{timeZone:'Europe/Brussels'}))).size>=3;
  return {name,n,mae:avg(d.map(Math.abs)),bias,raw,adj:ready&&Number.isFinite(raw)?raw-Math.max(-3,Math.min(3,bias)):null}
  }).filter(x=>x.n||Number.isFinite(x.raw)).sort((a,b)=>(a.mae??Infinity)-(b.mae??Infinity));
- $('awsInfo').textContent=(saved?'':'Stockage indisponible · ')+matched.length+' heure(s) vérifiée(s) à '+l+' h.'+(next?' Prochaine vérification dès le '+stamp(next.t)+'. Prévisions en °C pour le '+stamp(latest.t)+'.':'');
+ $('awsInfo').textContent=(matched.length===0&&next?'La première comparaison attend une mesure à l’heure prévue. ':'')+(saved?'':'Stockage indisponible · ')+matched.length+' heure(s) vérifiée(s) à '+l+' h.'+(next?' Prochaine vérification dès le '+stamp(next.t)+'. Prévisions en °C pour le '+stamp(latest.t)+'.':'');
  $('awsTable').innerHTML=rows.length?table(['Modèle','N','Erreur absolue','Biais','Brute','Ajustée'],rows.map(x=>[x.name,x.n,f(x.mae),f(x.bias),f(x.raw),f(x.adj)])):'Aucune prévision disponible pour cette échéance.';
  }
  async function sync(){
  const id=++token,b=current(),[,latitude,longitude]=sites[active];last=Date.now();
  render();$('awsState').textContent='Synchronisation IRM et modèles…';
  const q=new URLSearchParams({latitude,longitude,models:models.join(','),hourly:'temperature_2m',timeformat:'unixtime',timezone:'GMT',forecast_days:5});
- const [obs,fore]=await Promise.allSettled([obsFetch(url()),obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]);
+ const [obs,fore]=await Promise.allSettled([obtain(active),obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]);
  if(id!==token)return;
  const now=Date.now();
  for(const t in b.temps)if(+t<now-2160*H)delete b.temps[t];
  for(const k in b.runs)if(b.runs[k].t<now-2160*H)delete b.runs[k];
  const n=read(obs.value,b,now),m=record(fore.value,b,now);
- $('awsState').textContent=(n?'IRM · '+n+' relevés lus':obs.status==='rejected'?'IRM inaccessible · import possible ci-dessous':'IRM · aucun relevé récent valide')+' · '+(m?m+' échéance(s) reçue(s)':'prévisions indisponibles');
+ $('awsState').textContent=(n?obs.value.source+' · '+n+' relevés distincts':(obs.value?.issues||'Échec de la synchronisation'))+' · '+(m?m+' échéance(s) reçue(s)':'prévisions indisponibles');
  persist();render()
  }
  $('awsSite').value=active;
