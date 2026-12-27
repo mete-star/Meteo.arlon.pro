@@ -14,7 +14,7 @@
 #at17,#phase17{color:#ffcb90}
 #legend17,#base17,#geo17{font-size:13px;color:#eddae3}
 #msg17{margin:8px 0}
-</style><style>
+#controls18{padding-top:10px}#field18{width:100%;margin:5px 0}#valid18{color:#ffc585;font-size:14px}#scale18{display:flex;gap:2px;margin-top:8px}#scale18 span{flex:1;font-size:10px;font-weight:bold;text-align:center;padding:5px 0;color:#231628;border-radius:5px}#map17.fc18 .leaflet-tooltip{display:none}#map17 .tag18{font:700 13px/21px system-ui;text-align:center;white-space:nowrap}#map17 .tag18 span{display:block;color:white;text-shadow:1px 1px 2px #111,0 0 3px #111,-1px -1px 2px #111;font:700 10px/16px system-ui}#atlas17 .modes17:has(#forecast17) button{flex-basis:40%}#forecast17{font-weight:bold}#table18 td{padding:10px 4px}</style><style>
 :root{color-scheme:dark;--hot:#ffad69;--line:#ffffff1a}
 html{background:#181421}
 body{background:radial-gradient(ellipse 75% 420px at 85% 0,#63314180,transparent),#181421;color:#fff4ea;margin:0 auto;padding:18px 14px 60px;font:15px/1.45 system-ui}
@@ -46,7 +46,7 @@ details summary{cursor:pointer;color:#ffc795;padding:10px 0}#statusEl{margin:8px
 #roadOut>div{background:#392b40!important;border-left:4px solid var(--level,#ffc690)}
 @media(min-width:650px){#now svg{width:38%;right:0;height:195px}.stats{max-width:440px}}
 #saveReal{background:#ffb175;color:#301628;font-weight:bold}#saveReal:disabled{opacity:.5}#feedback,#nextCheck{color:#ffd18b}#pastScores{max-height:300px;margin-bottom:12px}#ranking tbody tr:first-child{color:#ffd18b}#adjust{margin-bottom:10px}</style>
-<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v1.7</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button></nav><section data-tab="warnings" hidden>
+<h1>☀ Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v1.8</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="climate" aria-selected="false">Climat</button><button type="button" data-target="road" aria-selected="false">Route</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button></nav><section data-tab="warnings" hidden>
 <div class="cap">Belgique · IRM via MeteoAlarm</div><h2>Vigilance météo</h2>
 <p><a href="https://www.meteo.be/fr/meteo/avertissements/carte-de-belgique" target="_blank" rel="noopener">Carte officielle des provinces ↗</a></p>
 <p><a href="https://www.meteo.be/fr/meteo/avertissements/flashs-meteo" target="_blank" rel="noopener">Flashs IRM par commune · Arlon ↗</a></p>
@@ -130,14 +130,21 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <details><summary>Poids des modèles et méthode</summary><div id="weights16" class="scroll"></div>Après 10 mesures locales sur 3 dates, correction du biais limitée à 3 °C. Poids initial 1, puis 2 / (1 + erreur absolue moyenne en °C), limité entre 0,5 et 2. Accord = 100 × min(1, nombre de modèles / 5) / (1 + écart extrême en °C / 5).</details></section>
 <section data-tab="home" id="snowPanel"><div class="cap">Neige · prochaines 24 h</div><h2 id="verdict">Comparaison en cours…</h2><div id="balance"></div><p id="spread"></p><small>Accord sur le seuil de 1 cm, sans valeur de probabilité. Seuls les cumuls complets sont comparés.</small><div id="live"></div></section>
 <section data-tab="home" style="border:none;padding:0"><button id="goRoad" onclick="document.querySelector('[data-target=road]').click();roadLoad()"><b>Voir la météo du trajet →</b>Arlon · Useldange · Bissen · Ettelbruck</button></section><section data-tab="models"><h2>📊 Prévisions probabilistes</h2><p>Ensembles GEFS et ECMWF pour la ville sélectionnée. Fréquences brutes des membres, non calibrées.</p><button onclick="ensembleLoad()">Calculer les probabilités</button><div id="ensOut" role="status">Lancer le calcul.</div><h3>Diagramme spaghetti — température à midi UTC</h3><canvas id="ensChart"></canvas><small>Les percentiles P10–P90 décrivent la dispersion des membres, pas un intervalle de confiance garanti. Les modèles sont présentés séparément. Une journée incomplète est exclue.</small></section><section data-tab="models"><h2>🌐 Analyse atmosphérique avancée</h2><p>Profils à 850 et 500 hPa, point de rosée et altitude de l’isotherme zéro. Comparaison des modèles pour la ville sélectionnée.</p><button onclick="upperLoad()">Analyser l’atmosphère</button> <select id="upperDays" onchange="upperRender()"><option>7</option><option>10</option><option>15</option></select> jours<div id="upperOut" role="status">Lancer une analyse.</div><canvas id="upperChart" aria-label="Températures à 850 hPa"></canvas><small>Valeurs à 12 h UTC, altitude de l’isotherme en mètres au-dessus du niveau marin. Les diagnostics sont indicatifs et ne remplacent pas une analyse synoptique régionale.</small><p><a href="https://charts.ecmwf.int/" target="_blank">Cartes ECMWF</a> · <a href="https://www.wetterzentrale.de/" target="_blank">Cartes synoptiques</a></p></section><section data-tab="home"><h2>Risques sur 48 h</h2><div id="risks">En attente des données</div><small>Indicateurs automatiques, pas des alertes officielles ni des probabilités.</small></section><section data-tab="road"><h2>🚗 Vigilance routière Arlon – Ettelbruck</h2><p>Prévisions à la même heure aux quatre étapes. L’état de la chaussée et les temps de trajet ne sont pas mesurés.</p><label>Sens du trajet<br><select id="roadDirection" onchange="roadLoad()"><option value="go">Arlon → Useldange → Bissen → Ettelbruck</option><option value="back">Ettelbruck → Bissen → Useldange → Arlon</option></select></label><p id="routeLine">Arlon → Useldange → Bissen → Ettelbruck</p><label>Départ dans <select id="roadHour" onchange="roadLoad()"><option value="0">Maintenant</option><option value="3">3 heures</option><option value="6">6 heures</option><option value="12">12 heures</option><option value="24" selected>24 heures</option></select></label> <button onclick="roadLoad()">Analyser le trajet</button><div id="roadOut" role="status"></div><p><small>Échelle interne : 1 faible · 2 attention · 3 marqué · 4 fort · 5 très fort. Ne remplace pas les alertes officielles ni les conditions de circulation.</small></p><a href="https://www.meteo.be/" target="_blank">IRM</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a> · <a href="https://www.cita.lu/" target="_blank">CITA trafic</a></section><section data-tab="stations"><h2>Observatoire — stations réelles</h2><p><a href="https://aviationweather.gov/data/metar/" target="_blank">METAR officiels (Aviation Weather Center)</a> · <a href="https://www.infoclimat.fr/" target="_blank">Stations Infoclimat</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a></p><label>Station <select id="station"><option value="ELLX">Luxembourg-Findel</option><option value="EBLG">Liège</option><option value="EDFH">Francfort-Hahn</option><option value="LFJL">Metz-Nancy</option></select></label> <button onclick="getMetar()">Relever METAR</button><p id="obsstatus" role="status">Choisir une station ou saisir un relevé.</p><pre id="rawmetar" style="white-space:pre-wrap"></pre><h3>Comparer un relevé réel</h3><form id="obsform"><p><input id="obsname" required placeholder="Nom de la station"></p><p><label>Latitude <input id="obslat" type="number" step="any" min="-90" max="90" required value="49.71"></label></p><p><label>Longitude <input id="obslon" type="number" step="any" min="-180" max="180" required value="5.82"></label></p><p><label>Heure du relevé (heure locale du téléphone) <input id="obstime" type="datetime-local" required></label></p><p><label>Température °C <input id="obstemp" type="number" step="any" required></label></p><p><label>Vent km/h <input id="obswind" type="number" step="any" min="0"></label></p><p><label>Pression ramenée au niveau marin hPa <input id="obspress" type="number" step="any" min="800" max="1100"></label></p><button>Comparer au modèle</button></form><div id="obsresult" role="status"></div><small>Comparaison à la grille Open-Meteo au lieu et à l'heure du relevé. Ce n'est pas une validation d'une prévision archivée. Les stations amateurs sont saisies manuellement. Les écarts peuvent dépendre de l'altitude et de l'exposition.</small></section><section data-tab="maps" id="atlas17" hidden>
-<div class="cap">Arlon · Grande Région</div><h2>Radar et satellite</h2>
-<div class="modes17"><button id="rain17" aria-pressed="true">🌧️ Radar</button><button id="sat17" aria-pressed="false">🛰️ Satellite</button><button id="li17" aria-pressed="false">⚡ Éclairs</button></div>
+<div class="cap">Arlon · Grande Région</div><h2>Cartes météo</h2>
+<div class="modes17"><button id="rain17" aria-pressed="true">🌧️ Radar</button><button id="sat17" aria-pressed="false">🛰️ Satellite</button><button id="li17" aria-pressed="false">⚡ Éclairs</button><button id="forecast17" aria-pressed="false">Prévisions</button></div><div id="controls18" hidden>
+<label>Carte de prévision<br><select id="field18">
+<option value="t">🌡️ Température · °C</option><option value="w">💨 Vent et direction · km/h</option><option value="g">🌬️ Rafales · km/h</option><option value="p">🧭 Pression · hPa</option><option value="s">❄️ Neige cumulée · cm</option></select></label>
+<div class="bar17"><b id="valid18"></b><select aria-label="Échéance" id="lead18">
+<option value="1">+1 h</option><option value="3">+3 h</option><option value="6">+6 h</option><option value="12">+12 h</option><option value="24" selected>+24 h</option><option value="48">+48 h</option><option value="72">+72 h</option></select></div>
+<div id="scale18"></div>
+</div>
+
 <div id="map17" aria-label="Carte interactive des observations météo"></div>
 <div id="base17"></div>
 <div class="bar17"><b id="at17">—</b><button id="sync17">Actualiser ↻</button></div>
 <div id="anim17"><div class="bar17"><button id="play17" disabled>▶ Lire</button><input id="seek17" aria-label="Heure du radar" type="range" min="0" max="0" value="0" disabled></div><div class="bar17"><small id="from17"></small><small id="to17"></small></div></div>
 <p id="msg17" role="status">Ouvre la carte pour charger les observations.</p>
-<div id="legend17"></div>
+<div id="legend17"></div><div id="summary18" hidden><p id="picked18"></p><small>Touche la carte pour obtenir la valeur à un point précis.</small><div id="table18"></div><details><summary>Autres localités</summary><div id="others18"></div></details></div>
 <p><label>Opacité <input id="opacity17" type="range" min="20" max="100" value="78"></label></p>
 <div class="modes17"><button id="arlon17">Arlon</button><button id="track17">Trajet</button><button id="gps17">Ma position</button><button id="eu17">Europe</button></div>
 <p id="geo17" role="status"></p>
@@ -606,10 +613,96 @@ function check16(){if(!document.hidden&&Date.now()-checked16>=600000)update16()}
 document.addEventListener('visibilitychange',check16);setInterval(check16,60000);
 update16();</script><script>var atlas17=(()=>{
  const e=id=>document.getElementById(id+'17'),stops=[['Arlon',49.683,5.816],['Useldange',49.76967,5.98154],['Bissen',49.78733,6.0654],['Ettelbruck',49.847,6.105]];
- const wms='https://view.eumetsat.int/geoserver/wms',modes=['rain','sat','li'];
+ const wms='https://view.eumetsat.int/geoserver/wms',modes=['rain','sat','li','forecast'];
  let map,path,dot,layer,mode='rain',frames=[],host='',turn=0,paint=0,phaseId=0,timer,playing=false,opening,selected,meta,last=0,waiting,visible=false;
  const msg=t=>e('msg').textContent=t;
  const stamp=t=>new Date(t).toLocaleString('fr-BE',{timeZone:'Europe/Brussels',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ const ui=id=>document.getElementById(id+'18');
+ const towns=[...stops,['Bonnert',49.71,5.82],['Bastogne',50.003,5.719],['Virton',49.568,5.532],['Habay',49.73,5.647],['Martelange',49.832,5.737],['Luxembourg',49.611,6.132],['Wiltz',49.966,5.932],['Esch-sur-Alzette',49.496,5.98],['Mersch',49.748,6.106],['Longwy',49.52,5.76],['Echternach',49.812,6.422],['Clervaux',50.054,6.03],['Neufchâteau',49.84,5.44],['Trèves',49.756,6.64],['Libramont',49.919,5.377],['Aubange',49.568,5.805]];
+ const specs={
+ t:['temperature_2m','°C',[-5,0,10,20,30],'Température de l’air à 2 m.'],
+ w:['wind_speed_10m','km/h',[10,20,30,50,70],'Vent à 10 m. La flèche indique où souffle le vent.'],
+ g:['wind_gusts_10m','km/h',[30,50,70,90,110],'Rafale maximale sur l’heure qui précède l’échéance.'],
+ p:['pressure_msl','hPa',[990,1000,1010,1020,1030],'Pression ramenée au niveau de la mer.'],
+ s:['snowfall','cm',[0.1,1,3,5,10],'Chutes de neige cumulées depuis l’heure de départ, sans déduction de la fonte.']
+ };
+ const palette=['#c1afff','#8bcaff','#80e4ce','#ffdc86','#ffa65b','#ff8499'];
+ let report,baseTime=0,request18=0,custom,updated18=0;
+ function sample18(h,k,start,len){
+ const arr=h?.[specs[k][0]],i=h?.time?.indexOf(start+len*3600);
+ if(!arr||!(i>=0)||!Number.isFinite(arr[i]))return null;
+ let v=arr[i];
+ if(k==='s'){
+ v=0;
+ for(let j=0;j<len;j++){
+ if(h.time[i-j]!==start+(len-j)*3600||!Number.isFinite(arr[i-j])||arr[i-j]<0)return null;
+ v+=arr[i-j]
+ }
+ v=Math.round(v*100)/100
+ }
+ const direction=h.wind_direction_10m?.[i];
+ const arrow=k==='w'&&v>0&&Number.isFinite(direction)?['↓','↙','←','↖','↑','↗','→','↘'][Math.round(direction/45)%8]:'';
+ const color=palette[specs[k][2].filter(c=>v>=c).length];
+ return {v,color,text:arrow+(k==='s'&&v>0&&v<.1?'<0,1':v.toFixed(k==='s'||k==='t'?1:0).replace('.',','))}
+ }
+ function label18(v){return v?'<b style="background:'+v.color+';color:#211625;padding:3px 6px;border-radius:7px">'+v.text.replace('<','&lt;')+'</b>':'—'}
+ function query18(list){
+ const q=new URLSearchParams({latitude:list.map(t=>t[1].toFixed(4)).join(','),longitude:list.map(t=>t[2].toFixed(4)).join(','),hourly:Object.values(specs).map(x=>x[0]).concat('wind_direction_10m').join(','),timeformat:'unixtime',timezone:'GMT',forecast_days:5,wind_speed_unit:'kmh'});
+ return obsFetch('https://api.open-meteo.com/v1/forecast?'+q)
+ }
+ async function locate18(x,y){
+ const id=++request18;custom=null;
+ ui('picked').textContent='Prévision du point en cours…';
+ try{
+ const obj=await query18([['',x,y]]);
+ if(id!==request18||mode!=='forecast')return;
+ custom={x,y,h:obj.hourly};draw18()
+ }catch{if(id===request18)ui('picked').textContent='Point indisponible.'}
+ }
+ function draw18(){
+ if(mode!=='forecast'||!map)return;
+ const k=ui('field').value,len=+ui('lead').value,[,unit,limits,note]=specs[k];
+ ui('scale').innerHTML=palette.map((c,i)=>'<span style="background:'+c+'">'+(i?'≥ '+limits[i-1]:'&lt; '+limits[0])+'</span>').join('');
+ e('legend').textContent=note+' Couleurs indicatives, indépendantes de la vigilance IRM.';
+ if(!report)return;
+ clear();layer=L.layerGroup().addTo(map);
+ ui('valid').textContent=stamp((baseTime+len*3600)*1000)+' · '+unit;
+ e('at').textContent='Départ '+stamp(baseTime*1000);
+ const values=report.map(h=>sample18(h,k,baseTime,len));
+ const used=[],size=map.getSize();
+ function mark(name,x,y,value){
+ if(!value)return;
+ const p=map.latLngToContainerPoint([x,y]);
+ if(p.x<30||p.y<13||p.x>size.x-30||p.y>size.y-20||used.some(a=>Math.abs(p.x-a.x)<68&&Math.abs(p.y-a.y)<41))return;
+ used.push(p);
+ const icon=L.divIcon({className:'tag18',iconSize:[68,40],iconAnchor:[34,20],html:label18(value)+'<span>'+name+'</span>'});
+ L.marker([x,y],{icon,title:name,interactive:false}).addTo(layer)
+ }
+ if(custom){
+ const v=sample18(custom.h,k,baseTime,len);
+ mark('Point',custom.x,custom.y,v);
+ ui('picked').textContent='Point '+custom.x.toFixed(3)+' / '+custom.y.toFixed(3)+' · '+(v?v.text+' '+unit:'indisponible')
+ }
+ towns.forEach(([n,x,y],i)=>mark(n,x,y,values[i]));
+ const valid=values.filter(Boolean);
+ msg('Open-Meteo · '+valid.length+'/'+towns.length+' lieux · '+(used.length?'Zoome pour séparer les localités.':'Reviens sur Arlon ou touche la carte.')+' Heure belge.');
+ ui('table').innerHTML=table(['Trajet',unit],stops.map(([n],i)=>[n,label18(values[i])]));
+ ui('others').innerHTML=table(['Grande Région',unit],towns.slice(4).map(([n],i)=>[n,label18(values[i+4])]))
+ }
+ async function get18(id){
+ msg('Prévisions régionales en cours…');
+ if(report&&Date.now()-updated18<600000&&Math.floor(Date.now()/3600000)*3600===baseTime){draw18();return}
+ report=null;custom=null;request18++;ui('valid').textContent='';ui('picked').textContent='';ui('table').replaceChildren();ui('others').replaceChildren();
+ draw18();
+ try{
+ const all=await query18(towns);if(turn!==id)return;
+ if(!Array.isArray(all)||all.length!==towns.length)throw Error();
+ report=all.map(x=>x?.hourly);
+ baseTime=Math.floor(Date.now()/3600000)*3600;updated18=Date.now();draw18()
+ }catch{if(turn===id)msg('Prévisions régionales indisponibles. Réessaie avec Actualiser.')}
+ }
+ ui('field').onchange=ui('lead').onchange=draw18;
+
  function pause(){clearTimeout(timer);playing=false;e('play').textContent='▶ Lire'}
  function clear(){paint++;clearTimeout(waiting);if(layer)layer.remove();layer=null}
  function stop(){visible=false;pause()}
@@ -631,7 +724,7 @@ update16();</script><script>var atlas17=(()=>{
  if(![r,a,s].every(Number.isFinite))return 'Type indéterminé';
  return s>0?(r+a>0?'🌧️ ❄️ Mixte':'❄️ Neige'):r+a>0?'🌧️ Pluie':'Aucune pluie ou neige prévue'
  }
- async function point(x,y,name){
+ async function point(x,y,name){if(mode==='forecast')return locate18(x,y);
  const id=++phaseId;
  if(dot)dot.remove();
  dot=L.circleMarker([x,y],{radius:6,color:'#fff',fillColor:'#7043c9',fillOpacity:1,interactive:false}).addTo(map);
@@ -706,14 +799,14 @@ update16();</script><script>var atlas17=(()=>{
  }});
  return new Tile(template,options)
  }
- function display(){
+ function display(){if(mode==='forecast'){draw18();return}
  clear();const id=paint,opacity=+e('opacity').value/100;
  let errors=0;
  if(mode==='rain'){
  const f=frames[+e('seek').value];if(!f)return;
  e('at').textContent=stamp(f.time*1000);
  layer=radarLayer(host+f.path+'/256/{z}/{x}/{y}/2/1_1.png',{maxNativeZoom:7,maxZoom:14,opacity,attribution:'<a href="https://www.rainviewer.com/">RainViewer</a>',updateWhenIdle:true,keepBuffer:0});
- layer.on('tileerror',()=>errors++)
+ layer.on('tileerror',()=>errors++);layer.on('tileloadstart',()=>{if(id===paint)msg('Chargement radar · '+stamp(f.time*1000)+'…')})
  }else{
  if(!selected)return;
  const bounds=map.getBounds(),sz=map.getSize(),a=L.CRS.EPSG3857.project(bounds.getSouthWest()),b=L.CRS.EPSG3857.project(bounds.getNorthEast());
@@ -723,19 +816,24 @@ update16();</script><script>var atlas17=(()=>{
  }
  msg('Chargement de l’image…');
  function failed(){if(id!==paint)return;pause();clear();msg(mode==='rain'&&recent.length>=90?'Limite radar atteinte. Réessaie dans une minute.':'Image indisponible ou incomplète. Consulte les cartes des fournisseurs ci-dessous.')}
- waiting=setTimeout(failed,15000);
+ waiting=setTimeout(failed,12000);
  layer.once('error',failed).once('load',()=>{
  if(id!==paint)return;clearTimeout(waiting);if(errors){failed();return}
- msg(mode==='rain'?'Radar · heure de Bruxelles · '+frames.length+' images':selected.title||selected.name);
+ msg(mode==='rain'?'Radar chargé · heure de Bruxelles · '+frames.length+' images':selected.title||selected.name);
  if(playing)timer=setTimeout(next,+e('seek').value===frames.length-1?1450:850)
  }).addTo(map)
  }
  function next(){if(!playing||!visible||document.hidden){pause();return}e('seek').value=(+e('seek').value+1)%frames.length;display()}
  async function load(k){
- const id=++turn;mode=k;pause();clear();frames=[];selected=null;last=Date.now();
+ const id=++turn;mode=k;request18++;pause();clear();frames=[];selected=null;last=Date.now();
  for(const x of modes)e(x).setAttribute('aria-pressed',String(x===k));
  e('anim').hidden=k!=='rain';e('at').textContent='—';e('from').textContent=e('to').textContent='';e('play').disabled=e('seek').disabled=true;
  e('legend').textContent=k==='rain'?'RainViewer · pluie et neige en couleurs distinctes. Zoom radar natif limité à 7. Une zone vide peut être hors couverture.':k==='sat'?'EUMETSAT · image satellite européenne, dernière vue proposée par la couche.':'EUMETSAT · activité électrique vue depuis l’espace, sans localisation précise des impacts au sol.';
+ const fc=k==='forecast';
+ ui('controls').hidden=ui('summary').hidden=!fc;e('phase').parentElement.hidden=fc;
+ e('opacity').parentElement.parentElement.hidden=fc;
+ document.getElementById('map17').classList.toggle('fc18',fc);
+ if(fc){await get18(id);return}
  msg('Recherche des observations…');
  try{
  if(k==='rain'){
@@ -753,13 +851,13 @@ update16();</script><script>var atlas17=(()=>{
  }
  async function open(){
  visible=true;
- try{await library();if(!visible)return;if(!map)init();map.invalidateSize({pan:false});if(!last||Date.now()-last>600000){meta=null;load(mode)}else if(!layer)display()}
+ try{await library();if(!visible)return;if(!map)init();map.invalidateSize({pan:false});if(!last||Date.now()-last>600000){meta=null;load(mode)}else if(!layer||mode==='forecast')display()}
  catch{msg('Carte non chargée. Utilise les liens directs ci-dessous.')}
  }
  for(const k of modes)e(k).onclick=()=>{mode=k;if(map)load(k);else open()};
  e('play').onclick=()=>{if(playing)pause();else{playing=true;e('play').textContent='Ⅱ Pause';next()}};
  e('seek').oninput=()=>{pause();display()};e('opacity').oninput=()=>layer?.setOpacity(+e('opacity').value/100);
- e('sync').onclick=()=>{meta=null;last=0;open()};
+ e('sync').onclick=()=>{meta=null;last=0;updated18=0;open()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(visible)open()});
  setInterval(()=>{if(visible&&!document.hidden&&Date.now()-last>600000&&map){meta=null;load(mode)}},60000);
  return {open,stop}
