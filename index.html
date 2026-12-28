@@ -135,8 +135,8 @@ body nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=d
 @media(max-width:350px){body{padding-inline:7px}body nav[aria-label=Modules]{gap:2px}#top #now{padding-inline:9px}}
 body.motion20 #now svg.hills40{animation:none}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.4.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v4.4.1</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.5</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v4.5</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -486,8 +486,8 @@ Colle le texte puis valide avec Commit changes. Dans Actions → Stations Arlon,
 <div class="tabs44"><button id="a44">0–24 h</button><button id="b44">24–48 h</button><button id="c44">48–72 h</button></div>
 <strong id="period44"></strong><small id="status44" role="status"></small>
 <button id="reload44">Actualiser ↻</button>
-<article><h3>Évolution des sorties</h3>
-<select id="model44" aria-label="Modèle"><option value="gfs_global">GFS</option><option value="ecmwf_ifs025">ECMWF IFS</option></select>
+<article><h3>8 cycles · 48 h</h3>
+<select id="model44" aria-label="Indicateur"><option value="0">Température moyenne · °C</option><option value="1">Précipitations · mm</option><option value="2">Neige fraîche · cm</option></select>
 <div id="runs44"></div>
 <small>Heures d’initialisation en UTC. Une sortie récente peut encore être en calcul. Température moyenne, précipitations totales en équivalent eau et neige fraîche sur la même période.</small></article>
 <article><h3>Probabilités par ensemble</h3>
@@ -500,7 +500,7 @@ Colle le texte puis valide avec Commit changes. Dans Actions → Stations Arlon,
 </div></details><div id="prob44"></div>
 <small>Fréquence brute parmi les scénarios complets de chaque ensemble, sans correction statistique locale. Le calcul demande au moins 10 scénarios par indicateur. Les seuils de pluie, neige et chaleur incluent la valeur choisie. Le gel est strictement sous le seuil.</small></article>
 <details><summary>Sources et méthode</summary>
-<p>Les 24 heures commencent à l’heure ronde en cours lors du chargement. Les températures sont prises au début de chaque heure, les cumuls à sa fin. Les ensembles sont les dernières séries disponibles indépendamment du modèle choisi au-dessus. Un tiret indique une série insuffisante.</p>
+<p>Les 24 heures commencent à l’heure ronde en cours lors du chargement. Les températures sont prises au début de chaque heure, les cumuls à sa fin. Les ensembles sont les dernières séries disponibles indépendamment des cycles affichés au-dessus. Un tiret indique une série insuffisante.</p>
 <a href="https://open-meteo.com/en/docs/single-runs-api" target="_blank" rel="noopener">Open-Meteo · archives</a> · <a href="https://open-meteo.com/en/docs/ensemble-api" target="_blank" rel="noopener">Ensembles</a></details>
 </section>
 <section id="report43" data-tab="report43" hidden>
@@ -2962,24 +2962,47 @@ window.lab44=(()=>{
  ['a','b','c'].forEach((k,i)=>e(k).setAttribute('aria-pressed',String(i===offset)));
  const t=anchor+offset*24*H;
  e('period').textContent=stamp(t)+' → '+stamp(t+24*H)+' · Bruxelles';
- const a=runs.map(r=>({...r,v:summary(r.h)})),valid=a.filter(r=>r.v.every(ok));
- let msg='Deux sorties complètes sont nécessaires pour comparer.';
- if(valid.length>=2){
- const [x,y]=valid,d=x.v.map((v,i)=>v-y.v[i]);
- msg='Du '+utc(y.t)+' au '+utc(x.t)+' UTC · '+d.map((v,i)=>['température','précipitations','neige'][i]+' '+(Math.abs(v)<.005?'stable':(v>0?'+':'')+fmt(v)+[' °C',' mm',' cm'][i])).join(' · ')
+ const m=+e('model').value||0,unit=['°C','mm','cm'][m],cols=['#ffc084','#79e4df'],labels=['GFS','ECMWF'];
+ const a=runs.map(r=>({t:r.t,v:r.p.map(p=>summary(p.h)[m])}));
+ const valid=a.filter(r=>r.v.every(ok)),all=a.flatMap(r=>r.v).filter(ok);
+ const digits=v=>ok(v)?v.toFixed(2).replace('.',','):'—';
+ let chart='',msg='Il faut deux cycles communs pour comparer les révisions.';
+ if(all.length){
+ let lo=Math.min(...all),hi=Math.max(...all);
+ if(m)lo=0;
+ if(hi-lo<.1){hi+=.1;if(!m)lo-=.1}
+ const x=i=>297-i*35,y=v=>112-95*(v-lo)/(hi-lo);
+ chart='<svg role="img" aria-label="Évolution des huit cycles, du plus ancien au plus récent" viewBox="0 0 316 158" style="width:100%;display:block;margin:10px 0">';
+ for(const v of [hi,(hi+lo)/2,lo])chart+='<path stroke="#ffffff30" d="M47 '+y(v)+'H310"/><text x="43" y="'+(y(v)+4)+'" text-anchor="end" fill="#eedfee" font-size="11">'+digits(v)+'</text>';
+ a.forEach((r,i)=>{
+ chart+='<text x="'+x(i)+'" y="134" font-size="12" text-anchor="middle" fill="#fff">'+iso(r.t).slice(11,13)+'h</text>';
+ if(i===7||iso(a[i+1].t).slice(0,10)!==iso(r.t).slice(0,10))chart+='<text x="'+x(i)+'" y="150" font-size="11" text-anchor="middle" fill="#e1c4cf">'+utc(r.t).slice(0,5)+'</text>';
+ r.v.forEach((v,j)=>{
+ if(!ok(v))return;
+ const prev=a[i-1]?.v[j];
+ if(ok(prev))chart+='<path stroke="'+cols[j]+'" stroke-width="2.5" '+(j?'stroke-dasharray="5 3"':'')+' d="M'+x(i)+' '+y(v)+' L'+x(i-1)+' '+y(prev)+'"/>';
+ chart+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(j?2.8:5)+'" fill="'+cols[j]+'"/>'
+ })
+ });chart+='</svg>'
  }
- e('runs').innerHTML=table(['UTC','°C','mm','cm'],a.map(r=>[utc(r.t),...r.v.map(fmt)]))+'<p>'+msg+'</p>'+a.filter(r=>!r.v.some(ok)).map(r=>'<small>'+utc(r.t)+' UTC · '+(r.err||'période incomplète')+'</small>').join('');
+ if(valid.length>=2){
+ const [p,q]=valid,d=p.v.map((v,j)=>+(v.toFixed(2)-q.v[j].toFixed(2)).toFixed(2));
+ const direction=d.map(Math.sign);
+ const text=direction.every(x=>x===1)?['Les deux modèles revoient la température à la hausse.','Les deux modèles augmentent le cumul prévu.','Les deux modèles augmentent le cumul de neige.'][m]:direction.every(x=>x===-1)?['Les deux modèles revoient la température à la baisse.','Les deux modèles réduisent le cumul prévu.','Les deux modèles réduisent le cumul de neige.'][m]:direction.every(x=>!x)?'Les deux prévisions restent stables.':direction.includes(0)?'Un seul modèle change sa prévision.':'Les modèles évoluent en sens opposés.';
+ msg='<strong>'+text+'</strong><small>Derniers cycles communs · '+utc(q.t)+' → '+utc(p.t)+' UTC</small>'+d.map((v,j)=>labels[j]+' <b style="color:'+(v>0?'#ff8b89':v<0?'#80ccff':'#ddd')+'">'+(v>0?'↑ +':v<0?'↓ ':'→ ')+digits(v)+' '+unit+'</b>').join(' · ')+'<small>Écart entre modèles au dernier cycle commun · '+digits(Math.abs(p.v[0]-p.v[1]))+' '+unit+'</small>'
+ }
+ e('runs').innerHTML='<small style="color:#ffc084">● GFS ━　<span style="color:#79e4df">● ECMWF ┄</span>　'+unit+' · UTC</small>'+chart+msg+table(['Cycle UTC','GFS','ECMWF'],a.map(r=>[utc(r.t),...r.v.map(digits)]))+(all.length<16?'<small>— Sortie attendue, période incomplète ou requête en échec.</small>':'')+(runs.some(r=>r.p.some(p=>p.err==='quota atteint'))?'<small>Quota atteint. Réessaie plus tard.</small>':'');
  const blocks=[['Gel','ice','temperature_2m','min','°C'],['Neige','snow','snowfall','sum','cm'],['Pluie','rain','rain','sum','mm'],['Chaleur','hot','temperature_2m','max','°C']];
  e('prob').innerHTML=blocks.map(([label,id,k,op,u])=>{
  const threshold=+e(id).value;
  const pair=ens.map(o=>members(o.h,k,threshold,op));
  return '<strong>'+label+(op==='min'?' &lt; ':' ≥ ')+fmt(threshold)+' '+u+'</strong><div class="pair44">'+pair.map(({n,y,p},j)=>'<div>'+(j?'ECMWF':'GEFS')+'<br><b>'+(ok(p)?p+' %':'—')+'</b><i><u style="width:'+(p||0)+'%;background:'+(j?'#7edacd':'#ffaf74')+'"></u></i>'+ (ok(p)?y+' sur '+n:ens[j].err||n+' complets')+'</div>').join('')+'</div>'
  }).join('');
- e('status').textContent='Consultation du '+stamp(last)+' · '+valid.length+'/4 sorties complètes · '+ens.filter(r=>r.h).length+'/2 ensembles reçus';
+ e('status').textContent='Consultation du '+stamp(last)+' · '+valid.length+'/8 cycles communs · '+ens.filter(r=>r.h).length+'/2 ensembles reçus';
  }
  async function refresh(force=false){
  if(!active)return;
- const model=e('model').value,k=[lat,lon,model].join(',');
+ const k=[lat,lon].join(',');
  if(!force&&k===city&&Date.now()-last<900000){if(!pending)draw();return}
  city=k;last=Date.now();anchor=Math.floor(last/H)*H;const cycle=Math.floor(last/(6*H))*6*H,ticket=++seq;
  pending=true;e('town').textContent=$('place').textContent;e('period').textContent='';e('status').textContent='Lecture des archives et des ensembles…';e('runs').innerHTML=e('prob').innerHTML='';e('reload').disabled=true;
@@ -2990,21 +3013,31 @@ window.lab44=(()=>{
  if(!r.hourly?.time?.length)throw Error();return {h:r.hourly}
  }catch(err){return {err:err.message==='HTTP 429'?'quota atteint':err.message==='HTTP 400'?'requête refusée ou sortie absente':'source indisponible'}}
  }
- const requests=[0,1,2,3].map(async i=>{const t=cycle-i*6*H;return {t,...await read('single-runs',{models:model,run:iso(t),hourly:'temperature_2m,precipitation,snowfall'})}});
  const sets=['gfs_seamless','ecmwf_ifs025'].map(async models=>{
  const r=await read('ensemble',{models,hourly:'temperature_2m,snowfall,rain'});
  if(r.err?.startsWith('requête'))return read('ensemble',{models,hourly:'temperature_2m,snowfall'});
  return r
  });
- const result=await Promise.all([...requests,...sets]);if(seq!==ticket)return;
- runs=result.slice(0,4);ens=result.slice(4);pending=false;e('reload').disabled=false;draw()
+ const fresh=Array.from({length:8},(_,i)=>({t:cycle-i*6*H,p:[{},{}]}));
+ let index=0,done=0,limited=false;
+ async function worker(){
+ while(ticket===seq&&index<16&&!limited){
+ const n=index++,r=fresh[Math.floor(n/2)],j=n%2,models=['gfs_global','ecmwf_ifs025'][j];
+ r.p[j]=await read('single-runs',{models,run:iso(r.t),forecast_days:6,hourly:'temperature_2m,precipitation,snowfall'});
+ if(ticket!==seq)return;
+ if(r.p[j].err==='quota atteint')limited=true;
+ e('status').textContent='Archives consultées · '+(++done)+'/16'
+ }
+ }
+ const [results]=await Promise.all([Promise.all(sets),worker(),worker(),worker(),worker()]);if(seq!==ticket)return;
+ runs=fresh;ens=results;pending=false;e('reload').disabled=false;draw()
  }
  ['a','b','c'].forEach((k,i)=>e(k).onclick=()=>{offset=i;if(!pending)draw()});
  for(const k of ['ice','rain','snow','hot']){
  try{const saved=localStorage.getItem('lab44'+k);if(saved!==null&&[...e(k).options].some(o=>o.value===saved))e(k).value=saved}catch{}
  e(k).onchange=()=>{try{localStorage.setItem('lab44'+k,e(k).value)}catch{}if(!pending)draw()}
  }
- e('model').onchange=e('reload').onclick=()=>refresh(true);
+ e('model').onchange=()=>{if(!pending&&runs.length)draw()};e('reload').onclick=()=>refresh(true);
  return {toggle(on){active=on;if(on)refresh()},refresh}
 })();
 window.report43=(()=>{
