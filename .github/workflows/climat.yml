@@ -14,32 +14,39 @@ jobs:
       - name: Lire et contrôler les indices
         run: |
           python3 - <<'PY'
-          import datetime as dt, json, urllib.request as web
+          import csv, datetime as dt, json, urllib.request as web
           sources = {
-              'nao':'products/precip/CWlink/pna/norm.nao.daily.b500101.current.ascii',
-              'ao':'products/precip/CWlink/daily_ao_index/norm.daily.ao.cdas.z1000.19500101_current.ascii',
-              'enso':'data/indices/RONI.ascii.txt'
+              'nao':'norm.daily.nao.cdas.z500.19500101_current.csv',
+              'ao':'norm.daily.ao.cdas.z1000.19500101_current.csv',
+              'enso':'https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt'
           }
           months='DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ'.split()
           result={}
           for k,path in sources.items():
               try:
-                  with web.urlopen('https://www.cpc.ncep.noaa.gov/'+path,timeout=40) as response:
-                      lines=response.read().decode('ascii','ignore').splitlines()
+                  urls=[path] if k=='enso' else ['https://'+host+'/cwlinks/'+path for host in ('ftp.cpc.ncep.noaa.gov','www.ftp.cpc.ncep.noaa.gov')]
                   rows={}
-                  for line in lines:
+                  for url in urls:
                       try:
-                          a=line.split()
-                          if k=='enso':
-                              date=dt.date(int(a[1]),months.index(a[0])+1,1)
-                              value=float(a[2])
-                          else:
-                              date=dt.date(*map(int,a[:3]))
-                              value=float(a[3])
-                          if 1950<=date.year and date<=dt.date.today() and abs(value)<=15:
-                              rows[date]=' '.join(a[:3 if k=='enso' else 4])
-                      except (IndexError,ValueError,OverflowError,TypeError):
-                          continue
+                          with web.urlopen(url,timeout=30) as response:
+                              lines=response.read().decode('utf-8-sig','replace').splitlines()
+                          for a in (map(str.split,lines) if k=='enso' else csv.reader(lines)):
+                              try:
+                                  if k=='enso':
+                                      d=dt.date(int(a[1]),months.index(a[0])+1,1)
+                                      val=float(a[2])
+                                      prefix=f'{a[0]} {d.year}'
+                                  else:
+                                      d=dt.date(*map(int,a[:3]))
+                                      val=float(a[3])
+                                      prefix=d.strftime('%Y %m %d')
+                                  if 1950<=d.year and d<=dt.date.today() and abs(val)<=15:
+                                      rows[d]=f'{prefix} {val}'
+                              except (IndexError,ValueError,TypeError,OverflowError):
+                                  continue
+                          if rows: break
+                      except Exception as ex:
+                          print(k,url,str(ex)[:100])
                   if not rows: raise ValueError('Aucune valeur valide')
                   result[k]='\n'.join(rows[d] for d in sorted(rows)[-36:])
                   print(k,max(rows))
@@ -47,6 +54,7 @@ jobs:
                   print('::warning::'+k+' '+str(err)[:160])
           if not result: raise SystemExit('Aucun indice valide')
           with open('indices.json','w') as f: json.dump(result,f)
+          if len(result)<3: open('incomplet','w').close()
           PY
       - name: Publier les indices
         env:
@@ -68,3 +76,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -qm "Indices NOAA"
           git push origin HEAD:climat
+
+      - name: Vérifier les trois sources
+        run: |
+          test ! -f incomplet
+          jq -e '.nao and .ao and .enso' indices.json >/dev/null
