@@ -1,0 +1,48 @@
+name: Vigilance Belgique et Luxembourg
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '8,38 * * * *'
+permissions:
+  contents: write
+concurrency: meteoalarm-vigilance
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lire les deux flux officiels
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/flux"
+          cd "$RUNNER_TEMP/flux"
+          for country in belgium luxembourg; do
+            if curl --proto '=https' -fsSL --max-time 25 --retry 2 --max-filesize 3000000 "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-$country" -o tmp.xml && python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("tmp.xml").getroot(); assert r.tag=="{http://www.w3.org/2005/Atom}feed" and r.findtext("{*}updated")'; then
+              mv tmp.xml "$country.xml"
+            else
+              echo "::warning::Flux indisponible pour $country"
+            fi
+          done
+          test -f belgium.xml || test -f luxembourg.xml
+      - name: Publier seulement les flux sur la branche vigilance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git init -q -b vigilance
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/vigilance; then
+            git fetch --depth=1 origin refs/heads/vigilance
+            git reset --mixed FETCH_HEAD
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$RUNNER_TEMP"/flux/{belgium,luxembourg}.xml . 2>/dev/null || true
+          for country in belgium luxembourg; do
+            if test -f "$country.xml"; then git add "$country.xml"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -qm "Actualisation Meteoalarm"
+            git push origin HEAD:refs/heads/vigilance
+          fi
