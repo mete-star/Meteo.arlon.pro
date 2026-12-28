@@ -135,8 +135,8 @@ body nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=d
 @media(max-width:350px){body{padding-inline:7px}body nav[aria-label=Modules]{gap:2px}#top #now{padding-inline:9px}}
 body.motion20 #now svg.hills40{animation:none}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.0</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v4.0</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.0.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v4.0.1</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -365,6 +365,66 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <div class="cap">Réseau d’observations</div><h2 id="town39"></h2>
 <button id="go39">Actualiser ↻</button> <select id="filter39" aria-label="Réseau"><option value="all">Tous les réseaux</option><option value="off">Officielles</option><option value="am">Amateurs</option></select>
 <small id="status39" role="status"></small>
+<details style="margin:15px 0"><summary>Installer le relais Stations</summary>
+<p>Ce relais indépendant de la vigilance demande les observations publiques de la région toutes les 20 minutes. Il utilise un droit d’écriture pour publier mesures.json sur la branche stations. Aucune position personnelle envoyée au relais.</p>
+<textarea id="yaml401" readonly style="width:100%" rows="4">name: Stations Arlon
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: &#x27;4,24,44 * * * *&#x27;
+permissions:
+  contents: write
+concurrency: stations-arlon
+jobs:
+  mesures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Collecter les observations publiques
+        run: |
+          python3 - &lt;&lt;&#x27;PY&#x27;
+          import json, urllib.request as web, urllib.parse as url, concurrent.futures as cf
+          sources={&#x27;metar&#x27;:&#x27;https://aviationweather.gov/api/data/metar?format=json&amp;hours=3&amp;ids=ELLX,EBLG,EDFH,LFJL&#x27;,
+                   &#x27;sc&#x27;:&#x27;https://data.sensor.community/airrohr/v1/filter/area=49.78,5.96,50&#x27;}
+          for k in (&#x27;6484&#x27;,&#x27;6476&#x27;):
+              sources[k]=&#x27;https://opendata.meteo.be/service/ows?&#x27;+url.urlencode(dict(service=&#x27;WFS&#x27;,version=&#x27;2.0.0&#x27;,request=&#x27;GetFeature&#x27;,typeName=&#x27;aws:aws_10min&#x27;,outputFormat=&#x27;application/json&#x27;,cql_filter=&#x27;code=&#x27;+k,sortBy=&#x27;timestamp D&#x27;,count=6))
+          def get(k):
+              try:
+                  req=web.Request(sources[k],headers={&#x27;User-Agent&#x27;:&#x27;MeteoArlonPro/4.0.1 (github.com/mete-star/Meteo.arlon.pro)&#x27;})
+                  with web.urlopen(req,timeout=25) as r: a=json.load(r)
+                  if k==&#x27;sc&#x27;:
+                      a=[{i:x.get(i) for i in (&#x27;sensor&#x27;,&#x27;timestamp&#x27;,&#x27;location&#x27;,&#x27;sensordatavalues&#x27;)} for x in a if str(x[&#x27;location&#x27;].get(&#x27;indoor&#x27;)).lower() in (&#x27;0&#x27;,&#x27;false&#x27;) and any(v[&#x27;value_type&#x27;]==&#x27;temperature&#x27; for v in x[&#x27;sensordatavalues&#x27;])]
+                  if not (a.get(&#x27;features&#x27;) if k.isdigit() else a): raise ValueError(&#x27;vide&#x27;)
+                  print(k,&#x27;OK&#x27;)
+                  return k,a
+              except Exception as ex:
+                  print(k,str(ex)[:100])
+                  return k,None
+          with cf.ThreadPoolExecutor(4) as pool: data=dict(pool.map(get,sources))
+          if not any(data.values()): raise SystemExit(&#x27;Aucune source disponible&#x27;)
+          with open(&#x27;mesures.json&#x27;,&#x27;w&#x27;) as f: json.dump(data,f,allow_nan=False)
+          PY
+      - name: Publier sur la branche stations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b stations
+          git config user.name &quot;github-actions[bot]&quot;
+          git config user.email &quot;41898282+github-actions[bot]@users.noreply.github.com&quot;
+          git remote add origin &quot;https://github.com/$GITHUB_REPOSITORY.git&quot;
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/stations; then
+            git fetch --depth=1 origin stations
+            git reset --mixed FETCH_HEAD
+          fi
+          git add mesures.json
+          git diff --cached --quiet &amp;&amp; exit 0
+          git commit -qm &quot;Observations météo&quot;
+          git push origin HEAD:stations
+</textarea>
+<button onclick="const a=$('yaml401');a.select();navigator.clipboard.writeText(a.value).then(()=>this.textContent='Copié ✓',()=>this.textContent='Copie le texte sélectionné')">Copier le relais Stations</button>
+<p><a target="_blank" rel="noopener" href="https://github.com/mete-star/Meteo.arlon.pro/new/main?filename=.github%2Fworkflows%2Fstations.yml">Créer stations.yml sur GitHub ↗</a></p>
+Colle le texte puis valide avec Commit changes. Dans Actions → Stations Arlon, lance Run workflow sur main. Après la fin, reviens ici et actualise.</details>
 <div id="map39" hidden></div>
 <small>Orange · ville sélectionnée. Bleu · IRM ou METAR. Vert · capteur extérieur amateur. Les distances sont à vol d’oiseau. Touche un point pour afficher le relevé.</small>
 <div id="list39"></div>
@@ -752,7 +812,28 @@ function risk(){let out=$('risks');if(!base?.hourly||!base.current){out.textCont
 function localInput(d){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
 $('obstime').value=localInput(new Date());
 async function obsFetch(url){let c=new AbortController();let timer=setTimeout(()=>c.abort(),15000);try{let r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
-async function getMetar(){let s=$('obsstatus');s.textContent='Recherche du METAR…';$('rawmetar').textContent='';try{let j=await obsFetch('https://aviationweather.gov/api/data/metar?format=json&hours=3&ids='+$('station').value);let m=j[0];if(!m||!Number.isFinite(m.temp)||!Number.isFinite(m.lat)||!Number.isFinite(m.lon)||!Number.isFinite(m.obsTime))throw Error('Relevé incomplet');$('obsname').value=m.icaoId;$('obslat').value=m.lat;$('obslon').value=m.lon;$('obstime').value=localInput(new Date(m.obsTime*1000));$('obstemp').value=m.temp;$('obswind').value=Number.isFinite(m.wspd)?(m.wspd*1.852).toFixed(1):'';$('obspress').value='';$('rawmetar').textContent=m.rawOb||'';s.textContent='METAR reçu. Vérifier puis comparer. QNH non assimilé automatiquement à la pression modèle.'; }catch(e){s.textContent='METAR inaccessible depuis ce navigateur (réseau ou restriction CORS). Ouvrir le lien officiel et saisir le relevé manuellement.'}}
+let cache401,until401=0;
+function limit401(p,ms=8500){
+ return new Promise((resolve,reject)=>{
+ const t=setTimeout(()=>reject(Error('Délai dépassé')),ms);
+ Promise.resolve(p).then(v=>{clearTimeout(t);resolve(v)},err=>{clearTimeout(t);reject(err)})
+ })
+}
+function relay401(){
+ if(!cache401||Date.now()>until401){
+ until401=Date.now()+30000;
+ cache401=limit401(obsFetch('https://raw.githubusercontent.com/mete-star/Meteo.arlon.pro/stations/mesures.json?t='+Math.floor(Date.now()/60000)),6500)
+ }
+ return cache401
+}
+async function metar401(code){
+ function read(a){
+ const m=a.filter(x=>x.icaoId===code&&Number.isFinite(x.temp)&&Number.isFinite(x.obsTime)&&x.obsTime*1000<=Date.now()&&Date.now()-x.obsTime*1000<10800000).sort((a,b)=>b.obsTime-a.obsTime)[0];
+ if(!m)throw Error('METAR absent');return [m]
+ }
+ return Promise.any([limit401(obsFetch('https://aviationweather.gov/api/data/metar?format=json&hours=3&ids='+code)).then(read),relay401().then(j=>read(j.metar))])
+}
+async function getMetar(){let s=$('obsstatus');s.textContent='Recherche du METAR…';$('rawmetar').textContent='';try{let j=await metar401($('station').value);let m=j[0];if(!m||!Number.isFinite(m.temp)||!Number.isFinite(m.lat)||!Number.isFinite(m.lon)||!Number.isFinite(m.obsTime))throw Error('Relevé incomplet');$('obsname').value=m.icaoId;$('obslat').value=m.lat;$('obslon').value=m.lon;$('obstime').value=localInput(new Date(m.obsTime*1000));$('obstemp').value=m.temp;$('obswind').value=Number.isFinite(m.wspd)?(m.wspd*1.852).toFixed(1):'';$('obspress').value='';$('rawmetar').textContent=m.rawOb||'';s.textContent='METAR reçu. Vérifier puis comparer. QNH non assimilé automatiquement à la pression modèle.'; }catch(e){s.textContent='METAR inaccessible depuis ce navigateur (réseau ou restriction CORS). Ouvrir le lien officiel et saisir le relevé manuellement.'}}
 $('obsform').addEventListener('submit',async e=>{e.preventDefault();let out=$('obsresult');out.textContent='Comparaison en cours…';try{let d=new Date($('obstime').value);if(!Number.isFinite(+d)||Math.abs(Date.now()-d)>7*86400000)throw Error('Choisir un relevé des sept derniers jours.');let u=new URL('https://api.open-meteo.com/v1/forecast');u.search=new URLSearchParams({latitude:$('obslat').value,longitude:$('obslon').value,hourly:'temperature_2m,wind_speed_10m,pressure_msl',timezone:'GMT',past_days:7,forecast_days:1});let j=await obsFetch(u);let h=j.hourly;let i=h.time.reduce((best,t,k)=>Math.abs(Date.parse(t+'Z')-d)<Math.abs(Date.parse(h.time[best]+'Z')-d)?k:best,0);if(Math.abs(Date.parse(h.time[i]+'Z')-d)>3600000)throw Error('Pas de donnée proche du relevé');let rows=[];for(let [label,id,key] of [['Température °C','obstemp','temperature_2m'],['Vent km/h','obswind','wind_speed_10m'],['Pression hPa','obspress','pressure_msl']]){if($(id).value==='')continue;let v=Number($(id).value),m=h[key][i];if(Number.isFinite(m))rows.push([label,v.toFixed(1),m.toFixed(1),(v-m).toFixed(1)])}out.innerHTML=table(['Variable','Station','Modèle','Écart'],rows);let note=document.createElement('p');note.textContent=$('obsname').value+' · modèle à '+h.time[i]+' UTC · écart = station moins modèle';out.append(note)}catch(e){out.textContent='Comparaison impossible : '+e.message}});
 
 let lastSnapshot=null;
@@ -2961,10 +3042,10 @@ window.net39=(()=>{
  dist=(x,y)=>{const r=Math.PI/180;return 12742*Math.asin(Math.min(1,Math.hypot(Math.sin((x-lat)*r/2),Math.sqrt(Math.cos(x*r)*Math.cos(lat*r))*Math.sin((y-lon)*r/2))))},
  valid=o=>ok(o.t)&&ok(o.x)&&ok(o.y)&&ok(o.v)&&o.v>=-60&&o.v<=60&&o.t<=Date.now()&&Date.now()-o.t<3*H;
  let seq=0,token=0,active=false,map,layer,rows=[],selected,place='',last=0;
- const irm=async(id,name,x,y)=>{
+ const irm=async(id,name,x,y,via=false)=>{
  const q=new URLSearchParams({service:'WFS',version:'2.0.0',request:'GetFeature',typeName:'aws:aws_10min',outputFormat:'application/json',cql_filter:'code='+id,sortBy:'timestamp D',count:6});
- for(const path of ['ows','aws/ows'])try{
- const j=await obsFetch('https://opendata.meteo.be/service/'+path+'?'+q);
+ for(const path of (via?['github']:['ows','aws/ows']))try{
+ const j=via?(await relay401())[id]:await obsFetch('https://opendata.meteo.be/service/'+path+'?'+q);
  for(const r of j.features){
  const p=Object.fromEntries(Object.entries(r.properties).map(([k,v])=>[k.toLowerCase(),v]));
  if(+p.code!==id)continue;
@@ -2977,7 +3058,7 @@ window.net39=(()=>{
  async function findel(){
  const site={id:'ELLX',name:'Luxembourg-Findel',x:49.6266,y:6.2115};
  try{
- const m=(await obsFetch('https://aviationweather.gov/api/data/metar?format=json&hours=3&ids=ELLX'))[0];
+ const m=(await metar401('ELLX'))[0];
  const o={...site,src:'METAR',t:m.obsTime*1000,v:num(m.temp),w:mul(num(m.wspd,0,250),1.852),p:num(m.altim,850,1100)};
  if(m.icaoId==='ELLX'&&valid(o))return [o]
  }catch{}
@@ -2994,8 +3075,8 @@ window.net39=(()=>{
  }
  throw Error()
  }
- async function amateurs(){
- const json=await obsFetch('https://data.sensor.community/airrohr/v1/filter/area='+lat.toFixed(3)+','+lon.toFixed(3)+',25'),m=new Map();
+ async function amateurs(via=false){
+ const json=via?(await relay401()).sc:await obsFetch('https://data.sensor.community/airrohr/v1/filter/area='+lat.toFixed(3)+','+lon.toFixed(3)+',25'),m=new Map();
  for(const r of json){
  const loc=r.location,id=num(r.sensor?.id,1,1e10);if(!loc||!['0','false'].includes(String(loc.indoor))||!id)continue;
  const a=Object.fromEntries((r.sensordatavalues||[]).map(v=>[v.value_type,v.value]));
@@ -3041,7 +3122,7 @@ window.net39=(()=>{
  const id=++token,box=e('list'),k=e('filter').value;
  const visible=rows.filter(o=>valid(o)&&(k==='am'?o.am:k==='off'?!o.am:true));
  box.replaceChildren();e('station').hidden=true;e('map').hidden=true;
- if(!visible.length){box.textContent='Aucun relevé récent disponible pour ce filtre.';return}
+ if(!visible.length){box.textContent='Aucun relevé récent pour ce filtre. Vérifie le relais Stations ci-dessous.';return}
  for(const o of visible){
  const b=document.createElement('button');b.style.cssText='display:block;width:100%;margin:7px 0;text-align:left;border-left:4px solid '+(o.am?'#83dbb2':'#91cfff');
  b.textContent=o.name+' · '+fmt(o.v)+' °C · '+fmt(o.km)+' km · '+stamp(o.t)+(Date.now()-o.t>H?' · ancien':'');b.onclick=()=>show(o);box.append(b)
@@ -3061,11 +3142,13 @@ window.net39=(()=>{
  if(!force&&key===place&&Date.now()-last<600000){render();return}
  last=0;place=key;const id=++seq;token++;rows=[];e('town').textContent=$('place').textContent;
  e('status').textContent='Recherche de mesures récentes…';e('go').disabled=true;e('map').hidden=e('station').hidden=true;e('list').replaceChildren();
- const jobs=[irm(6484,'Buzenol',49.620358,5.587229),irm(6476,'Saint-Hubert',50.038875,5.403753),findel(),amateurs()];
- const results=await Promise.allSettled(jobs);if(id!==seq)return;
- rows=results.flatMap(r=>r.value||[]).filter(valid).map(o=>({...o,km:dist(o.x,o.y)})).sort((a,b)=>a.km-b.km);
+ const both=(fn,...args)=>Promise.any([fn(...args),fn(...args,true).then(a=>{if(!a.length)throw Error();return a})]);
+ const jobs=[both(irm,6484,'Buzenol',49.620358,5.587229),both(irm,6476,'Saint-Hubert',50.038875,5.403753),findel(),both(amateurs)];
+ const results=await Promise.allSettled(jobs.map(p=>limit401(p,11000)));if(id!==seq)return;
+  rows=results.flatMap(r=>r.value||[]).filter(valid).map(o=>({...o,km:dist(o.x,o.y)})).sort((a,b)=>a.km-b.km);
  e('status').textContent=results.map((r,i)=>['Buzenol','Saint-Hubert','Findel','Amateurs'][i]+' · '+(r.status==='rejected'?'indisponible':r.value.length)).join('  /  ');
- last=rows.length?Date.now():0;e('go').disabled=false;render()
+ last=rows.length?Date.now():0;e('go').disabled=false;render();
+ relay401().then(j=>{if(id===seq)e('status').textContent+=j.metar?' · Relais accessible':' · Relais sans METAR'},()=>{if(id===seq)e('status').textContent+=' · Relais Stations inaccessible'})
  }
  e('go').onclick=()=>refresh(true);e('filter').onchange=render;
  return {toggle(on){active=on;if(on)refresh();else{seq++;token++;e('go').disabled=false}},refresh}
