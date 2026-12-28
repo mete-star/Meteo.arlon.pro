@@ -117,8 +117,8 @@ body[data-look=rain] #now:before,body[data-look=storm] #now:before,body[data-loo
 nav[aria-label=Modules] button.filtered31{display:none!important}
 #picker{scroll-margin-top:100px}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v3.1</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.2</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v3.2</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -354,6 +354,28 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <article><h3>Atlantique et Arctique</h3><div id="nao23"></div><div id="ao23"></div><small>Une phase négative peut favoriser des circulations propices aux descentes froides en Europe. Le trajet des masses d’air reste déterminant pour Arlon.</small></article>
 <article><h3>El Niño et La Niña</h3><div id="enso23"></div><small>RONI · anomalie relative sur trois mois dans le Pacifique tropical. Le signe seul ne confirme pas un épisode et ne détermine pas la météo belge.</small></article>
 <small>Sources · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> et NOAA CPC. Si un indice est bloqué, ouvre sa source puis importe le fichier texte correspondant.</small></div></section>
+<section id="obs32" data-tab="obs32" hidden>
+<style>
+#obs32 article{background:linear-gradient(130deg,#39243e,#432638);border:1px solid #ffffff20;border-radius:20px;padding:14px;margin:12px 0;line-height:1.55}
+#obs32 h3{margin:0 0 10px;color:#ffd299}#obs32 small{display:block;line-height:1.5;margin:8px 0}#obs32 select{width:100%;min-width:0;padding:9px;font-size:15px}
+#obs32 .pair32{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}#obs32 .pair32 div{background:#21162e99;padding:10px;border-radius:14px;font-size:.86rem}#obs32 b{color:#ffd191}#obs32 .pair32 b{display:block;font-size:1.15rem}
+#obs32 td,#obs32 th{font-size:.84rem;padding:8px 3px}#obs32 input,#obs32 svg{width:100%;display:block;accent-color:#ffb275}#obs32 svg{touch-action:pan-y}#obs32 summary{padding:9px 0}#obs32 progress{width:100%;accent-color:#ffaa78}
+</style>
+<div class="cap">Climat local · depuis 1950</div><h2 id="town32"></h2>
+<small>Référence 1991–2020 · les valeurs ERA5 sont des estimations sur une grille, y compris les extrêmes. Pour les records officiels, consulte les stations météorologiques.</small>
+<button id="go32">Charger les archives</button><progress id="prog32" hidden></progress><small id="state32" role="status"></small>
+<div id="content32" hidden>
+<div class="pair32"><select id="period32" aria-label="Période"><option value="0">Année entière</option><option value="13">Hiver</option></select><select id="year32" aria-label="Année"></select></div>
+<article><h3>Bulletin climatique</h3><div id="brief32" aria-live="polite"></div></article>
+<article><h3>Écart à la normale</h3>
+<div class="pair32"><select id="metric32" aria-label="Paramètre"><option value="t">Température</option><option value="p">Précipitations</option></select><select id="span32" aria-label="Durée"><option>30</option><option>50</option><option selected>75</option></select></div>
+<small id="trend32"></small><svg id="plot32" viewBox="0 0 330 155" role="img" aria-label="Écarts à la normale"></svg>
+<input type="range" id="cursor32" min="0" aria-label="Année du graphique"><small id="read32"></small>
+<small>Touche une barre ou fais glisser le curseur. Les barres au-dessus de zéro indiquent un excédent, celles en dessous un déficit. Les points gris signalent une période absente.</small></article>
+<article><h3 id="title32"></h3><div id="rank32"></div></article>
+<article><h3>Extrêmes journaliers</h3><div id="records32"></div></article>
+<details><summary>Sources et méthode</summary><p>Chaque hiver porte l’année de janvier. L’hiver 1950 commence en décembre 1949. Les moyennes de température utilisent tous les jours de la période. Les précipitations incluent la neige en équivalent eau. La normale est la moyenne des 30 périodes complètes de 1991 à 2020.</p><p>Les classements couvrent toutes les périodes complètes chargées depuis 1950. Le graphique se termine à l’année sélectionnée. La pente linéaire par décennie décrit la période affichée, sans prévoir la suite.</p><small>Source · ECMWF ERA5 via <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo</a> · jours en heure de Bruxelles.</small></details>
+</div></section>
 <section data-tab="climate"><h2>Climatologie — archives depuis 1950</h2><p><label>Du <input type="date" id="clstart" min="1950-01-01"></label> <label>Au <input type="date" id="clend"></label></p><button id="clbtn" onclick="climateLoad()">Calculer le bilan</button><div id="clout" role="status">Sélectionner un jour, un mois, une année ou une période.</div><small>Source : Open-Meteo / ERA5, réanalyse sur grille, non relevés directs de station. Les extrêmes concernent la période sélectionnée, pas des records officiels. Les données récentes peuvent manquer. Les cumuls de neige représentent les chutes, pas la hauteur au sol.</small><h3>Suivi climatique mondial</h3><p><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/" target="_blank">ENSO — El Niño / La Niña (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/pna/nao.shtml" target="_blank">NAO (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml" target="_blank">AO (NOAA)</a></p><small>Liens externes, pas encore d’analyse automatique des indices ni du vortex polaire.</small></section><section data-tab="journal24" hidden>
 <style>#paper24 article{background:linear-gradient(125deg,#392440,#422336);border:1px solid #ffffff20;border-radius:20px;padding:15px;margin-top:14px}#paper24 h3{margin:0 0 8px;color:#ffcf94}#paper24 p{line-height:1.55;margin:10px 0}#paper24 .chips24{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}#paper24 .chips24 div{grid-column:span 2}#paper24 .chips24 div:nth-child(n+4){grid-column:span 3}#paper24 .chips24 div{background:#211729;border-radius:13px;text-align:center;padding:9px 1px;font-size:.81rem}#paper24 b{color:#ffd19c}#paper24 strong{font-size:1.2rem;display:block;margin:4px 0;color:#ffbd81}#paper24 small{display:block;line-height:1.5}</style>
 <div class="cap">Ma météo · 5 jours</div><h2 id="town24"></h2>
@@ -398,7 +420,7 @@ function diagnostic25(results){
  }).join('')
 }
 let requestNumber=0;
-async function load(){const ticket=++requestNumber;window.sky30.refresh();window.env29.refresh();window.frost27.load27();journal24.reset();$('analysis26').textContent='Comparaison en cours…';$('signal26').textContent='';$('diag25').textContent='Test en cours…';$('guide25').textContent='';$('rank25').textContent='';app20.reset();view21.reset();update16();$('levels22').textContent='Chargement…';$('feedback').textContent='';$('measure').inert=true;
+async function load(){const ticket=++requestNumber;window.obs32.refresh();window.sky30.refresh();window.env29.refresh();window.frost27.load27();journal24.reset();$('analysis26').textContent='Comparaison en cours…';$('signal26').textContent='';$('diag25').textContent='Test en cours…';$('guide25').textContent='';$('rank25').textContent='';app20.reset();view21.reset();update16();$('levels22').textContent='Chargement…';$('feedback').textContent='';$('measure').inert=true;
 $('picker').open=false;
 for(const id of ['strip','balance','spread','live'])$(id).replaceChildren();
 $('now').textContent='Chargement des prévisions…';$('verdict').textContent='Comparaison en cours…';
@@ -1995,6 +2017,121 @@ window.sky30=(()=>{
  }
  e('reload').onclick=refresh;
  return {toggle(active){on=active;if(on)refresh();else token++},refresh}
+})();
+window.obs32=(()=>{
+ const e=k=>$(k+'32'),f=x=>Number.isFinite(x)?x.toLocaleString('fr-BE',{minimumFractionDigits:1,maximumFractionDigits:1}):'—',sign=x=>(x>=.05?'+':'')+f(x),
+ months=['Année','Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre','Hiver'],
+ pad=n=>String(n).padStart(2,'0'),fields=['temperature_2m_mean','temperature_2m_min','temperature_2m_max','precipitation_sum'],avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+ let active=false,serial=0,locationKey='',store=new Map(),series=[],normal=null,chart=[],finish='';
+ function merge(a,y,m){
+ if(!a.length||a.some(r=>!r))return null;
+ const n=a.reduce((s,r)=>s+r.n,0);
+ return {y,m,n,t:a.reduce((s,r)=>s+r.t*r.n,0)/n,p:a.reduce((s,r)=>s+r.p,0),lo:a.reduce((x,r)=>r.lo.v<x.v?r.lo:x,a[0].lo),hi:a.reduce((x,r)=>r.hi.v>x.v?r.hi:x,a[0].hi)}
+ }
+ function aggregate(d){
+ const map=new Map();
+ d.time.forEach((s,i)=>{
+ const a=fields.map(k=>d[k]?.[i]);if(!a.every(Number.isFinite))return;
+ const k=s.slice(0,7);if(!map.has(k))map.set(k,new Map());
+ map.get(k).set(s,{n:1,t:a[0],p:a[3],lo:{v:a[1],s},hi:{v:a[2],s}})
+ });
+ const out=[];
+ for(const [k,v] of map){
+ const [y,m]=k.split('-').map(Number);
+ if(v.size===new Date(Date.UTC(y,m,0)).getUTCDate())out.push(merge([...v.values()],y,m))
+ }
+ return out
+ }
+ function periods(m){
+ const list=[],by=(y,j)=>store.get(y+'-'+j);
+ for(let y=1950;y<=+finish.slice(0,4);y++){
+ let row=m===13?merge([by(y-1,12),by(y,1),by(y,2)],y,m):m?by(y,m):merge(Array.from({length:12},(_,i)=>by(y,i+1)),y,m);
+ if(row)list.push(row)
+ }
+ return list
+ }
+ function top(a,k,label,desc){
+ const unit=k==='t'?' °C':' mm';
+ return '<details><summary>'+label+'</summary>'+table(['Période',k==='t'?'Moyenne':'Cumul'],[...a].sort((x,y)=>(desc?1:-1)*(y[k]-x[k])).slice(0,10).map(r=>[(r.m===13?'Hiver ':r.m?months[r.m]+' ':'')+r.y,f(r[k])+unit]))+'</details>'
+ }
+ function choose(){
+ const m=+e('period').value||0;
+ series=periods(m);const ref=series.filter(r=>r.y>=1991&&r.y<=2020);
+ normal=ref.length===30?{t:avg(ref.map(r=>r.t)),p:avg(ref.map(r=>r.p))}:null;
+ const years=e('year');years.replaceChildren(...series.slice().reverse().map(r=>new Option(r.y,r.y)));years.value=String(series.at(-1)?.y||'');
+ const all=m?series:[...store.values()].filter(r=>r.y>=1950);
+ e('title').textContent=m?months[m]+' · classements depuis 1950':'Classement des mois depuis 1950';
+ e('rank').innerHTML=top(all,'t','Les plus chauds',true)+top(all,'t','Les plus froids',false)+top(all,'p','Les plus pluvieux',true);
+ const r=merge(series,0,0),date=s=>s.split('-').reverse().join('/');
+ e('records').innerHTML=r?'<small>'+months[m]+' · '+series.length+' périodes complètes</small>Maximum · <b>'+f(r.hi.v)+' °C</b> le '+date(r.hi.s)+'<br>Minimum · <b>'+f(r.lo.v)+' °C</b> le '+date(r.lo.s):'Aucune période complète.';
+ draw()
+ }
+ function read(i){
+ const p=chart[i];if(!p)return;
+ e('cursor').value=i;e('read').textContent=p.y+' · '+(Number.isFinite(p.d)?sign(p.d)+(e('metric').value==='p'?' mm':' °C'):'données manquantes');
+ const marker=document.getElementById('marker32');if(marker)marker.setAttribute('transform','translate('+p.x+' 0)')
+ }
+ function draw(){
+ const y=+e('year').value,r=series.find(v=>v.y===y),rain=e('metric').value==='p',k=rain?'p':'t',unit=rain?' mm':' °C',span=+e('span').value||75;
+ chart=[];e('plot').innerHTML='';e('read').textContent='';e('trend').textContent='';e('cursor').disabled=true;
+ if(!r){e('brief').textContent='Aucune période complète pour cette sélection.';return}
+ const tile=(a,v)=>'<div>'+a+'<b>'+v+'</b></div>';
+ let html='<b>'+months[r.m]+' '+y+'</b><div class="pair32">'+tile('Température',f(r.t)+' °C')+tile('Précipitations',f(r.p)+' mm')+'</div>';
+ if(!normal){e('brief').innerHTML=html+'Référence 1991–2020 incomplète. Les écarts ne sont pas calculés.';return}
+ const dt=r.t-normal.t,dp=r.p-normal.p;
+ e('brief').innerHTML=html+'La température moyenne est '+(Math.abs(dt)<.05?'proche de la normale':(dt>0?'supérieure':'inférieure')+' à la normale de '+f(Math.abs(dt))+' °C')+'. '+(Math.abs(dp)<.05?'Le cumul est proche de la normale.':(dp>0?'Excédent':'Déficit')+' de '+f(Math.abs(dp))+' mm'+(normal.p>0?' ('+sign(dp*100/normal.p)+' %)':'')+'.')+'<small>Normales · '+f(normal.t)+' °C et '+f(normal.p)+' mm</small>';
+ const first=Math.max(1950,y-span+1),len=y-first+1,w=278/len;
+ chart=Array.from({length:len},(_,i)=>{const a=series.find(v=>v.y===first+i);return {x:42+(i+.5)*w,y:first+i,d:a?a[k]-normal[k]:null}});
+ const good=chart.filter(p=>Number.isFinite(p.d)),scale=Math.max(.1,...good.map(p=>Math.abs(p.d))),mx=avg(good.map(p=>p.y)),my=avg(good.map(p=>p.d));
+ const slope=good.reduce((s,p)=>s+(p.y-mx)*(p.d-my),0)/good.reduce((s,p)=>s+(p.y-mx)**2,0);
+ e('trend').textContent=first+' – '+y+' · '+good.length+' ans disponibles · '+(good.length===span?sign(slope*10)+unit+' par décennie':'durée incomplète, pente non calculée');
+ const text=(x,y,v)=>'<text fill="#efdfeb" font-size="10" x="'+x+'" y="'+y+'">'+v+'</text>';
+ let svg='<path d="M42 70H320" stroke="#fff9"/>'+text(0,15,f(scale))+text(22,74,0)+text(0,130,f(-scale))+text(42,149,first)+(len>1?text(290,149,y):'');
+ for(const p of chart){
+ const h=Math.abs(p.d)*58/scale;
+ svg+=p.d===null?'<circle cx="'+p.x+'" cy="70" r="1.5" fill="#aaa"/>':'<rect x="'+(p.x-w*.41)+'" y="'+(p.d>0?70-h:70)+'" width="'+w*.82+'" height="'+h+'" fill="'+((p.d>0)!==rain?'#ff976c':'#80d7ff')+'"/>'
+ }
+ e('plot').innerHTML=svg+'<path id="marker32" d="M0 5V133" stroke="#fff" stroke-dasharray="3 3"/>';
+ e('cursor').disabled=false;e('cursor').max=len-1;read(len-1)
+ }
+ function reset(){
+ serial++;store.clear();e('town').textContent=$('place').textContent;e('content').hidden=true;e('prog').hidden=true;e('state').textContent='Chargement à la demande · les mois complets sont conservés pendant cette session.';e('go').disabled=false;e('go').textContent='Charger les archives'
+ }
+ function refresh(){const k=lat+','+lon;if(k!==locationKey){locationKey=k;reset()}}
+ async function run(){
+ refresh();const id=++serial,x=lat,y=lon;
+ const cutoff=new Date(Date.now()-8*86400000);
+ finish=new Date(Date.UTC(cutoff.getUTCFullYear(),cutoff.getUTCMonth()+1,0)).toISOString().slice(0,10);
+ if(finish>cutoff.toISOString().slice(0,10))finish=new Date(Date.UTC(cutoff.getUTCFullYear(),cutoff.getUTCMonth(),0)).toISOString().slice(0,10);
+ const stop=+finish.slice(0,4),prog=e('prog'),failed=[];
+ prog.hidden=false;prog.max=Math.ceil((stop-1949)/10);prog.value=0;e('go').disabled=true;e('content').hidden=true;
+ for(let a=1950;a<=stop;a+=10){
+ const b=Math.min(stop,a+9),end=b===stop?finish:b+'-12-31',start=a===1950?'1949-12-01':a+'-01-01';
+ e('state').textContent='Lecture ERA5 · '+a+' – '+b;
+ let missing=a===1950&&!store.has('1949-12');
+ for(let yr=a;yr<=b;yr++)for(let m=1;m<=12;m++)if(yr+'-'+pad(m)+'-01'<=end&&!store.has(yr+'-'+m))missing=true;
+ if(missing)try{
+ const q=new URLSearchParams({latitude:x,longitude:y,start_date:start,end_date:end,models:'era5',timezone:'Europe/Brussels',daily:fields.join(',')});
+ const res=await fetch('https://archive-api.open-meteo.com/v1/archive?'+q,{signal:AbortSignal.timeout(30000)});
+ if(id!==serial)return;if(!res.ok)throw Error(String(res.status));
+ const rows=aggregate((await res.json()).daily);if(id!==serial)return;
+ for(const r of rows)store.set(r.y+'-'+r.m,r)
+ }catch(err){if(id!==serial)return;failed.push(a+'–'+b);if(err.message==='429'||err.name==='TypeError'||err.name==='TimeoutError')break}
+ prog.value++
+ }
+ const absent=[];
+ for(let yr=1950;yr<=stop;yr++)for(let m=1;m<=12;m++)if(yr+'-'+pad(m)+'-01'<=finish&&!store.has(yr+'-'+m))absent.push(yr);
+ prog.hidden=true;e('go').disabled=false;e('go').textContent=absent.length?'Réessayer les périodes manquantes':'Vérifier les archives';
+ e('state').textContent='Jusqu’au '+finish.split('-').reverse().join('/')+' · '+(absent.length?absent.length+' mois absents. Années concernées · '+[...new Set(absent)].join(', '):'Tous les mois depuis 1950 sont complets.')+(failed.length?' Requêtes en échec · '+failed.join(', '):'');
+ e('content').hidden=store.size===0;if(store.size)choose()
+ }
+ for(let i=1;i<=12;i++)e('period').append(new Option(months[i],i));
+ e('span').replaceChildren(...[30,50,75].map(n=>new Option(n+' ans',n)));e('span').value='75';
+ e('period').onchange=choose;e('year').onchange=e('span').onchange=e('metric').onchange=draw;
+ e('cursor').oninput=()=>read(+e('cursor').value);
+ const touch=ev=>{const r=e('plot').getBoundingClientRect();read(Math.max(0,Math.min(chart.length-1,Math.floor(((ev.clientX-r.left)*330/r.width-42)*chart.length/278))))};
+ e('plot').onpointerdown=touch;e('plot').onpointermove=ev=>{if(ev.buttons===1)touch(ev)};
+ e('go').onclick=run;return {refresh}
 })();
 
 load();</script></html>
