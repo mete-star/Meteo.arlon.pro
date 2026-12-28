@@ -135,8 +135,8 @@ body nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=d
 @media(max-width:350px){body{padding-inline:7px}body nav[aria-label=Modules]{gap:2px}#top #now{padding-inline:9px}}
 body.motion20 #now svg.hills40{animation:none}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.4</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v4.4</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.4.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v4.4.1</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -244,7 +244,7 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <details><summary>Sources, méthode et import de secours</summary>
 <p>Buzenol se situe à environ 19 km d’Arlon–Bonnert. Les prévisions Open-Meteo sont demandées pour la station sélectionnée. Les mesures IRM et le classement restent séparés de tes observations locales et de la neige.</p>
 <p>La température sous abri est la moyenne des 10 dernières minutes. Seuls les relevés à l’heure ronde sont comparés. Horaires de Bruxelles. Échéance depuis la collecte ±30 min. N = heures vérifiées. Biais = prévision moins mesure. Ajustement après 10 mesures sur 3 dates, plafonné à 3 °C.</p>
-<p>Synchronisation à l’ouverture et à l’actualisation, puis chaque heure si l’appli reste visible. Historique local de 90 jours, rattrapage des observations sur 7 jours.</p>
+<p>Synchronisation à l’ouverture et à l’actualisation, puis toutes les 20 minutes si l’appli reste visible. Historique local de 90 jours, rattrapage jusqu’à 7 jours si l’IRM répond directement. Le relais Stations fournit les six derniers relevés disponibles. Les heures sans fuseau sont lues en UTC.</p>
 <p>Si le relais GitHub facultatif et la connexion directe échouent, enregistre le <a id="awsLink" target="_blank" rel="noopener">fichier GeoJSON de l’IRM</a> puis sélectionne-le ici.</p>
 <input id="awsFile" type="file" aria-label="Importer les observations IRM">
 <p><a href="https://opendata.meteo.be/documentation/?dataset=aws&lang=en" target="_blank" rel="noopener">IRM de Belgique · données AWS</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
@@ -1378,11 +1378,12 @@ const stationCheck=(()=>{
  return 'https://opendata.meteo.be/service/'+path+'?'+new URLSearchParams({service:'WFS',version:'2.0.0',request:'GetFeature',typeName:'aws:aws_10min',outputFormat:'application/json',cql_filter:'code='+site,sortBy:'timestamp D',count})
  }
  async function obtain(site){
- const sources=[['IRM',url(site)],['IRM via GitHub','https://raw.githubusercontent.com/mete-star/Meteo.arlon.pro/main/irm-'+site+'.json'],['IRM · 24 h',url(site,'aws/ows',145)]];
+ const sources=[['IRM',url(site)],['Relais Stations · IRM',null],['IRM · 24 h',url(site,'aws/ows',145)]];
  const issues=[];
  const candidates=await Promise.all(sources.map(async ([name,address])=>{
  try{
- const json=await obsFetch(address);
+ const json=address?await limit401(obsFetch(address),7500):(await relay401())?.[site];
+ if(!Array.isArray(json?.features)){issues.push(name+' · station absente');return}
  if(site!==active)return;
  const tmp={temps:{}};
  if(read(json,tmp,Date.now()))return {name,json,at:tmp.latest.t};
@@ -1396,13 +1397,15 @@ const stationCheck=(()=>{
  const seen=new Set();let count=0;
  for(const row of j?.features||[]){
  const p=Object.fromEntries(Object.entries(row?.properties||{}).map(([k,v])=>[k.toLowerCase(),v]));if(+p?.code!==+active)continue;
- if(!/(Z|[+-]\d{2}:?\d{2})$/i.test(p.timestamp))continue;
- const t=Date.parse(p.timestamp),raw=p.temp_dry_shelter_avg,v=typeof raw==='string'&&raw.trim()?Number(raw):raw;
+ const ts=String(p.timestamp||'').trim().replace(' ','T');
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/i.test(ts))continue;
+ const t=Date.parse(/(Z|[+-]\d{2}:?\d{2})$/i.test(ts)?ts:ts+'Z'),raw=p.temp_dry_shelter_avg,v=typeof raw==='string'&&raw.trim()?Number(raw):raw;
  if(!Number.isFinite(t)||t>now||t<now-168*H||!Number.isFinite(v)||v< -60||v>60)continue;
  if(seen.has(t))count--;seen.add(t);if(!b.latest||t>=b.latest.t)b.latest={t,v};
  if(t%H===0)b.temps[t]=v;
  count++;
  }
+ if(j?.source)j.rounds=[...seen].filter(t=>t%H===0).length;
  return count;
  }
  function record(j,b,now){
@@ -1442,8 +1445,8 @@ const stationCheck=(()=>{
  const now=Date.now();
  for(const t in b.temps)if(+t<now-2160*H)delete b.temps[t];
  for(const k in b.runs)if(b.runs[k].t<now-2160*H)delete b.runs[k];
- const n=read(obs.value,b,now),m=record(fore.value,b,now);
- $('awsState').textContent=(n?obs.value.source+' · '+n+' relevés distincts':(obs.value?.issues||'Échec de la synchronisation'))+' · '+(m?m+' échéance(s) reçue(s)':'prévisions indisponibles');
+ const n=read(obs.value,b,now),m=record(fore.value,b,now);const rounds=obs.value?.rounds||0;
+ $('awsState').textContent=(n?obs.value.source+' · '+n+' relevés distincts dont '+rounds+' à l’heure ronde':(obs.value?.issues||'Échec de la synchronisation'))+' · '+(m?m+' échéance(s) reçue(s)':'prévisions indisponibles');
  persist();render()
  }
  $('awsSite').value=active;
@@ -1456,7 +1459,7 @@ const stationCheck=(()=>{
  }catch{if(id===token)$('awsState').textContent='Fichier invalide, ancien ou autre station.'}finally{e.target.value=''}
  };
  $('awsErase').onclick=()=>{if(confirm('Effacer les archives de '+sites[active][0]+' ?')){token++;delete cache[active];persist();render();$('awsState').textContent='Archives effacées.'}};
- const tick=()=>{if(!document.hidden&&Date.now()-last>=H)sync()};
+ const tick=()=>{if(!document.hidden&&Date.now()-last>=H/3)sync()};
  setInterval(tick,60000);document.addEventListener('visibilitychange',tick);sync();
  return {sync}
 })();
