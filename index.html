@@ -135,8 +135,8 @@ body nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=d
 @media(max-width:350px){body{padding-inline:7px}body nav[aria-label=Modules]{gap:2px}#top #now{padding-inline:9px}}
 body.motion20 #now svg.hills40{animation:none}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.7</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="storm46">Centre Tempêtes</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v4.7</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.8</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="storm46">Centre Tempêtes</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v4.8</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -176,7 +176,32 @@ body.motion20 #now svg.hills40{animation:none}
 <b id="title47" role="status"></b>
 <p id="official47"></p><p id="radar47"></p><p id="model47"></p>
 <button id="activate47">Activer les notifications</button> <button id="check47">Vérifier</button>
-<p id="state47"></p>
+<p id="state47"></p><div id="cells48">
+<style>
+#cells48{border-top:1px solid #ffffff26;margin:14px 0;padding-top:12px}
+#cells48 h3{color:#ffd096;margin:9px 0}
+#cells48 th,#cells48 td{font-size:14px;padding:8px 4px}
+#cells48 small{display:block;margin:9px 0}
+#cells48 summary{padding:10px 0;color:#ffcc91}
+#cells48 button{margin:5px 0;min-height:44px}
+#cells48 .echo48{background:#21162e77;border-radius:13px;border-left:3px solid #ffab73;padding:12px;margin:9px 0}
+#cells48 b{color:#ffdaa4}
+#scope48{height:320px;isolation:isolate;border-radius:15px;overflow:hidden;background:#272239}
+</style>
+<h3>Suivi des échos · 100 km</h3>
+<small id="fresh48"></small>
+<div id="scope48" hidden></div>
+<small>Orange · position radar　Bleu · déplacement passé　Pointillés · projection sur 30 min. Cercles à 35 et 100 km. <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a></small>
+<div id="list48"></div>
+<details><summary>Comprendre la trajectoire</summary>
+Groupes d’au moins quatre pixels rouges ou roses. L’appli rapproche les centres sur trois images successives et écarte les liens ambigus. Vitesse moyenne, extrapolation en ligne droite et passage possible à moins de 10 km du lieu choisi dans les 45 prochaines minutes. L’évolution concerne la surface colorée, pas la puissance du vent. Fusion, dissipation et changement de direction restent possibles. Aucune détection de rotation ni confirmation de tornade. Les trajectoires ne déclenchent pas à elles seules une notification.
+</details>
+<h3>Atmosphère · 3 heures</h3><div id="air48"></div><small>CAPE en J/kg · cisaillement vectoriel 10 m – 850 hPa en m/s. Valeurs horaires prévues par le modèle, heure de Bruxelles.</small>
+<button id="test48">Tester la notification Android</button><small id="testmsg48" role="status"></small>
+<details><summary>Historique des alertes</summary><small>30 derniers signaux sur cet appareil, toutes villes confondues. Les tests sont identifiés.</small><div id="log48"></div><button id="clear48">Effacer l’historique</button></details>
+<details><summary>Diagnostic arrière-plan</summary><button id="diag48">Vérifier la compatibilité Push</button><p id="push48"></p><small>Veille écran ouvert uniquement. Aucun serveur d’envoi configuré pour cette veille. Ce contrôle ne crée aucun abonnement.</small></details>
+</div>
+
 <small>Ville affichée uniquement · contrôle toutes les 5 min si l’appli reste visible. Notifications distinctes pour le signal orageux et une mention régionale de tornade. Ne compte pas sur cette veille pour ta sécurité. Consulte les alertes officielles.</small>
 <details><summary>Comment fonctionne la veille ?</summary>
 <p>Deux images de <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> espacées de 5 à 15 min, dernière image de moins de 20 min. Recherche de groupes de pixels rouges ou roses dans les 35 km. Une distance qui diminue peut correspondre à deux cellules différentes. La couverture et les couleurs peuvent varier.</p>
@@ -238,7 +263,7 @@ jobs:
 <p><a target="_blank" rel="noopener" href="https://github.com/mete-star/Meteo.arlon.pro/new/main?filename=.github%2Fworkflows%2Fvigilance.yml">Créer le fichier sur GitHub ↗</a></p>
 <p>Vérifie le chemin .github/workflows/vigilance.yml, colle le contenu puis valide avec Commit changes. Dans Actions → Vigilance Belgique et Luxembourg, utilise Run workflow sur main pour démarrer tout de suite.</p></details><h3 id="prov22">Province de Luxembourg · Arlon</h3><div id="lux16"></div>
 <h3 id="nation22">Belgique · toutes les zones</h3><div id="be16"></div>
-<small>Les avis concernent des zones étendues. Vérifie la zone et la période auprès du service national. Liste indicative issue du <a href="https://feeds.meteoalarm.org/" target="_blank" rel="noopener">flux MeteoAlarm</a>, vérifiée toutes les 10 minutes lorsque l’application est visible. Le relais GitHub facultatif peut être différé. Un flux daté de plus de 3 h est refusé.</small>
+<small>Les avis concernent des zones étendues. Vérifie la zone et la période auprès du service national. Liste indicative issue du <a href="https://feeds.meteoalarm.org/" target="_blank" rel="noopener">flux MeteoAlarm</a>, vérifiée toutes les 5 minutes lorsque l’application est visible. Le relais GitHub facultatif peut être différé. Un flux daté de plus de 3 h est refusé.</small>
 </section>
 <section data-tab="warnings" hidden>
 <div class="cap">Indicateurs calculés · hors alertes officielles</div><h2 id="town22">Arlon–Bonnert · 48 h</h2>
@@ -1255,7 +1280,7 @@ for(let i=0;i<3;i++){let series=dates.map(k=>days.get(k).find(r=>r.i===i)?.v[0])
 </script><script>let ensRun=0;
 async function ensembleLoad(){const run=++ensRun,out=document.getElementById('ensOut'),x=lat,y=lon;out.textContent='Chargement des ensembles…';const c=document.getElementById('ensChart');c.getContext('2d').clearRect(0,0,c.width,c.height);const fields=['temperature_2m','precipitation','snowfall'];const models=[['GFS / GEFS','gfs_seamless'],['ECMWF ENS','ecmwf_ifs025']];const results=await Promise.all(models.map(async ([name,id])=>{try{let p=new URLSearchParams({latitude:x,longitude:y,hourly:fields.join(','),models:id,forecast_days:'15',timezone:'GMT'});let r=await fetch('https://ensemble-api.open-meteo.com/v1/ensemble?'+p);if(!r.ok)throw Error('HTTP '+r.status);let h=(await r.json()).hourly;if(!h?.time)throw Error('Données absentes');let members={};for(let f of fields){members[f]=Object.keys(h).filter(k=>k===f||k.startsWith(f+'_member')).map(k=>h[k]);}return {name,h,members}}catch(e){return {name,error:e.message}}}));if(run!==ensRun)return;if(x!==lat||y!==lon){out.textContent='Ville modifiée : relancer le calcul.';return}out.replaceChildren();let add=(tag,t,parent=out)=>{let e=document.createElement(tag);e.textContent=t;parent.append(e);return e};let series=[];for(let r of results){add('h3',r.name);if(r.error){add('p','Indisponible : '+r.error);continue}let days={};r.h.time.forEach((t,i)=>(days[t.slice(0,10)]??=[]).push(i));let wrap=add('div','');wrap.className='scroll';let table=add('table','',wrap),head=add('tr','',table);['Jour UTC','Gel','Neige ≥ 1 cm','Précip. ≥ 1 mm','T min P10–P90','T max P10–P90'].forEach(t=>add('th',t,head));let pct=(a,fn)=>a.length?Math.round(100*a.filter(fn).length/a.length)+' % ('+a.length+')':'—';let q=(a,p)=>{let b=[...a].sort((a,b)=>a-b);return b.length?b[Math.round((b.length-1)*p)].toFixed(1):'—'};for(let [day,is] of Object.entries(days)){if(is.length!==24)continue;let vals=(f,fn)=>r.members[f].map(a=>is.map(i=>a[i])).filter(a=>a.every(Number.isFinite)).map(fn);let mins=vals(fields[0],a=>Math.min(...a)),maxs=vals(fields[0],a=>Math.max(...a)),snow=vals(fields[2],a=>a.reduce((s,v)=>s+v,0)),rain=vals(fields[1],a=>a.reduce((s,v)=>s+v,0));let tr=add('tr','',table);[day,pct(mins,v=>v<=0),pct(snow,v=>v>=1),pct(rain,v=>v>=1),q(mins,.1)+' / '+q(mins,.9),q(maxs,.1)+' / '+q(maxs,.9)].forEach(t=>add('td',t,tr))}add('small','Nombre de membres valides entre parenthèses. Les précipitations incluent la neige en équivalent eau.');let noon=r.h.time.map((t,i)=>t.endsWith('T12:00')?i:-1).filter(i=>i>=0);for(let a of r.members.temperature_2m)series.push({name:r.name,points:noon.map(i=>[Date.parse(r.h.time[i]+'Z'),a[i]])});}let pts=series.flatMap(s=>s.points).filter(p=>Number.isFinite(p[1]));if(!pts.length)return;c.width=Math.max(320,c.clientWidth*2);c.height=440;let ctx=c.getContext('2d'),lo=Math.floor(Math.min(...pts.map(p=>p[1])))-1,hi=Math.ceil(Math.max(...pts.map(p=>p[1])))+1,start=Math.min(...pts.map(p=>p[0])),end=Math.max(...pts.map(p=>p[0]));let X=t=>45+(t-start)/(end-start||1)*(c.width-65),Y=v=>30+(hi-v)/(hi-lo)*350;ctx.font='18px system-ui';ctx.fillStyle='#edf5ff';for(let v=lo;v<=hi;v+=Math.max(1,Math.ceil((hi-lo)/6))){ctx.strokeStyle='#34465c';ctx.beginPath();ctx.moveTo(45,Y(v));ctx.lineTo(c.width-20,Y(v));ctx.stroke();ctx.fillText(v,4,Y(v))}for(let s of series){ctx.strokeStyle=s.name.startsWith('GFS')?'#7dd3fc':'#fbbf24';ctx.globalAlpha=.35;ctx.beginPath();let active=false;for(let [t,v] of s.points){if(!Number.isFinite(v)){active=false;continue}if(active)ctx.lineTo(X(t),Y(v));else ctx.moveTo(X(t),Y(v));active=true}ctx.stroke()}ctx.globalAlpha=1;ctx.fillStyle='#7dd3fc';ctx.fillText('GEFS',45,420);ctx.fillStyle='#fbbf24';ctx.fillText('ECMWF',140,420);}
 </script><script>
-(()=>{const buttons=[...document.querySelectorAll('nav [data-target]')];function show(key){if(key!=='radio35')window.radio35?.leave();if(window.view21)view21.menu(false);if(window.atlas17&&key!=='maps')atlas17.stop();document.querySelectorAll('section[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==key);buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.target===key)));window.ext33?.toggle(key==="ext33");window.sky30?.toggle(key==="sky30");window.env29?.toggle(key==="env29");window.pro28?.toggle(key==="pro28");if(window.frost27)window.frost27.toggle(key==='frost27');if(key==='maps')atlas17.open();if(key==='journal24')journal24.open();if(key==='trends')trends23.start();if(key==='scores')reliability.draw();window.storm46?.toggle(key==="storm46");window.lab44?.toggle(key==='lab44');window.out41?.toggle(key);window.net39?.toggle(key==="stations");window.astro37?.toggle(key==='astro37');if(key==='home')window.near36?.tick();if(key==='home'&&data.length)synthesis16();if(key==='models')render();window.scrollTo(0,0);}buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.target)));show('home');})();
+(()=>{const buttons=[...document.querySelectorAll('nav [data-target]')];function show(key){if(key!=='radio35')window.radio35?.leave();if(window.view21)view21.menu(false);if(window.atlas17&&key!=='maps')atlas17.stop();document.querySelectorAll('section[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==key);buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.target===key)));window.ext33?.toggle(key==="ext33");window.sky30?.toggle(key==="sky30");window.env29?.toggle(key==="env29");window.pro28?.toggle(key==="pro28");if(window.frost27)window.frost27.toggle(key==='frost27');if(key==='maps')atlas17.open();if(key==='journal24')journal24.open();if(key==='trends')trends23.start();if(key==='scores')reliability.draw();window.cells48?.view(key==="warnings");window.storm46?.toggle(key==="storm46");window.lab44?.toggle(key==='lab44');window.out41?.toggle(key);window.net39?.toggle(key==="stations");window.astro37?.toggle(key==='astro37');if(key==='home')window.near36?.tick();if(key==='home'&&data.length)synthesis16();if(key==='models')render();window.scrollTo(0,0);}buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.target)));show('home');})();
 if(location.protocol==='https:' && 'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script><script>
 const logKey='arlon-forecast-v12',memory={};
@@ -3787,6 +3812,112 @@ return {toggle(k){active=k;stop();if(k==='plan41')plan();if(k==='eu41'){
  }},refresh(){if(active==='plan41')plan(true)}}
 })();
 
+window.cells48=(()=>{
+ const e=k=>$(k+'48'),H=3600,dir=(x,y)=>['N','NE','E','SE','S','SO','O','NO'][Math.round(Math.atan2(x,y)*4/Math.PI+8)%8],dist=(a,b={x:0,y:0})=>Math.hypot(a.x-b.x,a.y-b.y);
+ let logs=[],map,layer,last,showing=false;
+ try{const a=JSON.parse(localStorage.getItem('echoLog48'));if(Array.isArray(a))logs=a.slice(0,30)}catch{}
+ function history(){
+ e('log').replaceChildren();if(!logs.length)e('log').textContent='Aucun signal enregistré.';
+ for(const i of logs){const p=document.createElement('p');p.textContent=stamp(i.t)+' · '+i.city+' · '+i.msg;e('log').append(p)}
+ try{localStorage.setItem('echoLog48',JSON.stringify(logs))}catch{}
+ }
+ function log(msg,id,test=false){
+ const t=Date.now(),city=$('place').textContent;
+ if(!test&&logs.some(i=>i.id===id&&i.city===city&&t-i.t<1800000))return;
+ logs.unshift({t,city,id,msg});logs=logs.slice(0,30);history()
+ }
+ function cluster(buf,scale){
+ const mask=new Uint8Array(65536),out=[];
+ for(let i=0;i<65536;i++){
+ const j=4*i;
+ if(buf[j+3]>175&&buf[j]>=160&&buf[j+1]<135&&buf[j]-buf[j+1]>80)mask[i]=1
+ }
+ for(let i=0;i<65536;i++){
+ if(!mask[i])continue;
+ const q=[i];mask[i]=0;let x=0,y=0,edge=false;
+ for(let j=0;j<q.length;j++){
+ const p=q[j],a=p%256,b=p>>8;x+=a-127.5;y+=127.5-b;
+ if(!a||!b||a===255||b===255)edge=true;
+ for(let u=Math.max(0,a-1);u<=Math.min(255,a+1);u++)for(let v=Math.max(0,b-1);v<=Math.min(255,b+1);v++){
+ const k=u+256*v;if(mask[k]){mask[k]=0;q.push(k)}
+ }
+ }
+ const n=q.length;if(n<4)continue;
+ const c={x:x*scale/n,y:y*scale/n,n,edge};if(dist(c)<=115)out.push(c)
+ }
+ return out.sort((a,b)=>dist(a)-dist(b)).slice(0,80)
+ }
+ function closest(a,list,dt){
+ const b=list.filter(x=>!x.edge&&x.n/a.n>=.25&&x.n/a.n<=4&&dist(a,x)<=140*dt/H+2).sort((x,y)=>dist(a,x)-dist(a,y));
+ return b.length&&(!b[1]||dist(a,b[1])-dist(a,b[0])>3)?b[0]:null
+ }
+ function track(images){
+ const [a,b,c]=images,dt=c.t-b.t;
+ return c.cells.filter(p=>dist(p)<=100).map(p=>{
+ const r={p},q=closest(p,b.cells,dt);
+ if(p.edge||!q||closest(q,c.cells,dt)!==p||!a)return r;
+ const d=b.t-a.t,o=closest(q,a.cells,d);
+ if(!o||closest(o,b.cells,d)!==q)return r;
+ const vx=(p.x-o.x)*H/(dt+d),vy=(p.y-o.y)*H/(dt+d),speed=Math.hypot(vx,vy);
+ if(speed<7||speed>140||Math.hypot((p.x-q.x)*H/dt-vx,(p.y-q.y)*H/dt-vy)>Math.max(14,.45*speed))return r;
+ const eta=-(p.x*vx+p.y*vy)/(speed*speed),miss=Math.hypot(p.x+vx*eta,p.y+vy*eta);
+ return {...r,o,q,vx,vy,speed,eta:miss<=10&&eta>0?c.t+eta*H:null,minutes:Math.round((dt+d)/60)}
+ })
+ }
+ function reset(msg='Analyse des images…'){
+ last=null;layer?.clearLayers();e('scope').hidden=true;e('fresh').textContent=msg;e('list').innerHTML='';e('air').innerHTML=''
+ }
+ function draw(){
+ if(!last||!showing)return;
+ const {items,x,y,t}=last,age=Date.now()/1000-t;
+ if(age>=1200){reset('Radar périmé.');return}
+ e('fresh').textContent='Image du '+stamp(t*1000)+' · âge au contrôle '+Math.floor(age/60)+' min · '+items.length+' groupe(s) retenu(s)';
+ e('list').innerHTML=items.slice(0,8).map(({p,o,vx,vy,speed,eta,minutes},i)=>{
+ const near=dist(p)<=10,wait=eta?(eta-Date.now()/1000)/60:null;
+ return '<div class="echo48"><b>Écho '+(i+1)+' · '+Math.round(dist(p))+' km '+dir(p.x,p.y)+'</b><br>'+(o?Math.round(speed)+' km/h vers '+dir(vx,vy)+' · surface '+(p.n>o.n*1.25?'en hausse':p.n<o.n*.75?'en baisse':'assez stable')+' sur '+minutes+' min.<br>'+(near?'Centre déjà proche sur la dernière image.':wait>0&&wait<=45?'Passage à proximité possible vers '+stamp(eta*1000)+' (± plusieurs minutes).':'Pas d’heure de passage fiable.'):'Trajectoire indéterminée · suivi insuffisant ou ambigu.')+'</div>'
+ }).join('')||'Aucun groupe retenu ou couverture insuffisante.';
+ if(!map)return;
+ e('scope').hidden=false;map.invalidateSize();layer?.clearLayers();
+ const loc=p=>[y+p.y/111,x+p.x/(111*Math.cos(y*Math.PI/180))];
+ map.setView([y,x],7);
+ for(const radius of [100000,35000]){const ring=L.circle([y,x],{radius,color:'#674aa3',weight:1,fillOpacity:.04}).addTo(layer);if(radius===100000)map.fitBounds(ring.getBounds())}
+ L.circleMarker([y,x],{radius:6,color:'#63329a',fillOpacity:1}).addTo(layer);
+ items.slice(0,8).forEach(({p,o,q,vx,vy},i)=>{
+ if(o){L.polyline([loc(o),loc(q),loc(p)],{color:'#125ca8'}).addTo(layer);
+ L.polyline([loc(p),loc({x:p.x+vx*.5,y:p.y+vy*.5})],{color:'#92394a',dashArray:'5 5'}).addTo(layer)}
+ L.circleMarker(loc(p),{radius:7,color:'#952f18',fillColor:'#ff9440',fillOpacity:1}).bindTooltip('Écho '+(i+1)).addTo(layer)
+ })
+ }
+ async function view(on){
+ showing=on;if(!on||!last)return;
+ draw();if(map)return;
+ try{await atlas17.library();if(!showing||!last||map)return;e('scope').hidden=false;
+ map=L.map('scope48',{scrollWheelZoom:false}).setView([last.y,last.x],7);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ layer=L.layerGroup().addTo(map);draw()
+ }catch{e('scope').hidden=true}
+ }
+ function report(a,b){
+ e('air').innerHTML=table(['Heure','CAPE','Cisaillement'],b.rows);
+ if(!a){e('fresh').textContent='Radar indisponible · aucune trajectoire calculée.';return}
+ last={items:track(a.images),x:lon,y:lat,t:a.t};view(showing)
+ }
+ e('clear').onclick=()=>{if(confirm('Effacer les alertes enregistrées sur ce téléphone ?')){logs=[];history()}};
+ e('test').onclick=async()=>{
+ try{
+ if(!window.isSecureContext||!navigator.serviceWorker||await Notification.requestPermission()!=='granted')throw Error();
+ const reg=await navigator.serviceWorker.getRegistration();if(!reg?.active)throw Error();
+ await reg.showNotification('Météo Arlon Pro · TEST',{body:'Test de notification uniquement. Aucun avis météo.',tag:'test48',icon:'./icon.png?v=22'});
+ e('testmsg').textContent='Test transmis au navigateur. Vérifie le volet des notifications.';log('Test envoyé','test',true)
+ }catch{e('testmsg').textContent='Test impossible. Vérifie la permission du site et les notifications Android.'}
+ };
+ e('diag').onclick=async()=>{
+ try{const reg=await navigator.serviceWorker.getRegistration(),m=reg?.pushManager;
+ e('push').textContent=(reg?.active?'Service actif':'Service inactif')+' · '+(m?'Push disponible':'Push indisponible')+' · '+(m&&await m.getSubscription()?'abonnement existant':'aucun abonnement détecté')+' · '+(Notification.permission==='granted'?'permission accordée':'permission absente')}
+ catch{e('push').textContent='Diagnostic indisponible dans ce navigateur.'}
+ };
+ history();return {cluster,track,report,view,reset,log}
+})();
 window.watch47=(()=>{
 const e=k=>$(k+'47'),ok=Number.isFinite,now=()=>Date.now(),key=()=>[lat,lon,$('place').textContent].join('|');
 let enabled=false,seq=0,last=0,place='',mention=null,signal=false,notified={},timer;
@@ -3798,6 +3929,7 @@ function state(msg=''){
 function paint(){
  const title=mention?'🌪️ Mention de tornade · vérifier l’avis régional':signal?'⚡ Orage et écho radar marqué · vigilance':'Veille · '+$('place').textContent;
  e('title').textContent=title;e('banner').hidden=!(mention||signal);e('banner').textContent=title+' ›';
+ if(mention||signal)window.cells48.log(mention?'Mention régionale de tornade · '+mention.area:'Convergence orage et radar',mention?'region'+mention.end:'storm');
  if(!enabled||document.hidden||!(mention||signal))return;
  const k=place+(mention?'|'+mention.end:'|storm'),t=now();
  if(t-(notified[k]||0)<(mention?21600000:1800000))return;
@@ -3812,18 +3944,20 @@ function paint(){
  }catch{delete notified[k];state('Notification impossible. Vérifie les autorisations du site et de ton téléphone.')}})()
 }
 function env(h,t){
- let n=0,hit=null;
+ let n=0,hit=null,rows=[];
  for(let a=0;a<3;a++){
- const i=h?.time?.indexOf(Math.floor(t/3600)*3600+a*3600);
+ const when=(Math.floor(t/3600)+a)*3600;
+ const row=[stamp(when*1000).slice(-5),'—','—'];rows.push(row);
+ const i=h?.time?.indexOf(when);
  if(!(i>=0))continue;
  const v=['weather_code','cape','wind_speed_10m','wind_direction_10m','wind_speed_850hPa','wind_direction_850hPa','surface_pressure'].map(k=>h[k]?.[i]);
- if(!v.every(ok)||v[6]<=850)continue;
- n++;const [c,b,s,d,w,z]=v,delta=Math.sqrt(Math.max(0,s*s+w*w-2*s*w*Math.cos((d-z)*Math.PI/180)));
- if([95,96,99].includes(c)&&b>=300&&delta>=10&&!hit)hit={t:h.time[i],delta,b}
- }return {n,hit}
+ if(ok(v[1]))row[1]=Math.round(v[1]);
+ if(!v.slice(2).every(ok)||v[6]<=850)continue;
+ const [c,b,s,d,w,z]=v,delta=Math.sqrt(Math.max(0,s*s+w*w-2*s*w*Math.cos((d-z)*Math.PI/180)));
+ row[2]=delta.toFixed(1).replace(".",",");if(!ok(c)||!ok(b))continue;n++;if([95,96,99].includes(c)&&b>=300&&delta>=10&&!hit)hit={t:h.time[i],delta,b}
+ }return {n,hit,rows}
 }
-function pixels(buf,x){
- const scale=40075*Math.cos(x*Math.PI/180)/32768;
+function pixels(buf,x,scale=40075*Math.cos(x*Math.PI/180)/32768){
  let min=Infinity;
  function red(i){return buf[i+3]>175&&buf[i]>=160&&buf[i+1]<135&&buf[i]-buf[i+1]>80}
  for(let y=1;y<255;y++)for(let j=1;j<255;j++){
@@ -3834,30 +3968,34 @@ function pixels(buf,x){
  return min
 }
 async function tile(host,f,x,y){
- const r=await fetch(host+f.path+'/256/7/'+x.toFixed(3)+'/'+y.toFixed(3)+'/2/0_0.png',{signal:AbortSignal.timeout(9000)});
+ const z=Math.min(7,Math.floor(Math.log2(40075*Math.cos(x*Math.PI/180)/210))),scale=40075*Math.cos(x*Math.PI/180)/(256*2**z);
+ const r=await fetch(host+f.path+'/256/'+z+'/'+x.toFixed(3)+'/'+y.toFixed(3)+'/2/0_0.png',{signal:AbortSignal.timeout(9000)});
  if(!r.ok)throw Error();
  const img=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=256;
- const g=c.getContext('2d');g.drawImage(img,0,0,256,256);img.close();return pixels(g.getImageData(0,0,256,256).data,x)
+ const g=c.getContext('2d');g.drawImage(img,0,0,256,256);img.close();const buf=g.getImageData(0,0,256,256).data;return {t:f.time,d:pixels(buf,x,scale),cells:window.cells48.cluster(buf,scale)}
 }
 async function radar(x,y){
  if(Math.abs(x)>75)throw Error();
  const r=atlas17.radarFrames(await obsFetch('https://api.rainviewer.com/public/weather-maps.json'),now()),b=r.frames.at(-1),a=[...r.frames].reverse().find(f=>b.time-f.time>=300&&b.time-f.time<=900);
  if(!a||now()/1000-b.time>=1200||b.time>now()/1000)throw Error();
- const [old,d]=await Promise.all([a,b].map(f=>tile(r.host,f,x,y)));
+ const earlier=[...r.frames].reverse().find(f=>a.time-f.time>=300&&a.time-f.time<=900);
+ const images=await Promise.all([earlier?tile(r.host,earlier,x,y).catch(()=>null):null,tile(r.host,a,x,y),tile(r.host,b,x,y)]);
+ const old=images[1].d,d=images[2].d;
+ if(now()/1000-b.time>=1200)throw Error();
  const near=ok(old)&&old-d>=4;
- return {t:b.time,hit:d<=15||(d<=30&&near),text:'Radar '+stamp(a.time*1000)+' → '+stamp(b.time*1000)+' · '+(ok(d)?'écho marqué à environ '+Math.round(d)+' km'+(near?' · rapprochement apparent':''):'aucun groupe marqué identifié ou couverture insuffisante')}
+ return {images,t:b.time,hit:d<=15||(d<=30&&near),text:'Radar '+stamp(a.time*1000)+' → '+stamp(b.time*1000)+' · '+(ok(d)?'écho marqué à environ '+Math.round(d)+' km'+(near?' · rapprochement apparent':''):'aucun groupe marqué identifié ou couverture insuffisante')}
 }
 function begin(){
- const k=key(),id=++seq;place=k;last=now();mention=null;signal=false;clearTimeout(timer);paint();
+ const k=key(),id=++seq;place=k;last=now();mention=null;signal=false;clearTimeout(timer);window.cells48.reset();paint();
  e('official').textContent='Consultation des avis…';e('model').textContent='Calcul du vent et de l’instabilité…';e('radar').textContent='Lecture du radar…';
  const q=new URLSearchParams({latitude:lat,longitude:lon,wind_speed_unit:'ms',timeformat:'unixtime',forecast_days:2,hourly:'weather_code,cape,wind_speed_10m,wind_direction_10m,wind_speed_850hPa,wind_direction_850hPa,surface_pressure'});
  Promise.allSettled([radar(lat,lon),obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]).then(([r,m])=>{
  if(seq!==id||key()!==k)return;
- const a=r.value,b=env(m.value?.hourly,now()/1000);
+ const a=r.value,b=env(m.value?.hourly,now()/1000);window.cells48.report(a,b);
  e('radar').textContent=a?.text||'Radar indisponible ou trop ancien · surveillance partielle.';
  e('model').textContent=b.hit?'Orage prévu le '+stamp(b.hit.t*1000)+' · CAPE '+Math.round(b.hit.b)+' J/kg · écart du vent '+b.hit.delta.toFixed(1)+' m/s.':b.n===3?'Critères orageux non réunis sur les trois heures analysées.':'Modèle incomplet · signal incertain.';
  signal=!!(a?.hit&&b.hit&&now()/1000-a.t<1200);paint();
- if(a)timer=setTimeout(()=>{if(seq===id){signal=false;e('radar').textContent='Radar périmé · vérification nécessaire.';paint()}},Math.max(1,a.t*1000+1200000-now()));
+ if(a)timer=setTimeout(()=>{if(seq===id){signal=false;window.cells48.reset('Radar périmé.');e('radar').textContent='Radar périmé · vérification nécessaire.';paint()}},Math.max(1,a.t*1000+1200000-now()));
  })
 }
 function official(info,region){
