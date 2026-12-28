@@ -117,8 +117,8 @@ body[data-look=rain] #now:before,body[data-look=storm] #now:before,body[data-loo
 nav[aria-label=Modules] button.filtered31{display:none!important}
 #picker{scroll-margin-top:100px}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.3</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v3.3</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.4</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v3.4</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -316,7 +316,26 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <section data-tab="road" hidden><div id="roadOut" role="status">Choisis tes villes puis lance l’analyse.</div>
 <div id="map19" hidden></div><div id="compare19"></div><div id="steps19"></div>
 <small>Prévisions horaires aux points échantillonnés. La glissance est un indice météo, sans mesure de chaussée. Le vent transversal est estimé selon l’orientation locale de la route. Vérifie les conditions et alertes officielles avant de partir.</small>
-<p><small>Échelle interne : 1 faible · 2 attention · 3 marqué · 4 fort · 5 très fort. Ne remplace pas les alertes officielles ni les conditions de circulation.</small></p><a href="https://www.meteo.be/" target="_blank">IRM</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a> · <a href="https://www.cita.lu/" target="_blank">CITA trafic</a></section><section data-tab="stations"><h2>Observatoire — stations réelles</h2><p><a href="https://aviationweather.gov/data/metar/" target="_blank">METAR officiels (Aviation Weather Center)</a> · <a href="https://www.infoclimat.fr/" target="_blank">Stations Infoclimat</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a></p><label>Station <select id="station"><option value="ELLX">Luxembourg-Findel</option><option value="EBLG">Liège</option><option value="EDFH">Francfort-Hahn</option><option value="LFJL">Metz-Nancy</option></select></label> <button onclick="getMetar()">Relever METAR</button><p id="obsstatus" role="status">Choisir une station ou saisir un relevé.</p><pre id="rawmetar" style="white-space:pre-wrap"></pre><h3>Comparer un relevé réel</h3><form id="obsform"><p><input id="obsname" required placeholder="Nom de la station"></p><p><label>Latitude <input id="obslat" type="number" step="any" min="-90" max="90" required value="49.71"></label></p><p><label>Longitude <input id="obslon" type="number" step="any" min="-180" max="180" required value="5.82"></label></p><p><label>Heure du relevé (heure locale du téléphone) <input id="obstime" type="datetime-local" required></label></p><p><label>Température °C <input id="obstemp" type="number" step="any" required></label></p><p><label>Vent km/h <input id="obswind" type="number" step="any" min="0"></label></p><p><label>Pression ramenée au niveau marin hPa <input id="obspress" type="number" step="any" min="800" max="1100"></label></p><button>Comparer au modèle</button></form><div id="obsresult" role="status"></div><small>Comparaison à la grille Open-Meteo au lieu et à l'heure du relevé. Ce n'est pas une validation d'une prévision archivée. Les stations amateurs sont saisies manuellement. Les écarts peuvent dépendre de l'altitude et de l'exposition.</small></section><section id="ext33" data-tab="ext33" hidden>
+<p><small>Échelle interne : 1 faible · 2 attention · 3 marqué · 4 fort · 5 très fort. Ne remplace pas les alertes officielles ni les conditions de circulation.</small></p><a href="https://www.meteo.be/" target="_blank">IRM</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a> · <a href="https://www.cita.lu/" target="_blank">CITA trafic</a></section><section data-tab="stations"><h2>Observatoire — stations réelles</h2><p><a href="https://aviationweather.gov/data/metar/" target="_blank">METAR officiels (Aviation Weather Center)</a> · <a href="https://www.infoclimat.fr/" target="_blank">Stations Infoclimat</a> · <a href="https://www.meteolux.lu/" target="_blank">MeteoLux</a></p><label>Station <select id="station"><option value="ELLX">Luxembourg-Findel</option><option value="EBLG">Liège</option><option value="EDFH">Francfort-Hahn</option><option value="LFJL">Metz-Nancy</option></select></label> <button onclick="getMetar()">Relever METAR</button><p id="obsstatus" role="status">Choisir une station ou saisir un relevé.</p><pre id="rawmetar" style="white-space:pre-wrap"></pre><h3>Comparer un relevé réel</h3><form id="obsform"><p><input id="obsname" required placeholder="Nom de la station"></p><p><label>Latitude <input id="obslat" type="number" step="any" min="-90" max="90" required value="49.71"></label></p><p><label>Longitude <input id="obslon" type="number" step="any" min="-180" max="180" required value="5.82"></label></p><p><label>Heure du relevé (heure locale du téléphone) <input id="obstime" type="datetime-local" required></label></p><p><label>Température °C <input id="obstemp" type="number" step="any" required></label></p><p><label>Vent km/h <input id="obswind" type="number" step="any" min="0"></label></p><p><label>Pression ramenée au niveau marin hPa <input id="obspress" type="number" step="any" min="800" max="1100"></label></p><button>Comparer au modèle</button></form><div id="obsresult" role="status"></div><small>Comparaison à la grille Open-Meteo au lieu et à l'heure du relevé. Ce n'est pas une validation d'une prévision archivée. Les stations amateurs sont saisies manuellement. Les écarts peuvent dépendre de l'altitude et de l'exposition.</small></section><section id="mind34" data-tab="mind34" hidden>
+<style>
+#mind34 article{background:linear-gradient(125deg,#382641,#48273a);border:1px solid #ffc69529;border-radius:20px;padding:15px;margin:12px 0;line-height:1.55}
+#mind34 h3{margin:0 0 8px;color:#ffd299}#mind34 small{display:block;line-height:1.5;margin:8px 0;color:#eadce9}
+#mind34 .tabs34{display:flex;gap:6px;margin:12px 0}#mind34 .tabs34 button{flex:1;padding:12px 3px;font-size:14px}#mind34 button[aria-pressed=true]{background:linear-gradient(110deg,#ffcf82,#ff9467);color:#281524;font-weight:bold}
+#mind34 .bar34{display:flex;gap:4px;margin:10px 0}#mind34 .bar34 i{height:8px;border-radius:8px;flex:1}
+#mind34 b,#mind34 summary{color:#ffcd9b}#mind34 th,#mind34 td{padding:7px 3px;font-size:.81rem}
+</style>
+<div class="cap">Analyse · 8 modèles</div><h2 id="city34"></h2>
+<div class="tabs34"><button id="a34">0–24 h</button><button id="b34">24–48 h</button><button id="c34">48–72 h</button></div>
+<small id="range34"></small><button onclick="load()">Actualiser ↻</button>
+<article><h3>Bulletin de synthèse</h3><div id="brief34" aria-live="polite"></div></article>
+<article><h3>Évolution des prévisions</h3><div id="change34"></div></article>
+<div id="items34"></div>
+<details><summary>Comment lire les indices ?</summary>
+<p>Les textes sont générés par des règles locales. Chaque modèle complet compte une fois. La médiane donne la valeur centrale. Les bandes orange signalent le seuil atteint, les bleues le seuil non atteint et les grises les données manquantes.</p>
+<p>L’indice décrit la confiance dans le consensus sur un seuil. Il est élevé si au moins 80 % des modèles se rejoignent et que cinq modèles ou plus sont disponibles, modéré à partir de deux tiers d’accord et de trois modèles, faible sinon. Moins de trois modèles ne permettent pas de conclure. Des modèles peuvent partager les mêmes erreurs. Cet indice ne donne pas une probabilité.</p>
+<p>Les révisions comparent les mêmes heures et les mêmes modèles aux deux derniers relevés enregistrés pour cette ville. Les cumuls de précipitations incluent la neige en équivalent eau. Le gel concerne l’air à 2 m. Toutes les heures sont affichées en heure de Bruxelles.</p></details>
+</section>
+<section id="ext33" data-tab="ext33" hidden>
 <style>
 #ext33 article{padding:15px;margin:12px 0;border-radius:20px;background:linear-gradient(130deg,#392440,#422639);border:1px solid #ffffff20;line-height:1.5}
 #ext33 h3{margin:0 0 8px;color:#ffd299}#ext33 small{display:block;line-height:1.5;margin:8px 0}
@@ -568,7 +587,7 @@ async function load(){
  busy321=true;$('refresh').disabled=true;$('net321').hidden=true;base=null;data=[];
  try{await main321(ticket)}finally{if(ticket===requestNumber){busy321=false;$('refresh').disabled=false}}
 }
-async function main321(ticket){window.obs32.refresh();window.ext33.refresh();window.sky30.refresh();window.env29.refresh();window.frost27.load27();journal24.reset();$('analysis26').textContent='Comparaison en cours…';$('signal26').textContent='';$('diag25').textContent='Test en cours…';$('guide25').textContent='';$('rank25').textContent='';app20.reset();view21.reset();update16();$('levels22').textContent='Chargement…';$('feedback').textContent='';$('measure').inert=true;
+async function main321(ticket){window.obs32.refresh();window.mind34.reset();window.ext33.refresh();window.sky30.refresh();window.env29.refresh();window.frost27.load27();journal24.reset();$('analysis26').textContent='Comparaison en cours…';$('signal26').textContent='';$('diag25').textContent='Test en cours…';$('guide25').textContent='';$('rank25').textContent='';app20.reset();view21.reset();update16();$('levels22').textContent='Chargement…';$('feedback').textContent='';$('measure').inert=true;
 $('picker').open=false;
 for(const id of ['strip','balance','spread','live'])$(id).replaceChildren();
 $('now').textContent='Chargement des prévisions…';$('verdict').textContent='Comparaison en cours…';
@@ -846,7 +865,7 @@ function recordForecast(){
  for(const key of Object.keys(logs).sort((a,b)=>logs[b][0].at-logs[a][0].at).slice(3))delete logs[key];
  persistLog();
  }
- fusion26(series,logs[placeKey]?.[1],now,fresh26);
+ fusion26(series,logs[placeKey]?.[1],now,fresh26);window.mind34.update(series,logs[placeKey]?.[1],now);
  $('locationLog').textContent+=valid?'':' · Hors ligne ou données indisponibles, historique seul';
  refreshHours();
  try{reliability.update([...(logs[placeKey]||[]),{at:now,series}])}catch(e){$('storeState').textContent='Archive indisponible sur cet appareil.'}
@@ -872,7 +891,7 @@ function drawLog(){
  $('logNote').textContent=(persistent?'Stockage local':'Stockage indisponible · mémoire temporaire')+' · '+list.length+'/24 relevés · 3 lieux récents. Enregistrement à chaque actualisation si les données changent ou après une heure.';
 }
 $('targetHour').onchange=$('historyField').onchange=drawLog;
-$('eraseLog').onclick=()=>{if(confirm('Effacer les relevés Évolution ? Les données de Fiabilité restent séparées.')){delete logs[placeKey];persistLog();refreshHours();$('signal26').textContent='';$('analysis26').textContent='Historique effacé. Actualise pour créer un nouveau relevé.'}};
+$('eraseLog').onclick=()=>{if(confirm('Effacer les relevés Évolution ? Les données de Fiabilité restent séparées.')){delete logs[placeKey];window.mind34.erase();persistLog();refreshHours();$('signal26').textContent='';$('analysis26').textContent='Historique effacé. Actualise pour créer un nouveau relevé.'}};
 const reliability=(()=>{
  const H=3600000,dbKey='arlon-skill-14',leads=[24,48,72],finite=Number.isFinite;
  const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Brussels',dateStyle:'short',timeStyle:'short'});
@@ -2398,6 +2417,65 @@ window.ext33=(()=>{
  e('rules').innerHTML=rules.map(([name,unit,limits])=>'<p>'+name+' · '+limits.join(' / ')+' '+unit+'</p>').join('')+'<p>Chaleur prolongée · au moins 5 jours à 25 °C ou plus, dont 3 à 30 °C ou plus. Froid sans dégel · au moins 3 journées avec une maximale négative.</p>';
  e('go').onclick=()=>refresh(true);
  return {toggle(v){active=v;if(v)refresh()},refresh}
+})();
+window.mind34=(()=>{
+ const e=k=>$(k+'34'),ok=Number.isFinite,fmt=x=>ok(x)?x.toLocaleString('fr-BE',{maximumFractionDigits:2}):'—',
+ med=a=>{const b=[...a].sort((x,y)=>x-y);return b.length?(b[(b.length-1)>>1]+b[b.length>>1])/2:null},
+ mean=a=>a.reduce((s,v)=>s+v,0)/a.length,sum=a=>Math.round(a.reduce((s,v)=>s+v,0)*1e6)/1e6,min=a=>Math.min(...a),max=a=>Math.max(...a);
+ const rules=[
+ ['Gel','minimum sous 0 °C',1,min,x=>x<0,'°C','du gel'],
+ ['Neige','cumul ≥ 1 cm',3,sum,x=>x>=1,'cm','au moins 1 cm de neige'],
+ ['Précipitations','cumul ≥ 5 mm',2,sum,x=>x>=5,'mm','au moins 5 mm de précipitations'],
+ ['Rafales','maximum ≥ 60 km/h',4,max,x=>x>=60,'km/h','des rafales de 60 km/h ou plus'],
+ ['Chaleur','maximum ≥ 30 °C',1,max,x=>x>=30,'°C','au moins 30 °C']];
+ const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Brussels',dateStyle:'short',timeStyle:'short'});
+ let cur,old,at,offset=0;
+ function calc(series,times,k,fn){
+ return names.map((_,j)=>{const a=times.map(t=>series?.[j]?.[t]?.[k]);return a.every(ok)?fn(a):null})
+ }
+ function reset(){
+ cur=old=null;e('city').textContent=$('place').textContent;e('range').textContent='';e('brief').textContent='Lecture des modèles…';e('items').innerHTML='';e('change').textContent=''
+ }
+ function draw(){
+ ['a','b','c'].forEach((id,j)=>e(id).setAttribute('aria-pressed',String(j===offset)));
+ if(!cur)return;
+ const start=(Math.floor(at/3600000)+offset*24)*3600000,times=Array.from({length:24},(_,j)=>local.format(start+(j+1)*3600000).replace(' ','T'));
+ e('range').textContent=stamp(start)+' → '+stamp(start+86400000)+' · Bruxelles';
+ const items=[],notes=[],diff=[];
+ const temperatures=calc(cur,times,1,mean),valid=temperatures.filter(ok);
+ if(valid.length>=2){
+ const a=min(valid),b=max(valid);
+ notes.push('La température moyenne sur 24 h se situe autour de '+fmt(med(valid))+' °C selon '+valid.length+' modèles.'+(b-a>=2?' Les estimations vont de '+fmt(a)+' °C ('+names[temperatures.indexOf(a)]+') à '+fmt(b)+' °C ('+names[temperatures.indexOf(b)]+').':''));
+ const shifts=calc(cur,times,1,v=>mean(v.slice(-6))-mean(v.slice(0,6))).filter(ok);
+ const cold=shifts.filter(x=>x<=-2).length,warm=shifts.filter(x=>x>=2).length;
+ if(Math.max(cold,warm)>shifts.length/2)notes.push(Math.max(cold,warm)+' modèles sur '+shifts.length+' prévoient '+(cold>warm?'une baisse':'une hausse')+' d’au moins 2 °C entre les six premières et les six dernières heures.');
+ }
+ const plural=n=>n===1?' prévoit ':' prévoient ';
+ for(const [name,threshold,k,fn,test,unit,phrase] of rules){
+ const xs=calc(cur,times,k,fn),ys=calc(old?.series,times,k,fn),values=xs.filter(ok),n=values.length;
+ const yes=[],no=[],pairs=[];
+ xs.forEach((v,j)=>{if(ok(v)){(test(v)?yes:no).push(names[j]);if(ok(ys[j]))pairs.push(j)}});
+ const y=yes.length,ratio=n?Math.max(y,n-y)/n:0,level=n<3?'Insuffisant':ratio>=.8&&n>=5?'Élevé':ratio>=2/3?'Modéré':'Faible';
+ if(n>=2&&y){
+ if(y===n/2)notes.push(name+' · avis partagés'+' · '+y+' sur '+n+' atteignent le seuil ('+yes.join(', ')+').');
+ else if(y<n/2)notes.push('Scénario minoritaire · '+yes.join(' et ')+plural(y)+phrase+' ('+y+' sur '+n+').');
+ else notes.push(y+(y===1?' modèle':' modèles')+' sur '+n+plural(y)+phrase+'.'+(no.length?' Sous le seuil · '+no.join(', ')+'.':''));
+ }
+ if(pairs.length>=2){
+ const before=pairs.filter(j=>test(ys[j])).length,after=pairs.filter(j=>test(xs[j])).length;
+ const v=med(pairs.map(j=>ys[j])),w=med(pairs.map(j=>xs[j]));
+ const trend=before===after?'Effectif stable':after>before?'Davantage de modèles atteignent le seuil':'Moins de modèles atteignent le seuil';
+ diff.push('<p><b>'+name+'</b> · '+pairs.length+' modèles communs<br>'+trend+' · '+before+' → '+after+' · médiane '+fmt(v)+' → '+fmt(w)+' '+unit+'</p>');
+ }
+ const bar=xs.map(v=>'<i style="background:'+(!ok(v)?'#776b80':test(v)?'#ffae70':'#8bd2ef')+'"></i>').join('');
+ items.push('<article><h3>'+name+' · '+(n?y+' / '+n:'—')+'</h3>'+threshold+'<div class="bar34">'+bar+'</div><small>Accord · '+level+(n?' · médiane '+fmt(med(values))+' '+unit:'')+'</small>'+(y?'<p>Seuil atteint · '+yes.join(', ')+'</p>':'')+'<details><summary>Voir les huit modèles</summary>'+table(['Modèle',unit,'Seuil'],xs.map((v,j)=>[names[j],fmt(v),!ok(v)?'—':test(v)?'Oui':'Non']))+'</details></article>')
+ }
+ e('brief').textContent=notes.length?notes.join(' '):'Pas assez de modèles complets pour rédiger une synthèse. Consulte les détails ci-dessous.';
+ e('change').innerHTML=diff.length?'<small>Relevé du '+stamp(old.at)+' comparé à celui du '+stamp(at)+'</small>'+diff.join(''):'En attente de deux relevés couvrant les mêmes heures avec au moins deux modèles communs.';
+ e('items').innerHTML=items.join('')
+ }
+ ['a','b','c'].forEach((id,j)=>e(id).onclick=()=>{offset=j;draw()});
+ return {reset,update(s,p,t){cur=s;old=p;at=t;draw()},erase(){old=null;draw()}}
 })();
 
 load();</script></html>
