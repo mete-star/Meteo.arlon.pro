@@ -1,0 +1,70 @@
+name: Climat NOAA
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6,18 * * *'
+permissions:
+  contents: write
+concurrency: climat-noaa
+jobs:
+  indices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Lire et contrôler les indices
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, urllib.request as web
+          sources = {
+              'nao':'products/precip/CWlink/pna/norm.nao.daily.b500101.current.ascii',
+              'ao':'products/precip/CWlink/daily_ao_index/norm.daily.ao.cdas.z1000.19500101_current.ascii',
+              'enso':'data/indices/RONI.ascii.txt'
+          }
+          months='DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ'.split()
+          result={}
+          for k,path in sources.items():
+              try:
+                  with web.urlopen('https://www.cpc.ncep.noaa.gov/'+path,timeout=40) as response:
+                      lines=response.read().decode('ascii','ignore').splitlines()
+                  rows={}
+                  for line in lines:
+                      try:
+                          a=line.split()
+                          if k=='enso':
+                              date=dt.date(int(a[1]),months.index(a[0])+1,1)
+                              value=float(a[2])
+                          else:
+                              date=dt.date(*map(int,a[:3]))
+                              value=float(a[3])
+                          if 1950<=date.year and date<=dt.date.today() and abs(value)<=15:
+                              rows[date]=' '.join(a[:3 if k=='enso' else 4])
+                      except (IndexError,ValueError,OverflowError,TypeError):
+                          continue
+                  if not rows: raise ValueError('Aucune valeur valide')
+                  result[k]='\n'.join(rows[d] for d in sorted(rows)[-36:])
+                  print(k,max(rows))
+              except Exception as err:
+                  print('::warning::'+k+' '+str(err)[:160])
+          if not result: raise SystemExit('Aucun indice valide')
+          with open('indices.json','w') as f: json.dump(result,f)
+          PY
+      - name: Publier les indices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b climat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/climat; then
+            git fetch --depth=1 origin climat
+            git reset --mixed FETCH_HEAD
+            git show HEAD:indices.json > old.json
+            jq -s '.[0] * .[1]' old.json indices.json > merged.json
+            mv merged.json indices.json
+          fi
+          git add indices.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Indices NOAA"
+          git push origin HEAD:climat
