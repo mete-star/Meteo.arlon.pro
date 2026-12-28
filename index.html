@@ -117,8 +117,8 @@ body[data-look=rain] #now:before,body[data-look=storm] #now:before,body[data-loo
 nav[aria-label=Modules] button.filtered31{display:none!important}
 #picker{scroll-margin-top:100px}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.2.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v3.2.1</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.2.2</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v3.2.2</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -153,9 +153,61 @@ nav[aria-label=Modules] button.filtered31{display:none!important}
 <section data-tab="warnings" hidden>
 <div class="cap" id="cap22"></div><h2>Vigilance météo</h2><p id="links22"></p><div class="key16">🟢 Aucun avis signalé · 🟡 Jaune · 🟠 Orange · 🔴 Rouge · ⚪ Inconnu</div>
 <p id="feed16" role="status"></p><button onclick="update16()">Actualiser la vigilance</button>
-<h3 id="prov22">Province de Luxembourg · Arlon</h3><div id="lux16"></div>
+<details><summary>Installer le relais GitHub</summary><p>Facultatif · le relais tente de récupérer les deux flux toutes les 30 minutes et publie les XML sur la branche publique vigilance de ton dépôt. Il utilise un droit d’écriture sur le contenu. Aucun relevé personnel ni favori n’est envoyé.</p>
+<textarea id="yaml322" readonly rows="5" style="width:100%;font-size:12px">name: Vigilance Belgique et Luxembourg
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: &#x27;8,38 * * * *&#x27;
+permissions:
+  contents: write
+concurrency: meteoalarm-vigilance
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lire les deux flux officiels
+        shell: bash
+        run: |
+          mkdir -p &quot;$RUNNER_TEMP/flux&quot;
+          cd &quot;$RUNNER_TEMP/flux&quot;
+          for country in belgium luxembourg; do
+            if curl --proto &#x27;=https&#x27; -fsSL --max-time 25 --retry 2 --max-filesize 3000000 &quot;https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-$country&quot; -o tmp.xml &amp;&amp; python3 -c &#x27;import xml.etree.ElementTree as ET; r=ET.parse(&quot;tmp.xml&quot;).getroot(); assert r.tag==&quot;{http://www.w3.org/2005/Atom}feed&quot; and r.findtext(&quot;{*}updated&quot;)&#x27;; then
+              mv tmp.xml &quot;$country.xml&quot;
+            else
+              echo &quot;::warning::Flux indisponible pour $country&quot;
+            fi
+          done
+          test -f belgium.xml || test -f luxembourg.xml
+      - name: Publier seulement les flux sur la branche vigilance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git init -q -b vigilance
+          git remote add origin &quot;https://github.com/$GITHUB_REPOSITORY.git&quot;
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/vigilance; then
+            git fetch --depth=1 origin refs/heads/vigilance
+            git reset --mixed FETCH_HEAD
+          fi
+          git config user.name &quot;github-actions[bot]&quot;
+          git config user.email &quot;41898282+github-actions[bot]@users.noreply.github.com&quot;
+          cp &quot;$RUNNER_TEMP&quot;/flux/{belgium,luxembourg}.xml . 2&gt;/dev/null || true
+          for country in belgium luxembourg; do
+            if test -f &quot;$country.xml&quot;; then git add &quot;$country.xml&quot;; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -qm &quot;Actualisation Meteoalarm&quot;
+            git push origin HEAD:refs/heads/vigilance
+          fi
+</textarea>
+<button onclick="copy322(this)">Copier le relais</button>
+<p><a target="_blank" rel="noopener" href="https://github.com/mete-star/Meteo.arlon.pro/new/main?filename=.github%2Fworkflows%2Fvigilance.yml">Créer le fichier sur GitHub ↗</a></p>
+<p>Vérifie le chemin .github/workflows/vigilance.yml, colle le contenu puis valide avec Commit changes. Dans Actions → Vigilance Belgique et Luxembourg, utilise Run workflow sur main pour démarrer tout de suite.</p></details><h3 id="prov22">Province de Luxembourg · Arlon</h3><div id="lux16"></div>
 <h3 id="nation22">Belgique · toutes les zones</h3><div id="be16"></div>
-<small>Les avis concernent des zones étendues. Vérifie la zone et la période auprès du service national. Liste indicative issue du <a href="https://feeds.meteoalarm.org/" target="_blank" rel="noopener">flux MeteoAlarm</a>, actualisée toutes les 10 minutes quand l’application est visible.</small>
+<small>Les avis concernent des zones étendues. Vérifie la zone et la période auprès du service national. Liste indicative issue du <a href="https://feeds.meteoalarm.org/" target="_blank" rel="noopener">flux MeteoAlarm</a>, vérifiée toutes les 10 minutes lorsque l’application est visible. Le relais GitHub facultatif peut être différé. Un flux daté de plus de 3 h est refusé.</small>
 </section>
 <section data-tab="warnings" hidden>
 <div class="cap">Indicateurs calculés · hors alertes officielles</div><h2 id="town22">Arlon–Bonnert · 48 h</h2>
@@ -222,7 +274,7 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <div class="scroll" id="snapshots"></div>
 <p id="logNote"></p>
 <small>Heures de consultation, pas de lancement des modèles. Les écarts comparent les deux dernières consultations disponibles pour cette heure. Les cumuls couvrent l’heure précédente. Un tiret indique une valeur absente ou une heure ambiguë.</small>
-<p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div id="fav20"></div><button id="notice16" onclick="$('nav16').click()">Vigilance Belgique · consultation…</button><div id="net321" role="status" hidden style="background:#442b40;color:#ffdaaf;padding:12px;border-radius:12px;margin:9px 0"></div><div id="now">Chargement des prévisions…</div><div id="pulse31" hidden></div><div id="strip" aria-label="Température et précipitations horaires"></div>
+<p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div id="fav20"></div><button id="notice16" onclick="$('nav16').click()">Vigilance Belgique · consultation…</button><p><a id="direct322" hidden target="_blank" rel="noopener"></a></p><div id="net321" role="status" hidden style="background:#442b40;color:#ffdaaf;padding:12px;border-radius:12px;margin:9px 0"></div><div id="now">Chargement des prévisions…</div><div id="pulse31" hidden></div><div id="strip" aria-label="Température et précipitations horaires"></div>
 <button id="refresh" onclick="load();stationCheck.sync()">Actualiser ↻</button> <button onclick="$('picker').open=!$('picker').open">Changer de ville</button>
 <details id="picker"><summary>Recherche et géolocalisation</summary><form onsubmit="searchCity();return false"><input id="city" placeholder="Rechercher une ville" required style="max-width:60%"> <button>OK</button></form><div id="matches"></div><p></p> <button onclick="navigator.geolocation?.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;country22='';$('place').textContent='Ma position';load()},()=>statusEl.textContent='Géolocalisation indisponible')">Ma position</button></details><details id="cities31"><summary>⭐ Comparer mes favoris</summary><div id="favRows31"></div><small>Touche une ville pour ouvrir sa météo. Cumuls sur les six prochaines échéances horaires.</small></details>
 <div id="quick31"><button onclick="document.querySelector('[data-target=journal24]').click()">5 jours</button><button onclick="document.querySelector('[data-target=maps]').click()">Radar</button><button onclick="document.querySelector('[data-target=road]').click()">Route</button></div>
@@ -1042,18 +1094,19 @@ function warnRows16(doc,now){
  }
  for(const e of entries){
  const status=get(e,'status'),kind=get(e,'message_type')||get(e,'msgType');
+ if(!status||!kind){partial=true;continue}
  if((status&&status.toLowerCase()!=='actual')||/cancel|ack|error/i.test(kind)||skip.has(get(e,'identifier')))continue;
  const end=Date.parse(get(e,'expires')),start=Date.parse(get(e,'onset')||get(e,'effective')||get(e,'sent'));
  if(end<=now)continue;
- const area=get(e,'areaDesc'),event=get(e,'event')||get(e,'title'),level=({moderate:1,severe:2,extreme:3})[get(e,'severity').toLowerCase()]||4;
- if(!area||!event||!Number.isFinite(start+end)){partial=true;continue}
+ const area=all(e,'areaDesc').map(a=>a.textContent.trim()).filter(Boolean).join(', '),event=get(e,'event')||get(e,'title'),level=({moderate:1,severe:2,extreme:3})[get(e,'severity').toLowerCase()]||4;
+ if(!area||!event||!Number.isFinite(start+end)||start>=end){partial=true;continue}
  const lux=/luxembourg|luxemburg|arlon|^belgique$|^belgië$|^belgium$|^belgien$/i.test(area);
  rows.set([area,event,start,end,level].join('|'),{area,event,start,end,level,lux})
  }
  return {updated,partial,rows:[...rows.values()].sort((a,b)=>(b.level%4)-(a.level%4)||a.start-b.start)}
 }
 function drawWarnings16(info,error){
- const cause=error?.message==='ancien'?'Flux de plus de 3 h':error?.message==='format'?'Format illisible':error?.name==='TimeoutError'?'Délai dépassé':/^HTTP /.test(error?.message)?error.message:'Source officielle inaccessible';
+ const cause=navigator.onLine===false?'Téléphone hors ligne':error?.message==='ancien'?'Flux de plus de 3 h':error?.message==='format'?'Format illisible':error?.name==='TimeoutError'?'Délai dépassé':/^HTTP /.test(error?.message)?error.message:'Source officielle inaccessible';
  const now=Date.now();
  for(const id of ['lux16','be16']){
  $(id).replaceChildren();
@@ -1066,7 +1119,7 @@ function drawWarnings16(info,error){
  const region=region22(),lu=region==='LU',isArlon=region==='BE'&&/^Arlon/i.test($('place').textContent);
  const local=info?.rows.filter(x=>(!isArlon||x.lux)&&x.end>now).sort((a,b)=>Number(a.start>now)-Number(b.start>now)||b.level%4-a.level%4)||[];
  $('notice16').textContent=local.length?lights16[local[0].level]+' '+(isArlon?'Prov. Luxembourg':local[0].area)+' · '+(local[0].start>now?'à venir · ':'')+local[0].event+' ›':!info?'⚪ Vigilance inconnue · '+cause+' ›':info.partial?'⚪ Flux incomplet · consulter la carte ›':info.rows.length?'⚪ Avis en Belgique · Luxembourg à vérifier ›':'🟢 Aucun avis '+(lu?'MeteoLux':'IRM')+' dans le flux ›';
- $('feed16').textContent=info?'Flux du '+date16(info.updated)+' · heure belge':cause+' · niveau inconnu. Ouvre la carte officielle.'
+ $('feed16').textContent=info?info.via+' · flux du '+date16(info.updated)+' · heure belge':cause+' · niveau inconnu. Ouvre la carte officielle.'
 }
 function risks16(h,now){
  const ids=h.time.map((t,i)=>i).filter(i=>h.time[i]*1000>now).slice(0,48);
@@ -1090,13 +1143,43 @@ function risks16(h,now){
  }).sort((a,b)=>b.level%4-a.level%4)
 }
 let run16=0,checked16=0;
+async function copy322(b){
+ const t=$('yaml322');try{await navigator.clipboard.writeText(t.value);b.textContent='Copié ✓'}catch{t.focus();t.select();b.textContent='Sélectionné · utilise Copier'}
+}
+async function read322(region){
+ const country=region==='LU'?'luxembourg':'belgium';
+ const urls=['https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-'+country];
+ if(location.hostname==='mete-star.github.io')urls.push('https://raw.githubusercontent.com/mete-star/Meteo.arlon.pro/vigilance/'+country+'.xml');
+ let first;
+ for(const [i,url] of urls.entries()){
+ try{
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const doc=new DOMParser().parseFromString(await r.text(),'application/xml');
+ if(doc.documentElement.namespaceURI!=='http://www.w3.org/2005/Atom')throw Error('format');
+ const info=warnRows16(doc,Date.now());
+ info.via=i?'Meteoalarm via GitHub':'Meteoalarm en direct';
+ return info
+ }catch(err){
+ if(!i)first=err;
+ else if(err.message==='ancien'||err.message==='format')throw err;
+ if(navigator.onLine===false)break
+ }
+ }
+ throw first
+}
 async function update16(){
  const region=area22(),run=++run16;checked16=Date.now();$('notice16').textContent='Vigilance · vérification…';$('lux16').replaceChildren();$('be16').replaceChildren();$('feed16').textContent='Vérification en cours…';$('local16').replaceChildren();$('localTime16').textContent='Calcul en cours…';
  const q=new URLSearchParams({latitude:lat,longitude:lon,hourly:'temperature_2m,precipitation,rain,showers,snowfall,weather_code,visibility,wind_gusts_10m',timeformat:'unixtime',forecast_days:4});
- const feed=!region?Promise.resolve(null):fetch('https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-'+(region==='LU'?'luxembourg':'belgium'),{cache:'no-store',signal:AbortSignal.timeout(14000)}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);return warnRows16(new DOMParser().parseFromString(await r.text(),'application/xml'),Date.now())});
- const [official,local]=await Promise.allSettled([feed,obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]);
+ const feed=!region?Promise.resolve(null):read322(region);
+ $('direct322').hidden=!region;$('direct322').href=region==='LU'?'https://www.meteolux.lu/fr/vigilances/':'https://www.meteo.be/fr/meteo/avertissements/carte-de-belgique';
+ $('direct322').textContent=region==='LU'?'Consulter MeteoLux ↗':'Consulter la carte officielle IRM ↗';
+
+ const localCall=Promise.allSettled([obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]);
+ const [official]=await Promise.allSettled([feed]);
  if(run!==run16)return;drawWarnings16(official.value,official.reason);
  if(!region){$('notice16').textContent='⚪ Avis officiels non couverts ›';$('feed16').textContent='Sélectionne une ville en Belgique ou au Luxembourg. Les indicateurs locaux restent disponibles.'}
+ const [local]=await localCall;if(run!==run16)return;
  try{const rows=risks16(local.value.hourly,Date.now());for(const x of rows)line16('local16',x.level,x.name,x.detail);
  $('localTime16').textContent='Open-Meteo · consulté le '+date16(Date.now())+' · première heure du niveau maximal prévu.';
  }catch{$('localTime16').textContent='Prévisions locales indisponibles.'}
