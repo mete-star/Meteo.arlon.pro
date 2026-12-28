@@ -1,0 +1,54 @@
+name: Stations Arlon
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,24,44 * * * *'
+permissions:
+  contents: write
+concurrency: stations-arlon
+jobs:
+  mesures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Collecter les observations publiques
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request as web, urllib.parse as url, concurrent.futures as cf
+          sources={'metar':'https://aviationweather.gov/api/data/metar?format=json&hours=3&ids=ELLX,EBLG,EDFH,LFJL',
+                   'sc':'https://data.sensor.community/airrohr/v1/filter/area=49.78,5.96,50'}
+          for k in ('6484','6476'):
+              sources[k]='https://opendata.meteo.be/service/ows?'+url.urlencode(dict(service='WFS',version='2.0.0',request='GetFeature',typeName='aws:aws_10min',outputFormat='application/json',cql_filter='code='+k,sortBy='timestamp D',count=6))
+          def get(k):
+              try:
+                  req=web.Request(sources[k],headers={'User-Agent':'MeteoArlonPro/4.0.1 (github.com/mete-star/Meteo.arlon.pro)'})
+                  with web.urlopen(req,timeout=25) as r: a=json.load(r)
+                  if k=='sc':
+                      a=[{i:x.get(i) for i in ('sensor','timestamp','location','sensordatavalues')} for x in a if str(x['location'].get('indoor')).lower() in ('0','false') and any(v['value_type']=='temperature' for v in x['sensordatavalues'])]
+                  if not (a.get('features') if k.isdigit() else a): raise ValueError('vide')
+                  print(k,'OK')
+                  return k,a
+              except Exception as ex:
+                  print(k,str(ex)[:100])
+                  return k,None
+          with cf.ThreadPoolExecutor(4) as pool: data=dict(pool.map(get,sources))
+          if not any(data.values()): raise SystemExit('Aucune source disponible')
+          with open('mesures.json','w') as f: json.dump(data,f,allow_nan=False)
+          PY
+      - name: Publier sur la branche stations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b stations
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/stations; then
+            git fetch --depth=1 origin stations
+            git reset --mixed FETCH_HEAD
+          fi
+          git add mesures.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Observations météo"
+          git push origin HEAD:stations
