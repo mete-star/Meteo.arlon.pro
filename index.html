@@ -96,8 +96,29 @@ details summary{cursor:pointer;color:#ffc795;padding:10px 0}#statusEl{margin:8px
 #roadOut>div{background:#392b40!important;border-left:4px solid var(--level,#ffc690)}
 @media(min-width:650px){#now svg{width:38%;right:0;height:195px}.stats{max-width:440px}}
 #saveReal{background:#ffb175;color:#301628;font-weight:bold}#saveReal:disabled{opacity:.5}#feedback,#nextCheck{color:#ffd18b}#pastScores{max-height:300px;margin-bottom:12px}#ranking tbody tr:first-child{color:#ffd18b}#adjust{margin-bottom:10px}</style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.0</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v3.0</div><h2>Mes préférences</h2>
+<style>
+body[data-season]{background-color:#191522;background-image:radial-gradient(ellipse at 92% 5%,var(--sky31),transparent 70%),linear-gradient(145deg,var(--light31),#191522 70%);background-attachment:fixed}
+body[data-season=winter]{--sky31:#51436b}body[data-season=spring]{--sky31:#32665e}body[data-season=summer]{--sky31:#9c4c36}body[data-season=fall]{--sky31:#863c4c}
+body[data-season][data-phase=night]{--light31:#121324}body[data-phase=day]{--light31:#462c47}body[data-phase=twilight]{--light31:#844232}
+body[data-season] #now{position:relative;overflow:hidden;isolation:isolate}
+body[data-season] #now:before{content:"";position:absolute;inset:-50%;background:radial-gradient(ellipse at 60% 48%,#ffc26a30,transparent 46%);pointer-events:none;z-index:-1}
+body[data-look=rain] #now:before,body[data-look=storm] #now:before,body[data-look=snow] #now:before{background:radial-gradient(ellipse,#afd5ff38,transparent 50%)}
+@media(prefers-reduced-motion:no-preference){body.motion20[data-season] #now:before{animation:drift31 10s ease-in-out infinite alternate}}
+@keyframes drift31{from{transform:translateX(-20%)}to{transform:translateX(20%)}}
+#pulse31,#cities31{margin:10px 0;padding:13px;border:1px solid #ffffff24;background:#271c30e8;border-radius:18px;line-height:1.45}
+#pulse31 b{color:#ffd39e}#pulse31 small{display:block;color:#ecdbe8;margin-top:6px}
+#pulse31[data-flag=yes]{border-left:4px solid #ff996e}
+#cities31 button{display:block;width:100%;text-align:left;margin:6px 0;padding:11px;white-space:normal;overflow-wrap:anywhere}
+#cities31 button b{display:block;color:#ffd099}#cities31 button small{color:#e5e2ef}
+#range31,#quick31{display:flex;gap:6px;margin:9px 0;overflow:auto}
+#range31 button,#quick31 button{padding:10px 12px;flex:1;white-space:nowrap;font-size:14px}
+#range31 button[aria-pressed=true]{background:linear-gradient(110deg,#ffcf82,#ff9467);color:#281524;font-weight:bold}
+#find31{display:none;grid-row:2;grid-column:1/-1;width:100%;min-width:0;padding:10px}nav.wide21 #find31{display:block}
+nav[aria-label=Modules] button.filtered31{display:none!important}
+#picker{scroll-margin-top:100px}
+</style>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v3.1</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -201,10 +222,12 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <div class="scroll" id="snapshots"></div>
 <p id="logNote"></p>
 <small>Heures de consultation, pas de lancement des modèles. Les écarts comparent les deux dernières consultations disponibles pour cette heure. Les cumuls couvrent l’heure précédente. Un tiret indique une valeur absente ou une heure ambiguë.</small>
-<p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div id="fav20"></div><button id="notice16" onclick="$('nav16').click()">Vigilance Belgique · consultation…</button><div id="now">Chargement des prévisions…</div><div id="strip" aria-label="Température et précipitations horaires"></div>
+<p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div id="fav20"></div><button id="notice16" onclick="$('nav16').click()">Vigilance Belgique · consultation…</button><div id="now">Chargement des prévisions…</div><div id="pulse31" hidden></div><div id="strip" aria-label="Température et précipitations horaires"></div>
 <button id="refresh" onclick="load();stationCheck.sync()">Actualiser ↻</button> <button onclick="$('picker').open=!$('picker').open">Changer de ville</button>
+<details id="picker"><summary>Recherche et géolocalisation</summary><form onsubmit="searchCity();return false"><input id="city" placeholder="Rechercher une ville" required style="max-width:60%"> <button>OK</button></form><div id="matches"></div><p></p> <button onclick="navigator.geolocation?.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;country22='';$('place').textContent='Ma position';load()},()=>statusEl.textContent='Géolocalisation indisponible')">Ma position</button></details><details id="cities31"><summary>⭐ Comparer mes favoris</summary><div id="favRows31"></div><small>Touche une ville pour ouvrir sa météo. Cumuls sur les six prochaines échéances horaires.</small></details>
+<div id="quick31"><button onclick="document.querySelector('[data-target=journal24]').click()">5 jours</button><button onclick="document.querySelector('[data-target=maps]').click()">Radar</button><button onclick="document.querySelector('[data-target=road]').click()">Route</button></div>
 <div id="chart21" hidden>
-<div class="cap">Courbes · 48 h</div><select id="metric22" aria-label="Paramètre de la courbe"><option value="temperature_2m">🌡️ Température · °C</option><option value="precipitation">🌧️ Précipitations · mm/h</option><option value="snowfall">❄️ Neige · cm/h</option><option value="wind_speed_10m">💨 Vent · km/h</option><option value="wind_gusts_10m">🌬️ Rafales · km/h</option><option value="pressure_msl">🧭 Pression · hPa</option></select>
+<div class="cap">Courbes horaires</div><div id="range31"><button id="span24">24 h</button><button id="span48">48 h</button><button id="span72">72 h</button></div><select id="metric22" aria-label="Paramètre de la courbe"><option value="temperature_2m">🌡️ Température · °C</option><option value="precipitation">🌧️ Précipitations · mm/h</option><option value="snowfall">❄️ Neige · cm/h</option><option value="wind_speed_10m">💨 Vent · km/h</option><option value="wind_gusts_10m">🌬️ Rafales · km/h</option><option value="pressure_msl">🧭 Pression · hPa</option></select>
 <output id="detail21" aria-live="polite"></output>
 <svg id="temp21" viewBox="0 0 340 142" role="img" aria-label="Courbe des températures horaires en degrés Celsius"></svg>
 <input type="range" min="0" max="47" value="0" id="pos21" aria-label="Choisir une heure sur la courbe">
@@ -213,7 +236,7 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <div id="grid21"></div>
 <div id="panel26" style="background:linear-gradient(130deg,#482540,#2c2035);border:1px solid #ffbd8638;border-radius:20px;padding:16px;margin:14px 0;line-height:1.55"><div class="cap">Synthèse des modèles · 24 h</div><p id="signal26" role="status" style="color:#ffcb90;font-weight:700"></p><div id="analysis26"></div>
 <details><summary>Méthode et alertes</summary><p>Médianes des prévisions complètes par variable. La comparaison porte sur les mêmes heures et les mêmes modèles pour chaque variable. Le nombre entre parenthèses indique leur effectif. Les dates correspondent aux consultations enregistrées. Un changement de modèle disponible ne suffit pas à déclencher une alerte.</p><p>Seuils de révision dans les deux sens · 2 °C de moyenne, 5 mm de précipitations, 15 km/h de rafales, 1 cm de neige ou franchissement du seuil de 1 cm. Ces alertes sont propres à l’application.</p><label><input id="push26" type="checkbox"> Recevoir aussi ces révisions en notification</label><p>Active les notifications dans Réglages. Contrôle lors des actualisations avec l’application visible, avec un rappel au plus par type de changement toutes les 6 h.</p></details></div><div id="brief20"><div class="cap">Mon bulletin · 24 h</div><p id="briefText20"></p>
-<button onclick="document.querySelector('[data-target=days20]').click()">15 jours →</button><button onclick="document.querySelector('[data-target=expert]').click()">Neige et orages →</button></div><p id="statusEl" role="status">Chargement…</p><details><summary>📡 Diagnostic des 8 modèles</summary><div id="diag25"></div><small>La couverture indique la dernière température reçue, en heure de Bruxelles. Une réponse partielle peut limiter les comparaisons.</small></details><details id="picker"><summary>Recherche et géolocalisation</summary><form onsubmit="searchCity();return false"><input id="city" placeholder="Rechercher une ville" required style="max-width:60%"> <button>OK</button></form><div id="matches"></div><p></p> <button onclick="navigator.geolocation?.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;country22='';$('place').textContent='Ma position';load()},()=>statusEl.textContent='Géolocalisation indisponible')">Ma position</button></details></section>
+<button onclick="document.querySelector('[data-target=days20]').click()">15 jours →</button><button onclick="document.querySelector('[data-target=expert]').click()">Neige et orages →</button></div><p id="statusEl" role="status">Chargement…</p><details><summary>📡 Diagnostic des 8 modèles</summary><div id="diag25"></div><small>La couverture indique la dernière température reçue, en heure de Bruxelles. Une réponse partielle peut limiter les comparaisons.</small></details></section>
 <section data-tab="home"><div class="cap">Synthèse locale · accord thermique</div>
 <p><select id="period16" aria-label="Échéance de la synthèse" onchange="synthesis16()"><option value="24">24 h</option><option value="48">48 h</option><option value="72">72 h</option></select> <b id="score16"></b></p>
 <div id="guide25" style="font-weight:700;color:#ffd299"></div><p id="text16"></p><small>Le score combine l’écart de température et le nombre de modèles disponibles. Il ne mesure pas les chances que la prévision se réalise.</small>
@@ -1263,7 +1286,14 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
 var view21=(()=>{
  const ok=Number.isFinite,fmt=x=>ok(x)?x.toFixed(1).replace('.',','):'—';
  const nav=$('menu21').parentElement;
+ function filter31(){
+ const simple=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const q=simple($('find31').value);
+ for(const b of document.querySelectorAll('nav [data-target]'))b.classList.toggle('filtered31',!!q&&!['home','days20','warnings'].includes(b.dataset.target)&&!simple(b.textContent).includes(q))
+ }
+ $('find31').oninput=filter31;
  function menu(open){
+ $('find31').value='';filter31();
  nav.classList.toggle('wide21',open);$('menu21').textContent=open?'Fermer':'☰ Menu';
  $('menu21').setAttribute('aria-expanded',String(open));nav.scrollTop=0
  }
@@ -1278,7 +1308,7 @@ var view21=(()=>{
  function graph(h,idx,k0=0){
  const key=$('metric22').value||'temperature_2m',temp=key==='temperature_2m',unit=({temperature_2m:'°C',precipitation:'mm/h',snowfall:'cm/h',wind_speed_10m:'km/h',wind_gusts_10m:'km/h',pressure_msl:'hPa'})[key];
  $('metric22').onchange=()=>graph(h,idx,+$('pos21').value);
- $('temp21').setAttribute('aria-label','Courbe sur 48 h · '+unit);
+ $('temp21').setAttribute('aria-label','Courbe sur '+idx.length+' h · '+unit);
  const vals=idx.map(i=>h[key]?.[i]),good=vals.filter(ok);
  $('chart21').hidden=false;$('pos21').disabled=!good.length;
  if(!good.length){$('temp21').innerHTML='';$('detail21').textContent='Données indisponibles';$('temp21').onpointerdown=$('temp21').onpointermove=null;return}
@@ -1291,7 +1321,7 @@ var view21=(()=>{
  vals.forEach((v,i)=>{if(ok(v))paths+=(i&&ok(vals[i-1])?'L':'M')+x(i)+' '+y(v)+' '});
  if(good.length===idx.length)svg+='<path fill="url(#warm21)" d="'+paths+'L315 116H30Z"/>';
  svg+='<path stroke="#ffb57d" stroke-width="2.6" fill="none" stroke-linejoin="round" d="'+paths+'"/>';
- for(const i of new Set([0,12,24,36,idx.length-1].filter(i=>i<idx.length)))svg+='<text x="'+x(i)+'" y="134" font-size="10" fill="#eadce3" text-anchor="middle">'+h.time[idx[i]].slice(11,13)+' h</text>';
+ for(const i of new Set([0,1,2,3,4].map(n=>Math.round((idx.length-1)*n/4)).filter(i=>i<idx.length)))svg+='<text x="'+x(i)+'" y="134" font-size="10" fill="#eadce3" text-anchor="middle">'+h.time[idx[i]].slice(11,13)+' h</text>';
  const slider=$('pos21'),plot=$('temp21');
  slider.max=idx.length-1;slider.value=0;
  function choose(k){
@@ -1307,14 +1337,25 @@ var view21=(()=>{
  function update(){
  reset();if(!base?.current||!base.hourly||!base.daily)return;
  const c=base.current,h=base.hourly,d=base.daily;
- const ids=h.time.map((_,i)=>i).filter(i=>h.time[i]>=c.time).slice(0,48);
- graph(h,ids);
+ const ids=h.time.map((_,i)=>i).filter(i=>h.time[i]>=c.time).slice(0,72);
+ function range31(n,k){
+ for(const span of [24,48,72]){
+ const b=$('span'+span);b.setAttribute('aria-pressed',String(n===span));
+ b.onclick=()=>{try{localStorage.setItem('range31',String(span))}catch{}range31(span,+$('pos21').value)}
+ }
+ graph(h,ids.slice(0,n),k)
+ }
+ let duration=48;try{const v=Number(localStorage.getItem('range31'));if([24,48,72].includes(v))duration=v}catch{}
+ range31(duration,0);
  const i=h.time.indexOf(c.time.slice(0,13)+':00'),j=d.time.indexOf(c.time.slice(0,10));
  const clock=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(s)?s.slice(11,16):'—';
  const sunrise=clock(d.sunrise?.[j]),sunset=clock(d.sunset?.[j]),minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
  const twilight=[sunrise,sunset].some(v=>Math.abs(minutes(v)-minutes(c.time.slice(11)))<=45);
  const code=c.weather_code,look=code>=95?'storm':[45,48].includes(code)?'fog':c.snowfall>0||[71,73,75,77,85,86].includes(code)?'snow':c.precipitation>0?'rain':twilight?'dawn':c.is_day===0?'night':'day';
  document.body.dataset.look=look;
+ const month=(Number(c.time.slice(5,7))+(lat<0?6:0))%12;
+ document.body.dataset.season=['winter','spring','summer','fall'][Math.floor(month/3)];
+ document.body.dataset.phase=twilight?'twilight':c.is_day===0?'night':'day';
  if(['fog','storm'].includes(look)){const fx=document.createElement('span');fx.className=look==='fog'?'mist21':'bolt21';$('now').append(fx)}
  const card=(l,v,s,extra='')=>'<article>'+extra+'<small>'+l+'</small><b>'+v+'</b><small>'+s+'</small></article>';
  const deg=c.wind_direction_10m??h.wind_direction_10m?.[i],has=ok(deg)&&c.wind_speed_10m>0;
@@ -1337,7 +1378,51 @@ const app20=(()=>{
  const current=()=>({x:lat,y:lon,n:$('place').textContent,cc:country22}),f=x=>Number.isFinite(x)?x.toFixed(1).replace('.',','):'—';
  function save(){try{localStorage.setItem(key,JSON.stringify(cfg));el('save').textContent='Réglages enregistrés.'}catch{el('save').textContent='Stockage indisponible. Réglages temporaires.'}}
  function select(p){country22=p.cc||'';lat=p.x;lon=p.y;$('place').textContent=p.n;load()}
+ let favRun31=0;
+ async function compare31(){
+ const idRun=++favRun31,box=$('favRows31'),list=cfg.cities.slice();
+ box.replaceChildren();
+ if(!$('cities31').open)return;
+ if(!list.length){box.textContent='Ajoute une ville à tes favoris.';return}
+ const buttons=list.map(p=>{
+ const b=add(box,'button','');add(b,'b',p.n);b.onclick=()=>select(p);return add(b,'small','Chargement…')
+ });
+ for(let offset=0;offset<list.length;offset+=10){
+ if(idRun!==favRun31)return;
+ const pts=list.slice(offset,offset+10);
+ let res=[];
+ try{
+ const q=new URLSearchParams({latitude:pts.map(p=>p.x).join(','),longitude:pts.map(p=>p.y).join(','),timezone:'Europe/Brussels',current:'temperature_2m,weather_code,is_day,wind_speed_10m',hourly:'precipitation',forecast_days:2});
+ const v=await obsFetch('https://api.open-meteo.com/v1/forecast?'+q);res=Array.isArray(v)?v:[v]
+ }catch{}
+ if(idRun!==favRun31)return;
+ pts.forEach((p,i)=>{
+ const r=res[i],c=r?.current,h=r?.hourly,el=buttons[offset+i];
+ if(!c?.time){el.textContent='Conditions indisponibles';return}
+ const vals=h?.time?.flatMap((t,j)=>t>c.time?[h.precipitation?.[j]]:[]).slice(0,6)||[];
+ const total=vals.length===6&&vals.every(Number.isFinite)?f(vals.reduce((a,b)=>a+b,0)):'—';
+ el.textContent=sky16(c.weather_code,c.is_day)[0]+' '+f(c.temperature_2m)+' °C · vent '+f(c.wind_speed_10m)+' km/h · '+total+' mm sur 6 h · '+c.time.slice(11)
+ })
+ }
+ }
+ $('cities31').ontoggle=compare31;
+ function pulse31(a,c){
+ const six=a.slice(0,6),warn=hits(a,cfg.rules),box=$('pulse31'),next=a.findIndex(x=>x.p>0);
+ const complete=six.length===6&&six.every(x=>[x.p,x.c,x.s,x.t,x.g,x.r].every(Number.isFinite));
+ let text=next<0?(a.length===48&&a.every(x=>Number.isFinite(x.p))?'Aucune précipitation prévue sur 48 h.':'Prévisions de précipitations incomplètes.'):'';
+ if(next>=0){
+ let end=next,sum=a[next].p;while(end+1<a.length&&a[end+1].p>0)sum+=a[++end].p;
+ const first=a[next],type=first.s>0?'Neige possible':first.r>0?'Pluie':'Précipitations';
+ text=type+' · '+f(sum)+' mm sur '+(end-next+1)+' h, première heure se terminant le '+at(first)+'.';
+ if(a.slice(0,next).some(x=>!Number.isFinite(x.p)))text+=' Données précédentes incomplètes.'
+ }
+ box.hidden=false;box.dataset.flag=warn.length?'yes':'no';box.replaceChildren();
+ add(box,'b','Seuils personnels · 6 h');
+ add(box,'div',warn.length?warn.join(' · '):!config.some(([k])=>cfg.rules[k]?.on)?'Seuils désactivés':complete?'Aucun seuil activé atteint':'Données partielles');
+ add(box,'small',(c.precipitation>0?'Précipitations en cours selon le modèle. ':'')+text)
+ }
  function favorites(){
+ compare31();
  const bar=el('fav'),list=el('list'),menu=el('start'),here=current();
  for(const x of [bar,list,menu])x.replaceChildren();
  if(!cfg.cities.some(c=>id(c)===id(here))){
@@ -1447,14 +1532,14 @@ const app20=(()=>{
  el('motion').checked=cfg.motion;el('motion').onchange=()=>{cfg.motion=el('motion').checked;document.body.classList.toggle('motion20',cfg.motion);save()};
  document.body.classList.toggle('motion20',cfg.motion);
  function reset(){
- ready=false;last=Date.now();favorites();
+ ready=false;last=Date.now();$('pulse31').hidden=true;favorites();
  el('dayplace').textContent=current().n;el('city').textContent=current().n+' · 48 h';
  for(const k of ['rail','hours','summary','storm','winter','briefText'])el(k).textContent=k==='rail'?'':'Chargement…'
  }
  function refresh(){
  if(!base?.current||!base.hourly||!base.daily){for(const k of ['hours','summary','storm','winter','briefText'])el(k).textContent='Données indisponibles.';return}
  ready=true;const h=base.hourly,c=base.current,a=rows(h,c.time);
- daily(h,base.daily);experts(a);report(brief(a));
+ daily(h,base.daily);experts(a);report(brief(a));pulse31(a,c);
  if(c.precipitation>0||c.snowfall>0||[71,73,75,77,85,86].includes(c.weather_code)){
  const fx=add($('now'),'div','');fx.className='fx20';fx.setAttribute('aria-hidden','true');
  for(let i=0;i<14;i++){const drop=add(fx,'i',c.snowfall>0||[71,73,75,77,85,86].includes(c.weather_code)?'❄':'╱');drop.style.left=(i*7+3)+'%';drop.style.animationDelay=(-i*.43)+'s'}
