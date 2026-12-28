@@ -135,8 +135,8 @@ body nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=d
 @media(max-width:350px){body{padding-inline:7px}body nav[aria-label=Modules]{gap:2px}#top #now{padding-inline:9px}}
 body.motion20 #now svg.hills40{animation:none}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v4.1</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.2</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v4.2</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -639,9 +639,19 @@ Colle le texte puis valide avec Commit changes. Dans Actions → Stations Arlon,
 <p><a href="https://www.lightningmaps.org/" target="_blank" rel="noopener">⚡ Localiser les décharges sur LightningMaps ↗</a></p>
 <p><a href="https://www.rainviewer.com/weather-radar-map-live.html" target="_blank">Radar animé RainViewer</a></p><p><a href="https://view.eumetsat.int/" target="_blank">Satellite EUMETSAT</a></p><p><a href="https://www.wetterzentrale.de/" target="_blank">Cartes des modèles européens</a></p><small>Cartes externes, ouvertes dans le navigateur.</small></section><section data-tab="models"><h2>Comparateur de modèles</h2><p><label>Durée <select id="duration" onchange="render()"><option value="24">24 h</option><option value="48" selected>48 h</option><option value="72">72 h</option><option value="168">7 jours</option></select></label></p><select id="metric" onchange="render()"><option value="temperature_2m">Température °C</option><option value="precipitation">Précipitations mm/h</option><option value="wind_speed_10m">Vent km/h</option><option value="wind_gusts_10m">Rafales km/h</option><option value="pressure_msl">Pression hPa</option><option value="snowfall">Neige cm/h</option><option value="relative_humidity_2m">Humidité %</option></select><canvas id="plot"></canvas><div id="legend"></div><p id="analysis"></p></section><section data-tab="home"><h2>Prévisions quotidiennes</h2><small>Modèle automatique Open-Meteo · jusqu’à 15 jours</small><div class="scroll" id="daily"></div></section><section data-tab="home"><h2>Prévisions horaires · 48 h</h2><div class="scroll" id="hours"></div></section><section data-tab="home"><small>Source : <a style="color:#8ed4ff" href="https://open-meteo.com/">Open-Meteo</a>. Données de modèles, pas de mesures de stations. Les écarts ne sont pas des probabilités. Alertes officielles : <a style="color:#8ed4ff" href="https://www.meteo.be/">IRM</a> / <a style="color:#8ed4ff" href="https://www.meteolux.lu/">MeteoLux</a>.</small></section><section data-tab="models"><h2>Analyse multimodèle</h2><select id="horizon" onchange="bulletin()"><option value="24">24 heures</option><option value="48">48 heures</option><option value="72">72 heures</option><option value="120">5 jours</option></select><p id="bulletin">En attente des modèles…</p><div id="scenarios" class="scroll"></div><p id="trend"></p><small>Analyse statistique locale, sans IA générative ni probabilités calibrées. Les cumuls sont des scénarios déterministes, pas des probabilités. Le verglas dépend aussi de la température de chaussée.</small></section><section data-tab="trends" hidden>
 <style>#trend23 article{background:linear-gradient(125deg,#38243e,#472639);border:1px solid #ffffff20;border-radius:20px;padding:16px;margin:12px 0;overflow-wrap:anywhere}#trend23 h3{margin:5px 0 12px;color:#ffd299}#trend23 b,#trend23 a{color:#ffcb90}#trend23 table{font-size:.87rem}#trend23 td,#trend23 th{padding:8px 3px}#trend23 input{max-width:100%}#trend23 small{display:block;margin-top:8px}</style>
-<div id="trend23"><div class="cap">Arlon · Belgique</div><h2>Climat &amp; tendances</h2>
+<div id="trend23"><div class="cap">Belgique · Luxembourg · Europe</div><h2>Centre climatique</h2>
 <button id="sync23">Actualiser ↻</button> <small id="stamp23"></small>
 <article><h3>Mon bulletin · Arlon</h3><div id="brief23" aria-live="polite"></div><small>Repères indicatifs sur 15 jours. Froid marqué si 3 jours consécutifs sans dégel. Chaleur prolongée si 5 jours ou plus à 25 °C ou davantage, dont 3 à 30 °C ou davantage. Ces repères ne remplacent pas les vigilances officielles.</small></article>
+<style>
+#trend23 .bars42>div{display:grid;grid-template-columns:32% 1fr 24%;align-items:center;gap:4px;font-size:14px;padding:5px 0}
+#trend23 .bars42 i{height:12px;background:linear-gradient(90deg,#ffffff0b 49%,#efd2c9 49% 51%,#ffffff0b 51%);position:relative;border-radius:8px}
+#trend23 .bars42 u{position:absolute;height:100%;border-radius:8px;background:linear-gradient(100deg,#ffcb81,#ff8062)}
+#trend23 .bars42 b{text-align:right;font-size:14px}#trend23 select{width:100%;margin:7px 0}#trend23 h4{margin:12px 0 2px;color:#ffd299}
+#trend23 article{scroll-margin-top:90px}
+</style>
+<article><h3>Europe · anomalies mensuelles</h3><div id="season4223"></div>
+<small>SEAS5 via <a href="https://open-meteo.com/en/docs/seasonal-forecast-api" target="_blank" rel="noopener">Open-Meteo</a> · Écart prévu à 2 m par rapport à la climatologie du modèle, en °C. Le bleu indique une valeur sous zéro et l’orange une valeur positive sur les graphiques. Un mois doux peut comporter des nuits de gel. Les villes proches peuvent partager une maille.</small></article>
+<article><h3>Atlantique Nord · océan</h3><div id="ocean4223"></div><small>Quatre points en mer modélisés par <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo Marine</a>. Pour Arlon, l’influence de l’océan dépend du trajet des vents. Ces valeurs seules ne permettent pas de prévoir une tempête.</small></article>
 <article><h3>Belgique · 7 et 15 jours</h3><div id="be23"></div><small>Moyennes des maximales en °C sur chaque période. Quatre points de comparaison, sans moyenne nationale.</small></article>
 <article><h3>Arlon · horizon 30 jours</h3><div id="long23"></div><small>Moyennes des maximales issues du modèle saisonnier. Incertitude élevée à cette échéance. Aucune prévision précise jour par jour.</small></article>
 <article><h3>Jet-stream · 250 hPa</h3><div id="jet23"></div><small>Vent le plus rapide parmi 7 points entre 35° et 65° N sur le méridien d’Arlon, tous les 5°. Position approximative, plusieurs branches possibles.</small></article>
@@ -2112,6 +2122,43 @@ $('brief23').innerHTML+='<p>Sur 7 jours, '+(fmt(means[hi])===fmt(means[lo])?'max
 }
 out('be',table(['Ville','J1–7','J8–15','J1–15'],rows)+'<small>Du '+dm(0)+' au '+dm(14)+'</small>')
 }
+function bars42(items,unit){
+const m=Math.max(.01,...items.map(([,v])=>num(v)?Math.abs(v):0));
+return '<div class="bars42">'+items.map(([l,v])=>'<div><span>'+l+'</span><i>'+(num(v)?'<u style="width:'+49*Math.abs(v)/m+'%;'+(v<0?'right:50%;background:#79dafa':'left:50%')+'"></u>':'')+'</i><b>'+fmt(v)+(num(v)?unit:'')+'</b></div>').join('')+'</div>'
+}
+const places42=[['Arlon',49.71,5.82],['Uccle',50.8,4.35],['Ettelbruck',49.85,6.1],['Paris',48.86,2.35],['Londres',51.51,-.12],['Berlin',52.52,13.4],['Madrid',40.42,-3.7],['Rome',41.9,12.5],['Oslo',59.91,10.75],['Varsovie',52.23,21.01]];
+const coords42=a=>'latitude='+a.map(v=>v[1])+'&longitude='+a.map(v=>v[2]);
+async function season42(){
+const url='https://seasonal-api.open-meteo.com/v1/seasonal?'+coords42(places42)+'&monthly=';
+let data,key,months;
+for(const field of ['temperature_2m_anomaly','temperature_2m_mean_anomaly']){
+ try{
+ const a=await obsFetch(url+field);
+ if(a.length!==places42.length)continue;
+ const keys=a[0].monthly.time.map(t=>t.slice(0,7));
+ months=keys.filter((t,i)=>/^\d{4}-\d{2}$/.test(t)&&t>=day(0).slice(0,7)&&keys.indexOf(t)===i).slice(0,6);
+ if(!months.length||!a.some(x=>x.monthly?.[field]?.some(num)))continue;
+ data=a;key=field;break
+ }catch{}
+}
+if(!data)throw Error();
+const value=(j,m)=>{const a=data[j].monthly;return a?.[key]?.[a.time.findIndex(t=>t.slice(0,7)===m)]};
+const label=m=>new Date(m+'-01T12:00Z').toLocaleDateString('fr-BE',{month:'short',year:'2-digit'});
+function draw(i){
+ const m=months[i],v=value(0,m);
+ out('eu42',bars42(places42.map(([name],j)=>[name,value(j,m)]),'°')+'<p>Arlon · '+label(m)+' — '+(!num(v)?'valeur indisponible':Math.abs(v)<.2?'écart inférieur à 0,2 °C':(v>0?'plus doux':'plus frais')+' que la moyenne du modèle de '+fmt(Math.abs(v))+' °C')+'.</p>')
+}
+out('season42','<label>Mois de prévision<select id="selmonth42">'+months.map((m,i)=>'<option value="'+i+'">'+label(m)+'</option>').join('')+'</select></label><div id="eu4223"></div><details open><summary>Évolution par ville</summary>'+places42.slice(0,3).map(([name],j)=>'<h4>'+name+'</h4>'+bars42(months.map(m=>[label(m),value(j,m)]),'°')).join('')+'</details>');
+$('selmonth42').onchange=()=>draw(+$('selmonth42').value);draw(0)
+}
+async function ocean42(){
+ const pts=[['Sud Islande',60,-20],['Ouest Irlande',53,-17],['Golfe de Gascogne',45,-6],['Açores',39,-30]];
+ const a=await obsFetch('https://marine-api.open-meteo.com/v1/marine?'+coords42(pts)+'&hourly=sea_surface_temperature&forecast_days=5&timeformat=unixtime');
+ const t=Math.floor(Date.now()/3600000)*3600;
+ const vals=pts.map(([l],i)=>{const h=a[i]?.hourly;return [l,...[0,24,72].map(k=>h?.sea_surface_temperature?.[h.time.indexOf(t+k*3600)])]});
+ if(!vals.some(r=>num(r[1])))throw Error();
+ out('ocean42',bars42(vals.map(([l,x])=>[l,x]),'°')+table(['Point','+24 h','+72 h'],vals.map(([l,x,y,z])=>[l,fmt(y),fmt(z)]))+'<small>Température de surface en °C · départ '+new Date(t*1000).toLocaleString('fr-BE',{timeZone:'Europe/Brussels'})+'</small>')
+}
 function seasonal({daily:d}){
 let key='temperature_2m_max',keys=d[key]?[key]:Object.keys(d).filter(k=>/^temperature_2m_max_member\d+$/.test(k));
 out('long',[[15,22],[22,30]].map(([a,b])=>{let x=avg(keys.map(k=>avg(range(d,k,a,b))));return '<p>'+dm(a)+' – '+dm(b)+' · <b>'+(num(x)?fmt(x)+' °C':'indisponible')+'</b></p>'}).join(''))
@@ -2119,10 +2166,11 @@ out('long',[[15,22],[22,30]].map(([a,b])=>{let x=avg(keys.map(k=>avg(range(d,k,a
 async function upper(p){
 let z=p?10:250,n=p?8:7,seq=Array.from({length:n},(_,i)=>i),w='wind_speed_'+z+'hPa',dir='wind_direction_10hPa',
 r=await obsFetch(api+'latitude='+seq.map(i=>p?60:35+i*5)+'&longitude='+seq.map(i=>p?i*45-180:5.82)+'&hourly='+w+(p?','+dir+'&wind_speed_unit=ms':'')+'&forecast_days=8&timeformat=unixtime&models=gfs_global');
-let rows=[0,24,72,144].map(h=>{
+let graph42=[];let rows=[0,24,72,144].map(h=>{
 let a=seq.map(i=>{let d=r[i]?.hourly,j=d?.time.indexOf((Math.floor(Date.now()/3600000)+h)*3600),v=d?.[w]?.[j],b=d?.[dir]?.[j];return p?(num(v)&&num(b)?-v*Math.sin(b*Math.PI/180):null):v}),t=h?'+'+h+' h':'Début';
+graph42.push([t,p?avg(a):a.every(num)?Math.max(...a):null]);
 if(p)return [t,fmt(avg(a))];let v=Math.max(...a);return a.every(num)?[t,(35+a.indexOf(v)*5)+'° N',Math.round(v)]:[t,'—','—']
-});out(p?'polar':'jet',table(p?['GFS','m/s']:['GFS','Latitude','km/h'],rows))
+});out(p?'polar':'jet',table(p?['GFS','m/s']:['GFS','Latitude','km/h'],rows)+bars42(graph42,'')+'<small>'+ (p?'Vent zonal en m/s. ':'Vitesse en km/h. ')+(graph42.every(r=>num(r[1]))?(p?(graph42.at(-1)[1]<0?'Flux moyen vers l’ouest à six jours.':'Flux moyen nul ou vers l’est à six jours.'):'À six jours, le maximum échantillonné se situe à '+rows.at(-1)[1]+'.'):'Série partielle ou indisponible.')+'</small>')
 }
 const root='https://www.cpc.ncep.noaa.gov/',feeds={nao:'products/precip/CWlink/pna/norm.nao.daily.b500101.current.ascii',ao:'products/precip/CWlink/daily_ao_index/norm.daily.ao.cdas.z1000.19500101_current.ascii',enso:'data/indices/RONI.ascii.txt'};
 function parse(k,s){
@@ -2133,14 +2181,15 @@ if(!num(v)||Math.abs(v)>15||!(yr>=1950&&m>=1&&m<=12&&d>=1&&d<=31))continue;
 let date=new Date(Date.UTC(yr,m-1,d));if(!num(+date)||date>Date.now())continue;
 a.push({date,label:e?months[m-1]+' '+yr:date.toLocaleDateString('fr-BE'),v})
 }
-let b=a.sort((a,b)=>a.date-b.date).slice(-5),q=b.at(-1);if(!q)throw Error();
-return (Date.now()-q.date>(e?130:7)*86400000?'Archive · ':'')+q.label+' · <b>'+fmt(q.v)+(e?' °C':'')+'</b><small>Dernières valeurs · '+b.map(x=>fmt(x.v)).join(' → ')+'</small>'
+let b=a.sort((a,b)=>a.date-b.date).slice(-12),q=b.at(-1);if(!q)throw Error();
+return (Date.now()-q.date>(e?130:7)*86400000?'Archive · ':'')+q.label+' · <b>'+fmt(q.v)+(e?' °C':'')+'</b><small>Dernières valeurs · '+(e?'12 trimestres glissants au plus':'12 relevés au plus')+'</small>'+bars42(b.map(x=>[e?x.label:x.label.split('/').slice(0,2).join('/'),x.v]),e?'°':'')+'<small>'+(e?(q.v>0?'Pacifique équatorial relativement chaud.':q.v<0?'Pacifique équatorial relativement frais.':'Anomalie nulle.'):(q.v<0?'Indice négatif. Vérifie la direction du vent et les températures locales avant de conclure à un refroidissement.':'Indice positif ou nul. Le gel reste possible localement.'))+'</small>'
 }
 async function feed(k){
 let url=root+feeds[k];out(k,'<p><b>'+(k==='enso'?'RONI':k.toUpperCase())+'</b> · <a target="_blank" rel="noopener" href="'+url+'">Source NOAA</a></p><div id="val'+k+'">Lecture…</div><details><summary>Importer un fichier texte</summary><input type="file" id="file'+k+'"></details>');
 let el=$('val'+k),manual=false;
+try{const saved=localStorage.getItem('cpc42'+k);if(saved)el.innerHTML='Copie locale · '+parse(k,saved)}catch{}
 $('file'+k).onchange=async function(){if(!this.files.length)return;manual=true;try{el.innerHTML=parse(k,await this.files[0].text())}catch{el.textContent='Format incompatible'}};
-try{let r=await fetch(url,{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();let h=parse(k,await r.text());if(!manual)el.innerHTML=h}catch{if(!manual)el.textContent='Indice indisponible'}
+try{let r=await fetch(url,{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();let text=await r.text(),h=parse(k,text);if(!manual){el.innerHTML=h;try{localStorage.setItem('cpc42'+k,text.trim().split('\n').slice(-36).join('\n'))}catch{}}}catch{if(!manual&&!el.innerHTML.includes('Copie locale'))el.textContent='Indice indisponible · ouvre la source ou importe le fichier.'}
 }
 async function start(force=false){
 if(busy||(!force&&Date.now()-last<3600000))return;
@@ -2149,7 +2198,7 @@ let daily='&daily=temperature_2m_max&timezone=Europe%2FBrussels';
 let jobs=[
 [['be','brief'],()=>obsFetch(api+'latitude=49.71,50.8,51.23,50.64&longitude=5.82,4.35,2.92,5.57&forecast_days=15'+daily.replace('max','max,temperature_2m_min')).then(local)],
 [['long'],()=>obsFetch('https://seasonal-api.open-meteo.com/v1/seasonal?latitude=49.71&longitude=5.82&forecast_days=31'+daily).then(seasonal)],
-[['jet'],()=>upper(false)],[['polar'],()=>upper(true)]];
+[['season42'],season42],[['ocean42'],ocean42],[['jet'],()=>upper(false)],[['polar'],()=>upper(true)]];
 await Promise.allSettled([...jobs.map(async ([ids,f])=>{ids.forEach(i=>out(i,'Calcul…'));try{await f()}catch{ids.forEach(i=>out(i,'Prévisions indisponibles'))}}),...Object.keys(feeds).map(feed)]);
 $('stamp23').textContent='Consultation · '+new Date().toLocaleString('fr-BE',{timeZone:'Europe/Brussels'})+' · Bruxelles';busy=false;$('sync23').disabled=false
 }
