@@ -135,8 +135,8 @@ body nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=d
 @media(max-width:350px){body{padding-inline:7px}body nav[aria-label=Modules]{gap:2px}#top #now{padding-inline:9px}}
 body.motion20 #now svg.hills40{animation:none}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.3</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v4.3</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.3.1</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v4.3.1</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -660,6 +660,84 @@ Colle le texte puis valide avec Commit changes. Dans Actions → Stations Arlon,
 <style>#trend23 article{background:linear-gradient(125deg,#38243e,#472639);border:1px solid #ffffff20;border-radius:20px;padding:16px;margin:12px 0;overflow-wrap:anywhere}#trend23 h3{margin:5px 0 12px;color:#ffd299}#trend23 b,#trend23 a{color:#ffcb90}#trend23 table{font-size:.87rem}#trend23 td,#trend23 th{padding:8px 3px}#trend23 input{max-width:100%}#trend23 small{display:block;margin-top:8px}</style>
 <div id="trend23"><div class="cap">Belgique · Luxembourg · Europe</div><h2>Centre climatique</h2>
 <button id="sync23">Actualiser ↻</button> <small id="stamp23"></small>
+<details style="margin:15px 0"><summary>Installer le relais Climat NOAA</summary>
+<p>Ce relais lit les trois indices publics deux fois par jour. Il utilise un droit d’écriture pour publier indices.json sur la branche climat. Aucune donnée personnelle.</p>
+<textarea readonly id="yaml431" rows="4" style="width:100%">name: Climat NOAA
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: &#x27;17 6,18 * * *&#x27;
+permissions:
+  contents: write
+concurrency: climat-noaa
+jobs:
+  indices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Lire et contrôler les indices
+        run: |
+          python3 - &lt;&lt;&#x27;PY&#x27;
+          import datetime as dt, json, urllib.request as web
+          sources = {
+              &#x27;nao&#x27;:&#x27;products/precip/CWlink/pna/norm.nao.daily.b500101.current.ascii&#x27;,
+              &#x27;ao&#x27;:&#x27;products/precip/CWlink/daily_ao_index/norm.daily.ao.cdas.z1000.19500101_current.ascii&#x27;,
+              &#x27;enso&#x27;:&#x27;data/indices/RONI.ascii.txt&#x27;
+          }
+          months=&#x27;DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ&#x27;.split()
+          result={}
+          for k,path in sources.items():
+              try:
+                  with web.urlopen(&#x27;https://www.cpc.ncep.noaa.gov/&#x27;+path,timeout=40) as response:
+                      lines=response.read().decode(&#x27;ascii&#x27;,&#x27;ignore&#x27;).splitlines()
+                  rows={}
+                  for line in lines:
+                      try:
+                          a=line.split()
+                          if k==&#x27;enso&#x27;:
+                              date=dt.date(int(a[1]),months.index(a[0])+1,1)
+                              value=float(a[2])
+                          else:
+                              date=dt.date(*map(int,a[:3]))
+                              value=float(a[3])
+                          if 1950&lt;=date.year and date&lt;=dt.date.today() and abs(value)&lt;=15:
+                              rows[date]=&#x27; &#x27;.join(a[:3 if k==&#x27;enso&#x27; else 4])
+                      except (IndexError,ValueError,OverflowError,TypeError):
+                          continue
+                  if not rows: raise ValueError(&#x27;Aucune valeur valide&#x27;)
+                  result[k]=&#x27;\n&#x27;.join(rows[d] for d in sorted(rows)[-36:])
+                  print(k,max(rows))
+              except Exception as err:
+                  print(&#x27;::warning::&#x27;+k+&#x27; &#x27;+str(err)[:160])
+          if not result: raise SystemExit(&#x27;Aucun indice valide&#x27;)
+          with open(&#x27;indices.json&#x27;,&#x27;w&#x27;) as f: json.dump(result,f)
+          PY
+      - name: Publier les indices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b climat
+          git config user.name &quot;github-actions[bot]&quot;
+          git config user.email &quot;41898282+github-actions[bot]@users.noreply.github.com&quot;
+          git remote add origin &quot;https://github.com/$GITHUB_REPOSITORY.git&quot;
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/climat; then
+            git fetch --depth=1 origin climat
+            git reset --mixed FETCH_HEAD
+            git show HEAD:indices.json &gt; old.json
+            jq -s &#x27;.[0] * .[1]&#x27; old.json indices.json &gt; merged.json
+            mv merged.json indices.json
+          fi
+          git add indices.json
+          git diff --cached --quiet &amp;&amp; exit 0
+          git commit -qm &quot;Indices NOAA&quot;
+          git push origin HEAD:climat
+</textarea>
+<button onclick="const a=$('yaml431');a.select();try{awaitCopy431(a,this)}catch{this.textContent='Copie le texte sélectionné'}">Copier le relais Climat</button>
+<p><a target="_blank" rel="noopener" href="https://github.com/mete-star/Meteo.arlon.pro/new/main?filename=.github%2Fworkflows%2Fclimat.yml">Créer climat.yml sur GitHub ↗</a></p>
+<p>Colle le texte et valide avec Commit changes. Lance ensuite Run workflow sur main.</p>
+<a target="_blank" rel="noopener" href="https://github.com/mete-star/Meteo.arlon.pro/actions/workflows/climat.yml">Ouvrir Climat NOAA ↗</a>
+</details>
 <article><h3>Mon bulletin · Arlon</h3><div id="brief23" aria-live="polite"></div><small>Repères indicatifs sur 15 jours. Froid marqué si 3 jours consécutifs sans dégel. Chaleur prolongée si 5 jours ou plus à 25 °C ou davantage, dont 3 à 30 °C ou davantage. Ces repères ne remplacent pas les vigilances officielles.</small></article>
 <style>
 #trend23 .bars42>div{display:grid;grid-template-columns:32% 1fr 24%;align-items:center;gap:4px;font-size:14px;padding:5px 0}
@@ -2112,6 +2190,7 @@ const app20=(()=>{
  }
  return {reset,refresh,send26}
 })();
+function awaitCopy431(a,b){navigator.clipboard.writeText(a.value).then(()=>b.textContent='Copié ✓',()=>b.textContent='Copie le texte sélectionné')}
 const trends23=(()=>{
 let last=0,busy=false;
 const api='https://api.open-meteo.com/v1/forecast?',num=Number.isFinite,fmt=x=>num(x)?x.toFixed(1).replace('.',','):'—',avg=a=>a.length&&a.every(num)?a.reduce((x,y)=>x+y,0)/a.length:null,
@@ -2192,7 +2271,7 @@ if(p)return [t,fmt(avg(a))];let v=Math.max(...a);return a.every(num)?[t,(35+a.in
 });out(p?'polar':'jet',table(p?['GFS','m/s']:['GFS','Latitude','km/h'],rows)+bars42(graph42,'')+'<small>'+ (p?'Vent zonal en m/s. ':'Vitesse en km/h. ')+(graph42.every(r=>num(r[1]))?(p?(graph42.at(-1)[1]<0?'Flux moyen vers l’ouest à six jours.':'Flux moyen nul ou vers l’est à six jours.'):'À six jours, le maximum échantillonné se situe à '+rows.at(-1)[1]+'.'):'Série partielle ou indisponible.')+'</small>')
 }
 const root='https://www.cpc.ncep.noaa.gov/',feeds={nao:'products/precip/CWlink/pna/norm.nao.daily.b500101.current.ascii',ao:'products/precip/CWlink/daily_ao_index/norm.daily.ao.cdas.z1000.19500101_current.ascii',enso:'data/indices/RONI.ascii.txt'};
-function parse(k,s){
+function parse(k,s,info=false){
 let e=k==='enso',a=[],months='DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ'.split(' ');
 for(let line of s.split('\n')){
 let [x,y,z,t]=line.trim().split(/\s+/),v=Number(e?z:t),m=e?months.indexOf(x)+1:+y,yr=+(e?y:x),d=e?1:+z;
@@ -2201,18 +2280,33 @@ let date=new Date(Date.UTC(yr,m-1,d));if(!num(+date)||date>Date.now())continue;
 a.push({date,label:e?months[m-1]+' '+yr:date.toLocaleDateString('fr-BE'),v})
 }
 let b=a.sort((a,b)=>a.date-b.date).slice(-12),q=b.at(-1);if(!q)throw Error();
-return (Date.now()-q.date>(e?130:7)*86400000?'Archive · ':'')+q.label+' · <b>'+fmt(q.v)+(e?' °C':'')+'</b><small>Dernières valeurs · '+(e?'12 trimestres glissants au plus':'12 relevés au plus')+'</small>'+bars42(b.map(x=>[e?x.label:x.label.split('/').slice(0,2).join('/'),x.v]),e?'°':'')+'<small>'+(e?(q.v>0?'Pacifique équatorial relativement chaud.':q.v<0?'Pacifique équatorial relativement frais.':'Anomalie nulle.'):(q.v<0?'Indice négatif. Vérifie la direction du vent et les températures locales avant de conclure à un refroidissement.':'Indice positif ou nul. Le gel reste possible localement.'))+'</small>'
+const html=(Date.now()-q.date>(e?130:7)*86400000?'Archive · ':'')+q.label+' · <b>'+fmt(q.v)+(e?' °C':'')+'</b><small>Dernières valeurs · '+(e?'12 trimestres glissants au plus':'12 relevés au plus')+'</small>'+bars42(b.map(x=>[e?x.label:x.label.split('/').slice(0,2).join('/'),x.v]),e?'°':'')+'<small>'+(e?(q.v>0?'Pacifique équatorial relativement chaud.':q.v<0?'Pacifique équatorial relativement frais.':'Anomalie nulle.'):(q.v<0?'Indice négatif. Vérifie la direction du vent et les températures locales avant de conclure à un refroidissement.':'Indice positif ou nul. Le gel reste possible localement.'))+'</small>'
+;return info?{html,time:+q.date}:html
+}
+let relay431;
+function get431(){
+ if(!relay431)relay431=fetch('https://raw.githubusercontent.com/mete-star/Meteo.arlon.pro/climat/indices.json?t='+Math.floor(Date.now()/30000),{signal:AbortSignal.timeout(10000),cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()});
+ return relay431
 }
 async function feed(k){
-let url=root+feeds[k];out(k,'<p><b>'+(k==='enso'?'RONI':k.toUpperCase())+'</b> · <a target="_blank" rel="noopener" href="'+url+'">Source NOAA</a></p><div id="val'+k+'">Lecture…</div><details><summary>Importer un fichier texte</summary><input type="file" id="file'+k+'"></details>');
-let el=$('val'+k),manual=false;
-try{const saved=localStorage.getItem('cpc42'+k);if(saved)el.innerHTML='Copie locale · '+parse(k,saved)}catch{}
-$('file'+k).onchange=async function(){if(!this.files.length)return;manual=true;try{el.innerHTML=parse(k,await this.files[0].text())}catch{el.textContent='Format incompatible'}};
-try{let r=await fetch(url,{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();let text=await r.text(),h=parse(k,text);if(!manual){el.innerHTML=h;try{localStorage.setItem('cpc42'+k,text.trim().split('\n').slice(-36).join('\n'))}catch{}}}catch{if(!manual&&!el.innerHTML.includes('Copie locale'))el.textContent='Indice indisponible · ouvre la source ou importe le fichier.'}
+const url=root+feeds[k];
+out(k,'<p><b>'+(k==='enso'?'RONI':k.toUpperCase())+'</b> · <a target="_blank" rel="noopener" href="'+url+'">Source NOAA</a></p><div id="val'+k+'">Lecture…</div><details><summary>Importer un fichier texte</summary><input type="file" id="file'+k+'"></details>');
+let el=$('val'+k),manual=false,best=0;
+function display(s,label,save){
+ if(typeof s!=='string'||manual)return;
+ const item=parse(k,s,true);
+ if(item.time<best)return;
+ best=item.time;el.innerHTML='<small>'+label+'</small>'+item.html;
+ if(save)try{localStorage.setItem('cpc42'+k,s.trim().split('\n').slice(-36).join('\n'))}catch{}
+}
+try{display(localStorage.getItem('cpc42'+k),'Copie locale',false)}catch{}
+$('file'+k).onchange=async function(){if(!this.files.length)return;try{const s=await this.files[0].text(),h=parse(k,s);manual=true;el.innerHTML='Import manuel · '+h}catch{if(!best)el.textContent='Format incompatible'}};
+await Promise.allSettled([get431().then(a=>display(a[k],'Relais GitHub · NOAA',true)),fetch(url,{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>display(s,'NOAA en direct',true))]);
+if(!manual&&!best)el.textContent='Indice indisponible. Vérifie le relais Climat NOAA en haut de cet onglet.';
 }
 async function start(force=false){
 if(busy||(!force&&Date.now()-last<3600000))return;
-busy=true;last=Date.now();$('sync23').disabled=true;$('stamp23').textContent='Actualisation…';
+relay431=null;busy=true;last=Date.now();$('sync23').disabled=true;$('stamp23').textContent='Actualisation…';
 let daily='&daily=temperature_2m_max&timezone=Europe%2FBrussels';
 let jobs=[
 [['be','brief'],()=>obsFetch(api+'latitude=49.71,50.8,51.23,50.64&longitude=5.82,4.35,2.92,5.57&forecast_days=15'+daily.replace('max','max,temperature_2m_min')).then(local)],
