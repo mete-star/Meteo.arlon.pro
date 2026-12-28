@@ -117,8 +117,8 @@ body[data-look=rain] #now:before,body[data-look=storm] #now:before,body[data-loo
 nav[aria-label=Modules] button.filtered31{display:none!important}
 #picker{scroll-margin-top:100px}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.7</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v3.7</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v3.8</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Climat &amp; tendances</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v3.8</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -474,12 +474,35 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <div id="scale18"></div>
 </div>
 
+<style>
+#atlas17.full38{position:fixed;inset:0;z-index:5000;overflow:auto;margin:0;padding:12px;background:#1f1829;border-radius:0;overscroll-behavior:contain}
+#atlas17.full38 #map17{height:60vh;height:60dvh}
+#atlas17.full38 #tools38{position:sticky;top:0;z-index:3;background:#221a2d}
+#tools38{display:flex;align-items:center;gap:8px;padding:5px 0;flex-wrap:wrap}
+#tools38 button,#tools38 select,#echo38 button,#watch38{font-size:14px;padding:10px}
+#echo38,#route38{background:#21162e99;padding:12px;border-radius:16px;margin:10px 0;line-height:1.45}
+#atlas17 small{line-height:1.45}
+#scale38 div{display:grid;grid-template-columns:52px repeat(6,1fr);margin:5px 0;font-size:12px;gap:3px;align-items:center}
+#scale38 i{height:16px;border-radius:4px}#scale38 span{text-align:center}
+#tip38{font-weight:bold;color:#ffcf94}
+</style>
+<div id="tools38"><button id="full38">⛶ Plein écran</button>
+<select id="speed38" aria-label="Vitesse du radar"><option value="1500">Lent</option><option value="850" selected>Normal</option><option value="400">Rapide</option></select>
+<select id="band38" hidden aria-label="Image satellite"><option value="auto">Satellite · auto</option><option value="vis">Visible</option><option value="ir">Infrarouge</option></select></div>
+<div id="tip38" role="status"></div>
 <div id="map17" aria-label="Carte interactive des observations météo"></div>
 <div id="base17"></div>
 <div class="bar17"><b id="at17">—</b><button id="sync17">Actualiser ↻</button></div>
 <div id="anim17"><div class="bar17"><button id="play17" disabled>▶ Lire</button><input id="seek17" aria-label="Heure du radar" type="range" min="0" max="0" value="0" disabled></div><div class="bar17"><small id="from17"></small><small id="to17"></small></div></div>
 <p id="msg17" role="status">Ouvre la carte pour charger les observations.</p>
-<div id="legend17"></div><div id="summary18" hidden><p id="picked18"></p><small>Touche la carte pour obtenir la valeur à un point précis.</small><div id="table18"></div><details><summary>Autres localités</summary><div id="others18"></div></details></div>
+<div id="legend17"></div><div id="echo38">
+<div id="scale38"><div>dBZ<span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span></div></div>
+<small>Réflectivité radar croissante de gauche à droite · palette <a href="https://www.rainviewer.com/api/color-schemes.html" target="_blank" rel="noopener">Universal Blue</a>. La couleur seule ne donne pas un cumul au sol.</small>
+<p><button id="measure38">Suivre un écho</button> <button id="erase38">Effacer</button></p>
+<div id="motion38">Choisis le même noyau de précipitations sur deux images espacées d’environ 20 minutes.</div>
+<small>Trajectoire rectiligne indicative. Les échos peuvent changer de forme ou disparaître. Cette mesure manuelle ne confirme pas une arrivée de pluie ou un orage.</small></div>
+<div id="route38"><div class="cap">Pluie et neige · 3 h</div><p id="target38"></p><button id="watch38">Vérifier le point et le trajet</button><div id="result38" role="status"></div><small>Prévisions Open-Meteo par quart d’heure, distinctes du radar. Chaque ville est évaluée sur la même période, sans temps de trajet. Cumuls en équivalent eau sur les 12 prochains quarts d’heure, créneau en cours inclus.</small></div>
+<div id="summary18" hidden><p id="picked18"></p><small>Touche la carte pour obtenir la valeur à un point précis.</small><div id="table18"></div><details><summary>Autres localités</summary><div id="others18"></div></details></div>
 <p><label>Opacité <input id="opacity17" type="range" min="20" max="100" value="78"></label></p>
 <div class="modes17"><button id="arlon17">Arlon</button><button id="track17">Trajet</button><button id="gps17">Ma position</button><button id="eu17">Europe</button></div>
 <p id="geo17" role="status"></p>
@@ -1376,9 +1399,85 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  }
  ui('field').onchange=ui('lead').onchange=draw18;
 
+ const z38=k=>$(k+'38');
+ let full38=false,step38=0,first38,group38,ready38=-1,watchId38=0,target38=['Arlon–Bonnert',49.71,5.82],oldScroll38=0;
+ z38('scale').innerHTML+=[['Pluie','cec08796','00a3e0','005588','ffaa00','c10000','ff77ff'],['Neige','bfffff','7fbfff','4f8fff','2f6fff','0f4fff','002fff']].map(([n,...v])=>'<div>'+n+v.map(x=>'<i style="background:#'+x+'"></i>').join('')+'</div>').join('');
+ function resize38(on){
+ if(on===full38)return;
+ full38=on;const panel=$('atlas17');
+ if(on){oldScroll38=window.scrollY;panel.scrollTop=0}
+ panel.classList.toggle('full38',on);document.body.style.overflow=on?'hidden':'';
+ z38('full').textContent=on?'✕ Fermer':'⛶ Plein écran';
+ if(!on)window.scrollTo(0,oldScroll38);
+ requestAnimationFrame(()=>{if(map&&visible){map.invalidateSize({pan:false});if(mode!=='forecast')display()}})
+ }
+ z38('full').onclick=()=>resize38(!full38);
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')resize38(false)});
+ z38('band').onchange=()=>{if(map)load('sat')};
+ function clear38(){
+ step38=0;group38?.remove();group38=null;first38=null;z38('tip').textContent='';z38('motion').textContent='Touche « Suivre un écho » puis repère deux fois le même noyau sur la carte.'
+ }
+ z38('erase').onclick=clear38;
+ z38('measure').onclick=()=>{
+ clear38();pause();const i=frames.length-1;
+ if(!map||mode!=='rain'||i<1){z38('motion').textContent='Deux images radar sont nécessaires.';return}
+ let j=i-1;while(j>0&&frames[i].time-frames[j].time<1200)j--;
+ if(frames[j].time>=frames[i].time){z38('motion').textContent='Horaires radar insuffisants.';return}
+ step38=1;group38=L.layerGroup().addTo(map);e('seek').value=j;
+ z38('motion').textContent=z38('tip').textContent='1/2 · Touche le centre de l’écho du '+stamp(frames[j].time*1000)+'.';
+ display()
+ }
+ function motion38(a,b,seconds,p){
+ const rad=Math.PI/180,cos=Math.cos((a.lat+b.lat)*rad/2);
+ const dx=(b.lng-a.lng)*111.2*cos,dy=(b.lat-a.lat)*111.2,km=Math.hypot(dx,dy);
+ if(!(seconds>0)||km<2||Math.abs(b.lat)>80||km*3600/seconds>200)return null;
+ const bearing=(Math.atan2(dx,dy)/rad+360)%360;
+ const x=(p[2]-b.lng)*111.2*cos,y=(p[1]-b.lat)*111.2;
+ return {km,speed:km*3600/seconds,bearing,dir:['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ouest'][Math.round(bearing/45)%8],toward:x*dx+y*dy>0}
+ }
+ function tap38(p){
+ if(!step38)return point(p.lat,p.lng,'Point sélectionné');
+ const i=+e('seek').value,f=frames[i];if(!f||ready38!==i){z38('tip').textContent='Attends le chargement complet de l’image radar.';return}
+ if(step38===2&&f.time<=first38.t){z38('tip').textContent='Choisis une image plus récente.';return}
+ L.circleMarker(p,{radius:7,color:'#fff',fillColor:'#cd486c',fillOpacity:1,interactive:false}).addTo(group38);
+ if(step38===1){
+ first38={p,t:f.time};step38=2;e('seek').value=frames.length-1;
+ z38('motion').textContent=z38('tip').textContent='2/2 · Touche le même écho du '+stamp(frames.at(-1).time*1000)+'.';display();return
+ }
+ const a=first38.p,r=motion38(a,p,f.time-first38.t,target38);
+ L.polyline([a,p],{color:'#492042',weight:5,interactive:false}).addTo(group38);
+ L.polyline([a,p],{color:'#ffd389',weight:3,interactive:false}).addTo(group38);
+ step38=0;
+ const text=r?Math.round(r.speed)+' km/h vers le '+r.dir+' ('+Math.round(r.bearing)+'°) · '+r.km.toFixed(1)+' km en '+Math.round((f.time-first38.t)/60)+' min. '+(r.toward?'L’écho se rapproche de ':'L’écho ne se rapproche pas de ')+target38[0]+' sur cet axe.':'Déplacement trop faible ou incohérent. Recommence avec deux images plus espacées.';
+ z38('motion').textContent=z38('tip').textContent=text
+ }
+ function targetPoint38(name,x,y){
+ watchId38++;target38=[name,x,y];z38('target').textContent='Point suivi · '+name;z38('result').replaceChildren();z38('watch').disabled=false;
+ if(first38)clear38()
+ }
+ function report38(h,now){
+ const start=Math.floor(now/900)*900,slots=Array.from({length:12},(_,i)=>{
+ const t=start+900*(i+1),j=h?.time?.indexOf(t)??-1;return {t,p:h?.precipitation?.[j],s:h?.snowfall?.[j]}
+ });
+ const ok=v=>Number.isFinite(v)&&v>=0;
+ const n=slots.findIndex(v=>v.p>0||v.s>0),all=slots.every(v=>ok(v.p));
+ if(n<0)return all?'Aucune précipitation prévue':'Données incomplètes';
+ const r=slots[n],clock=t=>new Date(t*1000).toLocaleTimeString('fr-BE',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit'});
+ return (r.s>0?'Neige possible':'Précipitations possibles')+' · '+clock(r.t-900)+' – '+clock(r.t)+(all?' · total 3 h '+slots.reduce((s,v)=>s+v.p,0).toLocaleString('fr-BE',{maximumFractionDigits:2})+' mm':' · données partielles')
+ }
+ z38('watch').onclick=async()=>{
+ const token=++watchId38,pts=[target38,...stops],box=z38('result');box.textContent='Calcul…';z38('watch').disabled=true;
+ try{
+ const q=new URLSearchParams({latitude:pts.map(p=>p[1].toFixed(4)).join(','),longitude:pts.map(p=>p[2].toFixed(4)).join(','),minutely_15:'precipitation,snowfall',forecast_days:2,timeformat:'unixtime',timezone:'GMT'});
+ const r=await obsFetch('https://api.open-meteo.com/v1/forecast?'+q);if(token!==watchId38)return;
+ if(!Array.isArray(r)||r.length!==pts.length)throw Error('format');
+ const now=Date.now();box.textContent='Calcul du '+stamp(now)+' · Bruxelles';
+ pts.forEach(([name],i)=>{const a=document.createElement('p'),b=document.createElement('b');b.textContent=name;a.append(b,document.createElement('br'),report38(r[i].minutely_15,now/1000));box.append(a)})
+ }catch(err){if(token===watchId38)box.textContent=error321(err)}finally{if(token===watchId38)z38('watch').disabled=false}
+ }
  function pause(){clearTimeout(timer);playing=false;e('play').textContent='▶ Lire'}
- function clear(){paint++;clearTimeout(waiting);if(layer)layer.remove();layer=null}
- function stop(){visible=false;pause()}
+ function clear(){ready38=-1;paint++;clearTimeout(waiting);if(layer)layer.remove();layer=null}
+ function stop(){visible=false;pause();resize38(false)}
  function library(){
  if(window.L&&document.querySelector('link[data-map-ready]'))return Promise.resolve();
  if(opening)return opening;
@@ -1397,7 +1496,7 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  if(![r,a,s].every(Number.isFinite))return 'Type indéterminé';
  return s>0?(r+a>0?'🌧️ ❄️ Mixte':'❄️ Neige'):r+a>0?'🌧️ Pluie':'Aucune pluie ou neige prévue'
  }
- async function point(x,y,name){if(mode==='forecast')return locate18(x,y);
+ async function point(x,y,name){targetPoint38(name,x,y);if(mode==='forecast')return locate18(x,y);
  const id=++phaseId;
  if(dot)dot.remove();
  dot=L.circleMarker([x,y],{radius:6,color:'#fff',fillColor:'#7043c9',fillOpacity:1,interactive:false}).addTo(map);
@@ -1417,8 +1516,8 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  path=L.layerGroup().addTo(map);
  const coords=stops.map(s=>s.slice(1));
  for(const [color,weight] of [['#351935',6],['#ff9b50',3]])L.polyline(coords,{color,weight,dashArray:'6 5',interactive:false}).addTo(path);
- stops.forEach(([n,x,y],i)=>L.circleMarker([x,y],{color:'#36182e',bubblingMouseEvents:false,fillColor:'#ffc070',fillOpacity:1,radius:5}).bindTooltip(n,{permanent:true,direction:i===1||i===0?'left':'right'}).on('click',ev=>{point(x,y,n)}).addTo(path));
- map.on('click',ev=>point(ev.latlng.lat,ev.latlng.lng,'Point sélectionné'));
+ stops.forEach(([n,x,y],i)=>L.circleMarker([x,y],{color:'#36182e',bubblingMouseEvents:false,fillColor:'#ffc070',fillOpacity:1,radius:5}).bindTooltip(n,{permanent:true,direction:i===1||i===0?'left':'right'}).on('click',ev=>{if(step38)tap38(ev.latlng);else point(x,y,n)}).addTo(path));
+ map.on('click',ev=>tap38(ev.latlng));
  map.on('movestart',()=>{pause();clear()});map.on('moveend',()=>{if(visible)display()});
  e('route').onchange=()=>e('route').checked?path.addTo(map):path.remove();
  e('track').onclick=()=>{e('route').checked=true;path.addTo(map);map.fitBounds(coords,{padding:[78,40],maxZoom:11,animate:false})};
@@ -1442,7 +1541,10 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  return layers.map(x=>{
  const text=x.name+' '+x.title;
  if(/iodc|indian ocean|pacific|america|himawari/i.test(text))return null;
- const ok=k==='li'?/accumulated flash|lightning imager|flash density|mtg_li:|:afa\b/i.test(text):/geo.?colo[u]?r|ir[_ ]?10[._]?[58]|infrared.*10/i.test(text);
+ const band=z38('band').value;
+ const ir=/ir[_ .-]?10[._]?[58]|infrared.*10|:ir_?108/i.test(text);
+ const vis=/vis(?:ible)?[_ .-]?(?:0[._]?)?6|hrv|visible|true.?colo[u]?r/i.test(text)&&!/infrared|near.infra|water.vapour/i.test(text);
+ const ok=k==='sat'&&band==='ir'?ir:k==='sat'&&band==='vis'?vis:k==='li'?/accumulated flash|lightning imager|flash density|mtg_li:|:afa\b/i.test(text):/geo.?colo[u]?r|ir[_ ]?10[._]?[58]|infrared.*10/i.test(text);
  if(!ok)return null;
  return {...x,score:(/mtg/i.test(text)?4:0)+(/0 degree|fes/i.test(text)?2:0)+(/geo.?colo[u]?r|flash area/i.test(text)?3:0)}
  }).filter(Boolean).sort((a,b)=>b.score-a.score)[0]
@@ -1493,15 +1595,17 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  layer.once('error',failed).once('load',()=>{
  if(id!==paint)return;clearTimeout(waiting);if(errors){failed();return}
  msg(mode==='rain'?'Radar chargé · heure de Bruxelles · '+frames.length+' images':selected.title||selected.name);
- if(playing)timer=setTimeout(next,+e('seek').value===frames.length-1?1450:850)
+ if(mode==='rain')ready38=+e('seek').value;
+ if(playing)timer=setTimeout(next,Number(z38('speed').value||850)*(+e('seek').value===frames.length-1?1.6:1))
  }).addTo(map)
  }
  function next(){if(!playing||!visible||document.hidden){pause();return}e('seek').value=(+e('seek').value+1)%frames.length;display()}
  async function load(k){
+ clear38();z38('echo').hidden=z38('speed').hidden=k!=='rain';z38('band').hidden=k!=='sat';z38('route').hidden=k==='forecast';
  const id=++turn;mode=k;request18++;pause();clear();frames=[];selected=null;last=Date.now();
  for(const x of modes)e(x).setAttribute('aria-pressed',String(x===k));
  e('anim').hidden=k!=='rain';e('at').textContent='—';e('from').textContent=e('to').textContent='';e('play').disabled=e('seek').disabled=true;
- e('legend').textContent=k==='rain'?'RainViewer · pluie et neige en couleurs distinctes. Zoom radar natif limité à 7. Une zone vide peut être hors couverture.':k==='sat'?'EUMETSAT · image satellite européenne, dernière vue proposée par la couche.':'EUMETSAT · activité électrique vue depuis l’espace, sans localisation précise des impacts au sol.';
+ e('legend').textContent=k==='rain'?'RainViewer · pluie et neige en couleurs distinctes. Zoom radar natif limité à 7. Une zone vide peut être hors couverture.':k==='sat'?'EUMETSAT · dernière vue disponible. Le canal visible nécessite la lumière du jour.':'EUMETSAT · activité électrique vue depuis l’espace, sans localisation précise des impacts au sol.';
  const fc=k==='forecast';
  ui('controls').hidden=ui('summary').hidden=!fc;e('phase').parentElement.hidden=fc;
  e('opacity').parentElement.parentElement.hidden=fc;
@@ -1517,7 +1621,7 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  e('play').disabled=e('seek').disabled=frames.length<2
  }else{
  const list=meta||await catalog();if(id!==turn)return;
- meta=list;selected=pick(list,k);if(!selected)throw Error()
+ meta=list;selected=pick(list,k);if(!selected){msg('Couche indisponible. Essaie le mode automatique ou le lien EUMETSAT.');return}
  }
  display()
  }catch{if(id===turn)msg('Source indisponible ou données trop anciennes. Les cartes externes restent accessibles ci-dessous.')}
@@ -1528,11 +1632,11 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  catch{msg('Carte non chargée. Utilise les liens directs ci-dessous.')}
  }
  for(const k of modes)e(k).onclick=()=>{mode=k;if(map)load(k);else open()};
- e('play').onclick=()=>{if(playing)pause();else{playing=true;e('play').textContent='Ⅱ Pause';next()}};
- e('seek').oninput=()=>{pause();display()};e('opacity').oninput=()=>layer?.setOpacity(+e('opacity').value/100);
+ e('play').onclick=()=>{clear38();if(playing)pause();else{playing=true;e('play').textContent='Ⅱ Pause';next()}};
+ e('seek').oninput=()=>{clear38();pause();display()};e('opacity').oninput=()=>layer?.setOpacity(+e('opacity').value/100);
  e('sync').onclick=()=>{meta=null;last=0;updated18=0;open()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(visible)open()});
- setInterval(()=>{if(visible&&!document.hidden&&Date.now()-last>600000&&map){meta=null;load(mode)}},60000);
+ setInterval(()=>{if(visible&&!step38&&!document.hidden&&Date.now()-last>600000&&map){meta=null;load(mode)}},60000);
  return {open,stop,library}
 })();
 </script><script>async function levels22(ticket){
