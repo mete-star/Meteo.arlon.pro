@@ -135,8 +135,8 @@ body nav[aria-label=Modules].wide21 button:not([data-target=home],[data-target=d
 @media(max-width:350px){body{padding-inline:7px}body nav[aria-label=Modules]{gap:2px}#top #now{padding-inline:9px}}
 body.motion20 #now svg.hills40{animation:none}
 </style>
-<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.6</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="storm46">Centre Tempêtes</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
-<div class="cap">Personnalisation · v4.6</div><h2>Mes préférences</h2>
+<h1><img src="icon.png?v=22" alt="" width="34" height="34" style="border-radius:11px;vertical-align:middle"> Météo Arlon Pro</h1><small><span id="place">Arlon – Bonnert</span> · v4.7</small><nav aria-label="Modules"><button type="button" data-target="home" aria-selected="true">Accueil</button><button data-target="days20">15 jours</button><button data-target="eu41">Europe animée</button><button data-target="plan41">Planificateur</button><button data-target="astro37">🌙 Astronomie</button><button data-target="radio35">🔊 Bulletin vocal</button><button data-target="storm46">Centre Tempêtes</button><button data-target="lab44">Runs &amp; probabilités</button><button data-target="report43">Bulletin intelligent</button><button data-target="mind34">Analyse intelligente</button><button data-target="ext33">Phénomènes extrêmes</button><button data-target="sky30">⚡ Centre orages</button><button data-target="env29">Environnement &amp; Santé</button><button data-target="frost27">❄ Centre hiver</button><button data-target="expert">Neige & orages</button><button data-target="settings">⚙ Réglages</button><button id="nav16" data-target="warnings">Vigilance</button><button type="button" data-target="models" aria-selected="false">Modèles</button><button data-target="scores">Fiabilité</button><button data-target="history">Évolution</button><button data-target="pro28">Cartes pro</button><button type="button" data-target="maps" aria-selected="false">Cartes</button><button type="button" data-target="stations" aria-selected="false">Stations</button><button type="button" data-target="trends" aria-selected="false">Centre climatique</button><button data-target="obs32">Observatoire climatique</button><button type="button" data-target="climate" aria-selected="false">Archives</button><button type="button" data-target="road" aria-selected="false">Route</button><button data-target="journal24">Bulletin 5 jours</button><button type="button" data-target="bulletins" aria-selected="false">Bulletins</button><input id="find31" type="search" placeholder="Rechercher un onglet…" aria-label="Rechercher un onglet"><button id="menu21" aria-expanded="false">☰ Menu</button></nav><section data-tab="settings" hidden>
+<div class="cap">Personnalisation · v4.7</div><h2>Mes préférences</h2>
 <p><label>Ville au démarrage<br><select id="start20"></select></label></p>
 <div id="list20"></div><small id="save20"></small>
 <p><label><input type="checkbox" id="motion20"> Animer le ciel sur l’accueil</label></p>
@@ -170,6 +170,19 @@ body.motion20 #now svg.hills40{animation:none}
 </section>
 <section data-tab="warnings" hidden>
 <div class="cap" id="cap22"></div><h2>Vigilance météo</h2><p id="links22"></p><div class="key16">🟢 Aucun avis signalé · 🟡 Jaune · 🟠 Orange · 🔴 Rouge · ⚪ Inconnu</div>
+<article id="watch47" style="padding:14px;background:linear-gradient(130deg,#4f293f,#282239);border-radius:18px;margin:12px 0;scroll-margin-top:100px">
+<div class="cap">Veille locale · expérimentale</div>
+<h3 style="margin:8px 0">Orages et mentions de tornade</h3>
+<b id="title47" role="status"></b>
+<p id="official47"></p><p id="radar47"></p><p id="model47"></p>
+<button id="activate47">Activer les notifications</button> <button id="check47">Vérifier</button>
+<p id="state47"></p>
+<small>Ville affichée uniquement · contrôle toutes les 5 min si l’appli reste visible. Notifications distinctes pour le signal orageux et une mention régionale de tornade. Ne compte pas sur cette veille pour ta sécurité. Consulte les alertes officielles.</small>
+<details><summary>Comment fonctionne la veille ?</summary>
+<p>Deux images de <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> espacées de 5 à 15 min, dernière image de moins de 20 min. Recherche de groupes de pixels rouges ou roses dans les 35 km. Une distance qui diminue peut correspondre à deux cellules différentes. La couverture et les couleurs peuvent varier.</p>
+<p>Repère expérimental Open-Meteo sur trois heures · code orage, CAPE ≥ 300 J/kg et différence vectorielle du vent entre 10 m et 850 hPa ≥ 10 m/s à la même heure. L’alerte automatique de convergence demande aussi un écho marqué à 15 km ou moins, ou un rapprochement apparent de 4 km jusqu’à 30 km. Ces seuils ne calculent pas une probabilité de tornade. Ils peuvent manquer des phénomènes ou générer de fausses alertes.</p>
+<p>Le texte disponible dans MeteoAlarm est recherché indépendamment du radar. Couverture des mentions pour Arlon à l’échelle provinciale et pour le Grand-Duché à l’échelle nationale. Les avis peuvent être incomplets, retardés ou mentionner une tornade pour en exclure le risque. Lis le bulletin officiel.</p>
+</details></article>
 <p id="feed16" role="status"></p><button onclick="update16()">Actualiser la vigilance</button>
 <details><summary>Installer le relais GitHub</summary><p>Facultatif · le relais tente de récupérer les deux flux toutes les 30 minutes et publie les XML sur la branche publique vigilance de ton dépôt. Il utilise un droit d’écriture sur le contenu. Aucun relevé personnel ni favori n’est envoyé.</p>
 <textarea id="yaml322" readonly rows="5" style="width:100%;font-size:12px">name: Vigilance Belgique et Luxembourg
@@ -292,7 +305,7 @@ Rafales ≥ 60 / 90 / 120 km/h · pluie ≥ 5 / 15 / 30 mm · neige ≥ 0,5 / 2 
 <div class="scroll" id="snapshots"></div>
 <p id="logNote"></p>
 <small>Heures de consultation, pas de lancement des modèles. Les écarts comparent les deux dernières consultations disponibles pour cette heure. Les cumuls couvrent l’heure précédente. Un tiret indique une valeur absente ou une heure ambiguë.</small>
-<p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div class="tools40"><div id="fav20"></div><button id="refresh" aria-label="Actualiser" onclick="load();stationCheck.sync()">↻</button></div><details id="picker"><summary>Changer de ville ou me localiser</summary><form onsubmit="searchCity();return false"><input id="city" placeholder="Rechercher une ville" required style="max-width:60%"> <button>OK</button></form><div id="matches"></div><p></p> <button onclick="navigator.geolocation?.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;country22='';$('place').textContent='Ma position';load()},()=>statusEl.textContent='Géolocalisation indisponible')">Ma position</button></details><button id="notice16" onclick="$('nav16').click()">Vigilance Belgique · consultation…</button><p><a id="direct322" hidden target="_blank" rel="noopener"></a></p><div id="net321" role="status" hidden style="background:#442b40;color:#ffdaaf;padding:12px;border-radius:12px;margin:9px 0"></div><div id="now">Chargement des prévisions…</div><div id="quick31"><button onclick="document.querySelector('[data-target=journal24]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4z M8 3v5m8-5v5M4 11h16"/></svg>5 jours</button><button onclick="document.querySelector('[data-target=maps]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l8-8"/></svg>Radar</button><button onclick="document.querySelector('[data-target=road]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19c0-10 16 0 16-14M4 16a2 2 0 1 0 .1 0M20 3a2 2 0 1 0 .1 0"/></svg>Route</button><button onclick="document.querySelector('[data-target=stations]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V10m-4 11h8M8 6q-4 4 0 8m8-8q4 4 0 8M5 3q-7 7 0 14M19 3q7 7 0 14"/></svg>Stations</button></div><div class="cap label40">Prochaines heures</div><div id="strip" aria-label="Température et précipitations horaires"></div><div id="near36" hidden>
+<p><button id="eraseLog">Effacer ce lieu</button></p></section><section data-tab="home" id="top"><div class="tools40"><div id="fav20"></div><button id="refresh" aria-label="Actualiser" onclick="load();stationCheck.sync()">↻</button></div><details id="picker"><summary>Changer de ville ou me localiser</summary><form onsubmit="searchCity();return false"><input id="city" placeholder="Rechercher une ville" required style="max-width:60%"> <button>OK</button></form><div id="matches"></div><p></p> <button onclick="navigator.geolocation?.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;country22='';$('place').textContent='Ma position';load()},()=>statusEl.textContent='Géolocalisation indisponible')">Ma position</button></details><button hidden id="banner47" style="width:100%;margin-bottom:10px;background:#8c3049;font-weight:bold" onclick="$('nav16').click();$('watch47').scrollIntoView()">Veille locale</button><button id="notice16"  onclick="$('nav16').click()">Vigilance Belgique · consultation…</button><p><a id="direct322" hidden target="_blank" rel="noopener"></a></p><div id="net321" role="status" hidden style="background:#442b40;color:#ffdaaf;padding:12px;border-radius:12px;margin:9px 0"></div><div id="now">Chargement des prévisions…</div><div id="quick31"><button onclick="document.querySelector('[data-target=journal24]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4z M8 3v5m8-5v5M4 11h16"/></svg>5 jours</button><button onclick="document.querySelector('[data-target=maps]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l8-8"/></svg>Radar</button><button onclick="document.querySelector('[data-target=road]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19c0-10 16 0 16-14M4 16a2 2 0 1 0 .1 0M20 3a2 2 0 1 0 .1 0"/></svg>Route</button><button onclick="document.querySelector('[data-target=stations]').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V10m-4 11h8M8 6q-4 4 0 8m8-8q4 4 0 8M5 3q-7 7 0 14M19 3q7 7 0 14"/></svg>Stations</button></div><div class="cap label40">Prochaines heures</div><div id="strip" aria-label="Température et précipitations horaires"></div><div id="near36" hidden>
 <style>
 #near36{background:linear-gradient(120deg,#302643,#4a2b40);border:1px solid #ffc79330;border-radius:20px;padding:15px;margin:12px 0;line-height:1.45}
 #near36 .head36{display:flex;align-items:center;justify-content:space-between;gap:6px}#near36 button{padding:7px 10px;font-size:14px}
@@ -485,7 +498,7 @@ Colle le texte puis valide avec Commit changes. Dans Actions → Stations Arlon,
 #storm46 .strip46 button{flex:none;padding:9px 13px}
 #storm46 summary{padding:9px 0}
 </style>
-<div class="cap">Atlantique Nord · Europe</div><h2>Centre Tempêtes</h2>
+<div class="cap">Atlantique Nord · Europe</div><h2>Centre Tempêtes</h2><button onclick="$('nav16').click();$('watch47').scrollIntoView()">🌪️ Veille locale et notifications ›</button>
 <div class="row46"><button id="reload46">Actualiser ↻</button><button onclick="$('nav16').click()">Vigilance officielle ›</button></div>
 <article><h3>Bulletin de vent</h3><div id="brief46" role="status"></div><small>Prévisions de rafales à 10 m. Le seuil choisi sert de repère personnel. Consulte la vigilance officielle pour les alertes.</small></article>
 <article><h3>Pression · 72 h</h3>
@@ -1555,7 +1568,9 @@ function warnRows16(doc,now){
  const area=all(e,'areaDesc').map(a=>a.textContent.trim()).filter(Boolean).join(', '),event=get(e,'event')||get(e,'title'),level=({moderate:1,severe:2,extreme:3})[get(e,'severity').toLowerCase()]||4;
  if(!area||!event||!Number.isFinite(start+end)||start>=end){partial=true;continue}
  const lux=/luxembourg|luxemburg|arlon|^belgique$|^belgië$|^belgium$|^belgien$/i.test(area);
- rows.set([area,event,start,end,level].join('|'),{area,event,start,end,level,lux})
+ const rid=[area,event,start,end,level].join('|');
+ const twister=rows.get(rid)?.twister||/\b(?:tornad(?:e|es|o|os|oes|owarnung)|windhoos|windhozen|windhose|windhosen)\b/i.test([event,...['headline','description','summary','content','title'].flatMap(k=>all(e,k).map(a=>a.textContent))].join(' '));
+ rows.set(rid,{area,event,start,end,level,lux,twister})
  }
  return {updated,partial,rows:[...rows.values()].sort((a,b)=>(b.level%4)-(a.level%4)||a.start-b.start)}
 }
@@ -1623,7 +1638,7 @@ async function read322(region){
  throw first
 }
 async function update16(){
- const region=area22(),run=++run16;checked16=Date.now();$('notice16').textContent='Vigilance · vérification…';$('lux16').replaceChildren();$('be16').replaceChildren();$('feed16').textContent='Vérification en cours…';$('local16').replaceChildren();$('localTime16').textContent='Calcul en cours…';
+ const region=area22(),run=++run16;checked16=Date.now();window.watch47?.begin();$('notice16').textContent='Vigilance · vérification…';$('lux16').replaceChildren();$('be16').replaceChildren();$('feed16').textContent='Vérification en cours…';$('local16').replaceChildren();$('localTime16').textContent='Calcul en cours…';
  const q=new URLSearchParams({latitude:lat,longitude:lon,hourly:'temperature_2m,precipitation,rain,showers,snowfall,weather_code,visibility,wind_gusts_10m',timeformat:'unixtime',forecast_days:4});
  const feed=!region?Promise.resolve(null):read322(region);
  $('direct322').hidden=!region;$('direct322').href=region==='LU'?'https://www.meteolux.lu/fr/vigilances/':'https://www.meteo.be/fr/meteo/avertissements/carte-de-belgique';
@@ -1631,14 +1646,14 @@ async function update16(){
 
  const localCall=Promise.allSettled([obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]);
  const [official]=await Promise.allSettled([feed]);
- if(run!==run16)return;drawWarnings16(official.value,official.reason);
+ if(run!==run16)return;window.watch47?.official(official.value,region);drawWarnings16(official.value,official.reason);
  if(!region){$('notice16').textContent='⚪ Avis officiels non couverts ›';$('feed16').textContent='Sélectionne une ville en Belgique ou au Luxembourg. Les indicateurs locaux restent disponibles.'}
  const [local]=await localCall;if(run!==run16)return;
  try{const rows=risks16(local.value.hourly,Date.now());for(const x of rows)line16('local16',x.level,x.name,x.detail);
  $('localTime16').textContent='Open-Meteo · consulté le '+date16(Date.now())+' · première heure du niveau maximal prévu.';
  }catch{$('localTime16').textContent='Prévisions locales indisponibles.'}
 }
-function check16(){if(!document.hidden&&Date.now()-checked16>=600000)update16()}
+function check16(){if(!document.hidden&&Date.now()-checked16>=300000)update16()}
 document.addEventListener('visibilitychange',check16);setInterval(check16,60000);
 </script><script>var atlas17=(()=>{
  const e=id=>document.getElementById(id+'17'),stops=[['Arlon',49.683,5.816],['Useldange',49.76967,5.98154],['Bissen',49.78733,6.0654],['Ettelbruck',49.847,6.105]];
@@ -1970,7 +1985,7 @@ document.addEventListener('visibilitychange',check16);setInterval(check16,60000)
  e('sync').onclick=()=>{meta=null;last=0;updated18=0;open()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(visible)open()});
  setInterval(()=>{if(visible&&!step38&&!document.hidden&&Date.now()-last>600000&&map){meta=null;load(mode)}},60000);
- return {open,stop,library}
+ return {open,stop,library,radarFrames}
 })();
 </script><script>async function levels22(ticket){
  const fields=['snowfall_height','freezing_level_height','cape','convective_inhibition'];
@@ -3770,6 +3785,100 @@ el('period').onchange=el('activity').onchange=schedule;el('go').onclick=()=>plan
 return {toggle(k){active=k;stop();if(k==='plan41')plan();if(k==='eu41'){
  europe();atlas17.library().then(()=>{if(active!==k||map)return;el('map').hidden=false;map=L.map('map41',{scrollWheelZoom:false}).setView([50,10],4);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L.layerGroup().addTo(map);map.on('moveend',draw);map.fitBounds(cities.map(c=>c.slice(1)),{padding:[26,20]});draw()}).catch(()=>{el('map').hidden=true;draw()})
  }},refresh(){if(active==='plan41')plan(true)}}
+})();
+
+window.watch47=(()=>{
+const e=k=>$(k+'47'),ok=Number.isFinite,now=()=>Date.now(),key=()=>[lat,lon,$('place').textContent].join('|');
+let enabled=false,seq=0,last=0,place='',mention=null,signal=false,notified={},timer;
+try{enabled=localStorage.getItem('watch47')==='on';notified=JSON.parse(localStorage.getItem('sent47')||'{}')||{}}catch{}
+function state(msg=''){
+ e('activate').textContent=enabled?'Désactiver les notifications':'Activer les notifications';
+ e('state').textContent=msg||(enabled?'Notifications activées pour cette veille.':'Veille à l’écran · notifications désactivées.')
+}
+function paint(){
+ const title=mention?'🌪️ Mention de tornade · vérifier l’avis régional':signal?'⚡ Orage et écho radar marqué · vigilance':'Veille · '+$('place').textContent;
+ e('title').textContent=title;e('banner').hidden=!(mention||signal);e('banner').textContent=title+' ›';
+ if(!enabled||document.hidden||!(mention||signal))return;
+ const k=place+(mention?'|'+mention.end:'|storm'),t=now();
+ if(t-(notified[k]||0)<(mention?21600000:1800000))return;
+ notified[k]=t;
+ const ticket=place,body=mention?'Mention de tornade · '+mention.area.slice(0,70)+' · vérifie le bulletin officiel.':'Orage prévu et écho marqué à proximité. Rotation non vérifiée. Consulte les avis officiels.';
+ (async()=>{try{
+ const reg=await navigator.serviceWorker.getRegistration();
+ if(!reg?.active||Notification.permission!=='granted')throw Error();
+ if(ticket!==key()||!enabled)return;
+ await reg.showNotification('Météo Arlon Pro · '+$('place').textContent,{body,tag:'watch47-'+(mention?'region':'local'),icon:'./icon.png?v=22'});
+ try{localStorage.setItem('sent47',JSON.stringify(Object.fromEntries(Object.entries(notified).filter(([,v])=>now()-v<86400000))))}catch{}
+ }catch{delete notified[k];state('Notification impossible. Vérifie les autorisations du site et de ton téléphone.')}})()
+}
+function env(h,t){
+ let n=0,hit=null;
+ for(let a=0;a<3;a++){
+ const i=h?.time?.indexOf(Math.floor(t/3600)*3600+a*3600);
+ if(!(i>=0))continue;
+ const v=['weather_code','cape','wind_speed_10m','wind_direction_10m','wind_speed_850hPa','wind_direction_850hPa','surface_pressure'].map(k=>h[k]?.[i]);
+ if(!v.every(ok)||v[6]<=850)continue;
+ n++;const [c,b,s,d,w,z]=v,delta=Math.sqrt(Math.max(0,s*s+w*w-2*s*w*Math.cos((d-z)*Math.PI/180)));
+ if([95,96,99].includes(c)&&b>=300&&delta>=10&&!hit)hit={t:h.time[i],delta,b}
+ }return {n,hit}
+}
+function pixels(buf,x){
+ const scale=40075*Math.cos(x*Math.PI/180)/32768;
+ let min=Infinity;
+ function red(i){return buf[i+3]>175&&buf[i]>=160&&buf[i+1]<135&&buf[i]-buf[i+1]>80}
+ for(let y=1;y<255;y++)for(let j=1;j<255;j++){
+ const i=4*(y*256+j);if(!red(i))continue;
+ const d=Math.hypot(j-127.5,y-127.5)*scale;if(d>35||d>=min)continue;
+ if([i-4,i+4,i-1024,i+1024].filter(red).length>=2)min=d
+ }
+ return min
+}
+async function tile(host,f,x,y){
+ const r=await fetch(host+f.path+'/256/7/'+x.toFixed(3)+'/'+y.toFixed(3)+'/2/0_0.png',{signal:AbortSignal.timeout(9000)});
+ if(!r.ok)throw Error();
+ const img=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=256;
+ const g=c.getContext('2d');g.drawImage(img,0,0,256,256);img.close();return pixels(g.getImageData(0,0,256,256).data,x)
+}
+async function radar(x,y){
+ if(Math.abs(x)>75)throw Error();
+ const r=atlas17.radarFrames(await obsFetch('https://api.rainviewer.com/public/weather-maps.json'),now()),b=r.frames.at(-1),a=[...r.frames].reverse().find(f=>b.time-f.time>=300&&b.time-f.time<=900);
+ if(!a||now()/1000-b.time>=1200||b.time>now()/1000)throw Error();
+ const [old,d]=await Promise.all([a,b].map(f=>tile(r.host,f,x,y)));
+ const near=ok(old)&&old-d>=4;
+ return {t:b.time,hit:d<=15||(d<=30&&near),text:'Radar '+stamp(a.time*1000)+' → '+stamp(b.time*1000)+' · '+(ok(d)?'écho marqué à environ '+Math.round(d)+' km'+(near?' · rapprochement apparent':''):'aucun groupe marqué identifié ou couverture insuffisante')}
+}
+function begin(){
+ const k=key(),id=++seq;place=k;last=now();mention=null;signal=false;clearTimeout(timer);paint();
+ e('official').textContent='Consultation des avis…';e('model').textContent='Calcul du vent et de l’instabilité…';e('radar').textContent='Lecture du radar…';
+ const q=new URLSearchParams({latitude:lat,longitude:lon,wind_speed_unit:'ms',timeformat:'unixtime',forecast_days:2,hourly:'weather_code,cape,wind_speed_10m,wind_direction_10m,wind_speed_850hPa,wind_direction_850hPa,surface_pressure'});
+ Promise.allSettled([radar(lat,lon),obsFetch('https://api.open-meteo.com/v1/forecast?'+q)]).then(([r,m])=>{
+ if(seq!==id||key()!==k)return;
+ const a=r.value,b=env(m.value?.hourly,now()/1000);
+ e('radar').textContent=a?.text||'Radar indisponible ou trop ancien · surveillance partielle.';
+ e('model').textContent=b.hit?'Orage prévu le '+stamp(b.hit.t*1000)+' · CAPE '+Math.round(b.hit.b)+' J/kg · écart du vent '+b.hit.delta.toFixed(1)+' m/s.':b.n===3?'Critères orageux non réunis sur les trois heures analysées.':'Modèle incomplet · signal incertain.';
+ signal=!!(a?.hit&&b.hit&&now()/1000-a.t<1200);paint();
+ if(a)timer=setTimeout(()=>{if(seq===id){signal=false;e('radar').textContent='Radar périmé · vérification nécessaire.';paint()}},Math.max(1,a.t*1000+1200000-now()));
+ })
+}
+function official(info,region){
+ if(place!==key())return;
+ const arlon=region==='BE'&&/^Arlon/i.test($('place').textContent);
+ const list=info?.rows.filter(r=>r.twister&&(region==='LU'||arlon&&r.lux)&&r.end>now()&&r.start<=now()+6*3600000);
+ mention=list?.[0]||null;
+ e('official').textContent=mention?'MeteoAlarm · '+mention.area+' · '+stamp(mention.start)+' → '+stamp(mention.end)+'. Lis le texte officiel pour connaître la zone et le risque.':!arlon&&region!=='LU'?'Filtre régional non couvert pour cette ville.':!info?'Flux officiel indisponible.':(info.partial?'Flux partiel. ':'')+'Aucune mention explicite trouvée dans les avis reçus pour les 6 h à venir.';
+ paint()
+}
+e('activate').onclick=async()=>{
+ if(enabled)enabled=false;
+ else try{
+ if(!window.isSecureContext||!navigator.serviceWorker||await Notification.requestPermission()!=='granted')throw Error();
+ enabled=true
+ }catch{return state('Autorisation indisponible. Vérifie les notifications du site dans Chrome.')}
+ try{localStorage.setItem('watch47',enabled?'on':'off')}catch{}
+ state();paint()
+};
+e('check').onclick=()=>update16();state();
+return {begin,official,env,pixels}
 })();
 
 load();</script></html>
