@@ -13,35 +13,64 @@
   </author>
   <id>tag:meteoalarm.org,2021-02-19:BE</id>
   <title>MeteoAlarm - Alerting Europe for Extreme Weather</title>
-  <updated>2027-01-01T05:36:14.895248Z</updated>
+  <updated>2027-01-01T07:05:37.443467Z</updated>
   <entry>
     <cap:geocode>
-      <valueName>NUTS2</valueName>
-      <value>BE33</value>
+      <valueName>EMMA_ID</valueName>
+      <value>BE801</value>
     </cap:geocode>
-    <link title="Liège" href="https://meteoalarm.org?geocode=EMMA_ID:BE008" hreflang="en"/>
-    <cap:areaDesc>Liège</cap:areaDesc>
-    <cap:event>Yellow warning for ice snow</cap:event>
-    <cap:sent>2026-12-31T11:15:00+00:00</cap:sent>
-    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
-    <cap:onset>2027-01-01T10:00:00+00:00</cap:onset>
+    <link title="Coastal zone" href="https://meteoalarm.org?geocode=EMMA_ID:BE801" hreflang="en"/>
+    <cap:areaDesc>Coastal zone</cap:areaDesc>
+    <cap:event>Yellow warning for wind</cap:event>
+    <cap:sent>2027-01-01T06:05:00+00:00</cap:sent>
+    <cap:expires>2027-01-01T23:00:00+00:00</cap:expires>
+    <cap:onset>2027-01-01T17:00:00+00:00</cap:onset>
     <cap:certainty>Likely</cap:certainty>
     <cap:severity>Moderate</cap:severity>
     <cap:urgency>Future</cap:urgency>
     <cap:scope>Public</cap:scope>
     <cap:message_type>Alert</cap:message_type>
     <cap:status>Actual</cap:status>
-    <cap:identifier>2.49.0.0.56.0.BE.20261231111222.1620103</cap:identifier>
-    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/0990d891-bffa-4532-9661-bb0ee9032906"/>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101060021.1620108</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/6c007347-3e12-4ef2-9019-c2c4c7b0c2b7"/>
     <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
     <author>
       <name>meteoalarm.org</name>
       <uri>https://meteoalarm.org</uri>
     </author>
-    <published>2026-12-31T11:15:00Z</published>
-    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/0990d891-bffa-4532-9661-bb0ee9032906?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
-    <title>Yellow Snow-ice Warning issued for Belgium - Liège</title>
-    <updated>2026-12-31T11:15:00Z</updated>
+    <published>2027-01-01T06:05:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/6c007347-3e12-4ef2-9019-c2c4c7b0c2b7?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Wind Warning issued for Belgium - Coastal zone</title>
+    <updated>2027-01-01T06:05:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Orange warning for ice snow</cap:event>
+    <cap:sent>2027-01-01T06:05:00+00:00</cap:sent>
+    <cap:expires>2027-01-01T14:00:00+00:00</cap:expires>
+    <cap:onset>2027-01-01T11:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Severe</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101060057.1620106</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/43d2fe59-9d95-48b0-8811-9daabc6c9ac1"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T06:05:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/43d2fe59-9d95-48b0-8811-9daabc6c9ac1?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Orange Snow-ice Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-01T06:05:00Z</updated>
   </entry>
   <entry>
     <cap:geocode>
@@ -51,26 +80,144 @@
     <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
     <cap:areaDesc>Luxembourg</cap:areaDesc>
     <cap:event>Yellow warning for ice snow</cap:event>
-    <cap:sent>2026-12-31T11:15:00+00:00</cap:sent>
-    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
+    <cap:sent>2027-01-01T06:05:00+00:00</cap:sent>
+    <cap:expires>2027-01-01T11:00:00+00:00</cap:expires>
     <cap:onset>2027-01-01T09:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101060057.1620104</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/98bcbac9-c57d-40fb-b0d8-0ce753f90af2"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T06:05:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/98bcbac9-c57d-40fb-b0d8-0ce753f90af2?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Snow-ice Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-01T06:05:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Yellow warning for ice snow</cap:event>
+    <cap:sent>2027-01-01T06:05:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
+    <cap:onset>2027-01-01T14:00:00+00:00</cap:onset>
     <cap:certainty>Likely</cap:certainty>
     <cap:severity>Moderate</cap:severity>
     <cap:urgency>Future</cap:urgency>
     <cap:scope>Public</cap:scope>
     <cap:message_type>Alert</cap:message_type>
     <cap:status>Actual</cap:status>
-    <cap:identifier>2.49.0.0.56.0.BE.20261231111222.1620102</cap:identifier>
-    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/72ecb84f-0cac-451e-904b-a77ac55fc509"/>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101060057.1620107</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/2d2b6117-4c77-406f-b401-740b93f9418d"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T06:05:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/2d2b6117-4c77-406f-b401-740b93f9418d?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Snow-ice Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-01T06:05:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE33</value>
+    </cap:geocode>
+    <link title="Liège" href="https://meteoalarm.org?geocode=EMMA_ID:BE008" hreflang="en"/>
+    <cap:areaDesc>Liège</cap:areaDesc>
+    <cap:event>Green warning for ice snow</cap:event>
+    <cap:sent>2026-12-31T11:15:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
+    <cap:effective>2027-01-01T06:05:01+00:00</cap:effective>
+    <cap:onset>2027-01-01T06:05:01+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101070501.1620110</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/73100f1c-6438-40bf-9e47-fb1c83243487"/>
     <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
     <author>
       <name>meteoalarm.org</name>
       <uri>https://meteoalarm.org</uri>
     </author>
     <published>2026-12-31T11:15:00Z</published>
-    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/72ecb84f-0cac-451e-904b-a77ac55fc509?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
-    <title>Yellow Snow-ice Warning issued for Belgium - Luxembourg</title>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/73100f1c-6438-40bf-9e47-fb1c83243487?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Green Snow-ice Warning issued for Belgium - Liège</title>
     <updated>2026-12-31T11:15:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Green warning for ice snow</cap:event>
+    <cap:sent>2026-12-31T11:15:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
+    <cap:effective>2027-01-01T06:05:00+00:00</cap:effective>
+    <cap:onset>2027-01-01T06:05:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101070500.1620109</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/07c6e962-7272-458b-a466-537225161236"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-31T11:15:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/07c6e962-7272-458b-a466-537225161236?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Green Snow-ice Warning issued for Belgium - Luxembourg</title>
+    <updated>2026-12-31T11:15:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE33</value>
+    </cap:geocode>
+    <link title="Liège" href="https://meteoalarm.org?geocode=EMMA_ID:BE008" hreflang="en"/>
+    <cap:areaDesc>Liège</cap:areaDesc>
+    <cap:event>Yellow warning for ice snow</cap:event>
+    <cap:sent>2027-01-01T06:05:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
+    <cap:onset>2027-01-01T10:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101060057.1620105</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/76ee0df3-0629-4bad-a992-654477f536e0"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T06:05:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/76ee0df3-0629-4bad-a992-654477f536e0?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Snow-ice Warning issued for Belgium - Liège</title>
+    <updated>2027-01-01T06:05:00Z</updated>
   </entry>
   <entry>
     <cap:geocode>
