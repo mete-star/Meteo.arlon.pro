@@ -13,7 +13,185 @@
   </author>
   <id>tag:meteoalarm.org,2021-02-19:BE</id>
   <title>MeteoAlarm - Alerting Europe for Extreme Weather</title>
-  <updated>2027-01-02T04:44:19.751991Z</updated>
+  <updated>2027-01-02T05:35:36.857242Z</updated>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Yellow warning for ice snow</cap:event>
+    <cap:sent>2027-01-02T05:00:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
+    <cap:onset>2027-01-01T14:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101144241.1620133</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/e7bea7f7-c5b1-46cb-908d-eb4d4b4727a4"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-02T05:00:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/e7bea7f7-c5b1-46cb-908d-eb4d4b4727a4?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Snow-ice Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-02T05:00:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE33</value>
+    </cap:geocode>
+    <link title="Liège" href="https://meteoalarm.org?geocode=EMMA_ID:BE008" hreflang="en"/>
+    <cap:areaDesc>Liège</cap:areaDesc>
+    <cap:event>Yellow warning for ice snow</cap:event>
+    <cap:sent>2027-01-02T05:00:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T05:00:00+00:00</cap:expires>
+    <cap:onset>2027-01-01T14:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270101144241.1620132</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/74f69574-ad38-4a6b-8b0b-036fe5e10862"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-02T05:00:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/74f69574-ad38-4a6b-8b0b-036fe5e10862?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Snow-ice Warning issued for Belgium - Liège</title>
+    <updated>2027-01-02T05:00:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Green warning for rain</cap:event>
+    <cap:sent>2027-01-01T15:30:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T06:00:00+00:00</cap:expires>
+    <cap:effective>2027-01-02T05:00:00+00:00</cap:effective>
+    <cap:onset>2027-01-02T05:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270102060000.1620134</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/e960b52b-9d34-4b25-b4c8-bbca10a953f5"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T15:30:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/e960b52b-9d34-4b25-b4c8-bbca10a953f5?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Green Rain Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-01T15:30:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Green warning for rain</cap:event>
+    <cap:sent>2027-01-01T15:30:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T06:00:00+00:00</cap:expires>
+    <cap:effective>2027-01-02T04:55:00+00:00</cap:effective>
+    <cap:onset>2027-01-02T04:55:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270102055500.1620131</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/163c09f6-80e6-4691-a4cb-0c1e495c498c"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T15:30:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/163c09f6-80e6-4691-a4cb-0c1e495c498c?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Green Rain Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-01T15:30:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Green warning for rain</cap:event>
+    <cap:sent>2027-01-01T15:30:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T06:00:00+00:00</cap:expires>
+    <cap:effective>2027-01-02T04:50:00+00:00</cap:effective>
+    <cap:onset>2027-01-02T04:50:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270102055000.1620130</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/d861970f-33e1-4cb9-9211-84d1f6835fa9"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T15:30:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/d861970f-33e1-4cb9-9211-84d1f6835fa9?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Green Rain Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-01T15:30:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>BE34</value>
+    </cap:geocode>
+    <link title="Luxembourg" href="https://meteoalarm.org?geocode=EMMA_ID:BE001" hreflang="en"/>
+    <cap:areaDesc>Luxembourg</cap:areaDesc>
+    <cap:event>Green warning for rain</cap:event>
+    <cap:sent>2027-01-01T15:30:00+00:00</cap:sent>
+    <cap:expires>2027-01-02T06:00:00+00:00</cap:expires>
+    <cap:effective>2027-01-02T04:45:00+00:00</cap:effective>
+    <cap:onset>2027-01-02T04:45:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.56.0.BE.20270102054500.1620129</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/0e16bf2c-c490-4e38-97c6-19921250fe56"/>
+    <link title="Belgium" rel="related" href="https://meteoalarm.org?region=BE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2027-01-01T15:30:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-belgium/0e16bf2c-c490-4e38-97c6-19921250fe56?index_info=2&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Green Rain Warning issued for Belgium - Luxembourg</title>
+    <updated>2027-01-01T15:30:00Z</updated>
+  </entry>
   <entry>
     <cap:geocode>
       <valueName>NUTS2</valueName>
